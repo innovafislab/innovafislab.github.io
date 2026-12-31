@@ -96,7 +96,7 @@ const HSO=new Body(GC);HSO.add(lathe([[0,.0060],[.0240,.0060],[.0262,.0120],[.02
 
 /* ================= fuente, polímetros y cronómetro ================= */
 const SRC=fuenteDC({k:'src',cl:{p:[['r',-84]],n:[['b',-97],['b',-64]]}});
-const PA=polimetro({k:'pa',col:'na',pos:'DCA10',cl:{'10A':['r',-128],COM:['b',-56]}}),PV=polimetro({k:'pv',col:'na',pos:'DCV20',cl:{COM:['b',-70],V:['r',-52]}});
+const PA=polimetro({k:'pa',col:'na',pos:'DCA10',cl:{'10A':['r',-128],COM:['b',-56]}}),PV=polimetro({k:'pv',col:'az',pos:'DCV20',cl:{COM:['b',-70],V:['r',-52]}});
 const GR=new THREE.Group();SC.add(GR);const CRO=cronoA(GR,MX(0,0,0));
 // clavija suelta: la que cierra el circuito, en el borne + de la fuente
 const GP=new THREE.Group();SC.add(GP);const CVS=new Body(GP),CVE=clav(CVS,MX(0,0,0),'r',-112);CVS.add(cyl(.0019,-.0190,.0006,.0006,18,{cell:.004}),M.nik,AZ).add(lathe([[.0019,-.0165],[.0023,-.0120],[.0023,-.0070],[.0019,-.0025]],.0004,18),M.bra,AZ);CVS.done();

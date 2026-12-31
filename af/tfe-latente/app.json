@@ -20,6 +20,7 @@
   "met_vidrio.js",
   "met_termo.js",
   "met_fuente.js",
+  "met_muro.js", "cir_hoj.js", "met_hoja.js",
   "tfe_hielo.js",
   "ayu_gen.js","met_ayt.js"
  ],

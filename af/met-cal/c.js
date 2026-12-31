@@ -98,7 +98,7 @@ function setEnc(i){const k=i?'e2':'e1';S[k]=S[k]?0:1;(i?PV:PA).enc(S[k]);mide();
 function setDial(i,id){const k=i?'d2':'d1';if(S[k]===id)return;S[k]=id;(i?PV:PA).set(id);mide();sig()}
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. k: calorímetro; b: balanza; r: cronómetro; c: clavija suelta
-const LAY={S:{src:[-.165,-.120,.06],k:[.158,-.050,0],b:[.282,.078,-.16],pa:[.020,.090,-.02],pv:[-.322,.082,.16],r:[.176,.206,-.10],c:[-.112,.034,-.35]},
+const LAY={S:{src:[-.165,-.120,.06],k:[.158,-.050,0],b:[.282,.078,-.16],pa:[.020,.090,-.02],pv:[-.322,.082,.16],r:typeof muroG==='function'?[.176,.206,-.10]:[-.045,.203,-.10],c:[-.112,.034,-.35]},
  // en el móvil, de pie, a todo el ancho y con los recuadros abajo, en fila (el profesor, 31 dic 2026: «teniendo sitio por abajo en la parte inferior para poner las ventanitas»): detrás, la fuente y el calorímetro; delante, los dos polímetros y la balanza; a la izquierda, el cronómetro. Nada se tapa
  T:{src:[-.064,-.205,.04],k:[.177,-.070,0],b:[.172,.173,-.05],pa:[.052,.1915,0],pv:[-.068,.1915,.03],r:[-.209,-.100,.40],c:[.070,-.196,-.45]}};
 // por dónde va cada cable: [x, z] en la mesa, o [x, y, z]. En R, u dice si la clavija está en la mesa (0) o en la fuente (1)
@@ -108,7 +108,7 @@ const VIA={S:{V1:{v:[[-.141,-.046],[-.150,.030],[-.190,.092],[-.244,.112]]},V2:{
  B1:{v:[[.084,.2240],[.101,.2140],[.1060,.160],[.1055,.090],[.1015,.030],[.100,.045,-.042],[.108,.130,-.078],[.133,.180,-.092]]},B2:{v:[[.147,.198,-.118],[.104,.152,-.126],[.099,.060,-.116],[.088,-.106],[.006,-.133]]}}};
 let LK='S';function cable(n){const l=c=>({p:c.p.clone().applyMatrix4(GL.matrixWorld),d:c.d.clone().transformDirection(GL.matrixWorld),c:c.c}),pl={p:CVE.p.clone().applyMatrix4(GP.matrixWorld),d:CVE.d.clone().transformDirection(GP.matrixWorld),c:'r'},q0=VIA[LK][n]||{},o=GL.position,lv=q0.v&&(typeof q0.v==='function'?q0.v(PLI.u):q0.v).map(q=>{const w=n[0]==='B'&&q.length===3?cl((q[1]-.03)/.13,0,1):0;return w?[q[0]+o.x*w,q[1]+o.y*w,q[2]+o.z*w]:q}),v=Object.assign({},q0,{v:lv}),
  E={V1:()=>[SRC.sal(SRC.cl.p[0]),PV.sal(PV.cl.V)],V2:()=>[SRC.sal(SRC.cl.n[0]),PV.sal(PV.cl.COM)],R:()=>[pl,PA.sal(PA.cl['10A'])],B1:()=>[PA.sal(PA.cl.COM),l(CLT[0])],B2:()=>[l(CLT[1]),SRC.sal(SRC.cl.n[1])]}[n]();(n[0]==='V'?HZ:HM).set(n,E[0],E[1],v.v,v);(n[0]==='V'?CO1:CO2).pon()}
-function layout(){LK=TALL?'T':'S';const L=LAY[LK];SRC.sit(...L.src);PA.sit(...L.pa);PV.sit(...L.pv);GK.position.set(L.k[0],0,L.k[1]);GK.updateMatrixWorld(true);GB.position.set(L.b[0],0,L.b[1]);GB.rotation.y=L.b[2];GB.updateMatrixWorld(true);if(!(AN&&AN.k==='hielo')){const p=V3(0,YPL,ZPL).applyMatrix4(GB.matrixWorld);GC.position.copy(p);GC.rotation.set(0,L.b[2]+.3,0)}GR.position.set(L.r[0],0,L.r[1]);GR.rotation.y=L.r[2];
+function layout(){LK=TALL?'T':'S';const L=LAY[LK];SRC.sit(...L.src);PA.sit(...L.pa);PV.sit(...L.pv);GK.position.set(L.k[0],0,L.k[1]);GK.updateMatrixWorld(true);GB.position.set(L.b[0],0,L.b[1]);GB.rotation.y=L.b[2];GB.updateMatrixWorld(true);if(!(AN&&AN.k==='hielo')){const p=V3(0,YPL,ZPL).applyMatrix4(GB.matrixWorld);GC.position.copy(p);GC.rotation.set(0,L.b[2]+.3,0)}GR.position.set(L.r[0],0,L.r[1]);GR.rotation.y=L.r[2];{const h=LHO[LK];if(PARED)HOJA.sit(...h);else{HOJA.tam(h[3]);HOJA.sit(h[0],h[1],h[2])}}
  // clavija: enchufada en la espalda de la del voltímetro, y tumbada en la mesa
  PLI.b.copy(mul(SRC.W,SRC.cl.p[0].m));PLI.pb.setFromMatrixPosition(PLI.b);PLI.qb.setFromRotationMatrix(PLI.b);{const z=V3(Math.sin(L.c[2]),0,Math.cos(L.c[2])),y=V3(0,1,0),x=V3().crossVectors(y,z),m=new THREE.Matrix4().makeBasis(x,y,z).multiply(MX(0,0,0,0,0,112*DEG));PLI.pa.set(L.c[0],.0049,L.c[1]);PLI.qa.setFromRotationMatrix(m)}
  clavija(S.f===2&&!S.z?1:0);for(const n of['V1','V2','B1','B2'])cable(n);
@@ -126,6 +126,26 @@ const vCr=()=>[GR.position.clone().add(V3(0,.015,0)),.28,GR.rotation.y,.95],vBa=
 const KEYS={cal:{dbl:()=>[GK.position.clone().add(V3(0,.10,0)),.52,-.10,.34]},agi:{tap(){agita()},dbl:false},bal:{dbl:vBa},cub:{tap(){S.f?empuja():echar()},dbl:()=>[GC.position.clone().add(V3(0,.05,0)),.34,.1,.75],des:1},src:{dbl:()=>[SRC.cen(),.42,SRC.g.rotation.y,.24]},red:{tap(){setOn(!S.on)},dbl:()=>[SRC.cen(),.42,SRC.g.rotation.y,.24],des:1},clp:{tap(){S.f===2?enchufa():conectar()},dbl:false},cro:{tap(){if(CRO.hora)return;CRO.pulsa(1);S.run=!S.run;sig()},dbl:vCr,des:1}};
 tag(FIE,'cal');tag(TAP,'cal');tag(TAR,'cal');tag(TER.B,'cal');zonaV(GK,'cal',KO2+.001,0,KH2);tag(BLZ,'bal');tag(SRC.B,'src');tag(CVS,'clp');tag(CRO.B,'cro');tag(CRO.L,'cro');tag(SRC.sw.B,'red');SRC.sw.z.userData.k=SRC.zl.userData.k='red';
 cronoK(CRO,{run:()=>S.run,marcha(){S.run=!S.run},cero(){S.t=0}},vCr);
+/* ================= el esquema del circuito ================= */
+// El profesor, 31 dic 2026: «pon ahí el papel en la pared blanca, al lado a la derecha de la fuente y detrás del vaso Dewar, así un poco alto […] para que el alumno sepa realmente lo que está midiendo»; y «poner uno de los multímetros en verde o en azul para distinguirlo del otro, y así en el esquema puedes mostrar el que mide en naranja y el que mide en azul». El amperímetro es el naranja y el voltímetro, el azul, como en Circuitos
+// Se dibuja lo que está conectado en la mesa, con los colores de sus cables: el voltímetro va a los bornes de la fuente, y el amperímetro, entre el positivo y la resistencia. En mm, con la y hacia abajo
+const pintaEsq=q=>{const x=q.x,{T,R,A,N,P}=HOC,es=LNG.t('es','en')==='es',y0=45,y1=122,xs=31,xv=85,xa=119,ym=84,r=12.5,bx=[148,192],by=[63,112];esqTit(q);
+ // palabra y letra de la magnitud, desde a
+ const rot=(w,l,a,b,c)=>{x.font='600 8.6px '+FONT;const k=x.measureText(w).width;q.tx(w,a,b,8.6,'left',600,c);q.le([[l]],a+k+2.4,b,11.4,'left',c);return k+2.4+q.an([[l]],11.4)};
+ // el vaso, con su hielo, y la resistencia dentro
+ x.fillStyle='#d9ebf6';x.beginPath();x.moveTo(bx[0]+.8,by[0]+7);x.lineTo(bx[0]+.8,by[1]-4);x.quadraticCurveTo(bx[0]+.8,by[1],bx[0]+5,by[1]);x.lineTo(bx[1]-5,by[1]);x.quadraticCurveTo(bx[1]-.8,by[1],bx[1]-.8,by[1]-4);x.lineTo(bx[1]-.8,by[0]+7);x.fill();
+ for(const [a,b,g] of[[154.6,78,.28],[170,76,-.22],[185.4,79.5,.35],[154.8,91.5,-.30],[185.4,93.5,-.18],[170.4,87.6,.42],[163.6,106,.16],[177.5,106.4,-.28]]){x.save();x.translate(a,b);x.rotate(g);x.fillStyle='#f8fcff';x.strokeStyle='#8db4d0';x.lineWidth=.9;x.beginPath();x.rect(-4.2,-4.2,8.4,8.4);x.fill();x.stroke();x.restore()}
+ x.strokeStyle='#76858f';x.lineWidth=1.6;x.beginPath();x.moveTo(bx[0]-1.6,by[0]);x.lineTo(bx[0],by[0]+1.6);x.lineTo(bx[0],by[1]-4);x.quadraticCurveTo(bx[0],by[1]+.8,bx[0]+5,by[1]+.8);x.lineTo(bx[1]-5,by[1]+.8);x.quadraticCurveTo(bx[1],by[1]+.8,bx[1],by[1]-4);x.lineTo(bx[1],by[0]+1.6);x.lineTo(bx[1]+1.6,by[0]);x.stroke();
+ // los hilos: del positivo, rojo; lo demás, azul
+ q.ln(R,2.4,[xs,ym-1.9],[xs,y0],[xa-r,y0]);q.ln(R,2.4,[xv,y0],[xv,ym-r]);q.ln(A,2.4,[xa+r,y0],[160,y0],[160,98.6]);q.ln(A,2.4,[180,98.6],[180,54],[201,54],[201,y1],[xs,y1],[xs,ym+1.9]);q.ln(A,2.4,[xv,y1],[xv,ym+r]);
+ x.fillStyle='#fff';x.fillRect(158,94.2,24,8.8);x.strokeStyle=T;x.lineWidth=1.8;x.strokeRect(158,94.2,24,8.8);
+ q.pil(xs,ym);q.med(xv,ym,r,'V',P);q.med(xa,y0,r,'A',N);q.pu(xv,y0);q.pu(xv,y1);
+ (es?['fuente']:['power','supply']).forEach((w,i,L)=>q.tx(w,xs+11,ym+3+(i-(L.length-1)/2)*9.4,8.6,'left'));
+ rot(es?'tensión':'voltage','V',xv+r+4,ym+3,P);{x.font='600 8.6px '+FONT;const w=es?'corriente':'current',k=x.measureText(w).width+2.4+q.an([['I']],11.4);rot(w,'I',xa-k/2,y0+r+11,N)}
+ q.tx(es?'resistencia, dentro del hielo':'resistor, inside the ice',201,y1+13.5,8.6,'right')};
+// En Termodinámica cuelga de la pared: [x, y, tamaño], con la altura desde la mesa. En Meteorología detrás está el laboratorio abierto, sin pared donde pegarla: va en la mesa, [x, z, giro, tamaño]. No cuenta para el encuadre
+const PARED=typeof muroG==='function',HOJA=PARED?hojaP('hoj',{pinta:pintaEsq}):hojaC('hoj',{pinta:pintaEsq}),LHO=PARED?{S:[.062,.124,1],T:[.167,.081,1.2]}:{S:[.150,.176,.04,.95],T:[-.186,.060,.06,.76]};
+if(PARED){KEYS.hoj={dbl:()=>TALL?HOJA.cerca(.36,.28):HOJA.cerca()};tocaM(HOJA.g,'hoj')}else{KEYS.hoj={dbl:()=>cercaH([[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>V3(a*HOJA.w/2,.002,b*HOJA.h/2).applyMatrix4(HOJA.W)),HOJA.g.rotation.y,1.12)};tag(HOJA.B,'hoj')}
 // teclas de la balanza: encendido, unidades, piezas y tara
 BLT.forEach((q,i)=>{tag(q.B,'blt'+i);KEYS['blt'+i]={tap(){q.g.position.y=-.0010;setTimeout(()=>{q.g.position.y=0;invalidate()},130);if(typeof SON==='object')SON.golpe('boton',{v:.18,r:1.12,pos:GB.position});if(AN&&AN.k==='hielo')return;const W=BAD.W;if(i===0){S.bo=S.bo?0:1;S.bt=0;BPZ=0}else if(S.bo){if(i===1){BPZ=0;S.bu=(S.bu+1)%3}else if(i===2)BPZ=BPZ?0:(W-S.bt)/25>.02?(W-S.bt)/25:0;else S.bt=W}balanza();sig()},dbl:vBa,des:1}});
 mandoK('mv',SRC.V,{get:()=>S.U,set:setU,p:.2,r:.5},()=>KEYS.src.dbl());mandoK('ma',SRC.A,{get:()=>S.A,set:setA,p:.05,r:.1},()=>KEYS.src.dbl());polK(PA,id=>setDial(0,id),()=>setEnc(0));polK(PV,id=>setDial(1,id),()=>setEnc(1));
@@ -163,6 +183,6 @@ mcActs([{h:()=>IPO+'<span>Fuente</span>',on:()=>setOn(!S.on),act:()=>!!S.on},...
 S=initState();
 //@@FILE dib.js
 //@@FILE ayu.js
-const API={AYU,reini:reinicio,layout,D,LAY,VIA,LABF:()=>LAB,fisica,echar,conectar,empezar,agita,setU,setA,setVel,AGI,AN:()=>AN,HIE,GK,GL,GC,GB,GR,GP,GA,SRC,PA,PV,TER,HM,HZ,CVS,CVE,CLT,YA,paso,pinta,tapa,clavija,mide,TAP,TAR,FIE,VF,CUB,HSO,BLZ,balanza,setOn,setEnc,setDial,CRO,HLO,cable,BAD,avanza(t,ag){for(let i=0;i<t/HF;i++){if(ag)S.g=1;fisica(HF)}S.t+=t}};
+const API={AYU,HOJA,LHO,reini:reinicio,layout,D,LAY,VIA,LABF:()=>LAB,fisica,echar,conectar,empezar,agita,setU,setA,setVel,AGI,AN:()=>AN,HIE,GK,GL,GC,GB,GR,GP,GA,SRC,PA,PV,TER,HM,HZ,CVS,CVE,CLT,YA,paso,pinta,tapa,clavija,mide,TAP,TAR,FIE,VF,CUB,HSO,BLZ,balanza,setOn,setEnc,setDial,CRO,HLO,cable,BAD,avanza(t,ag){for(let i=0;i<t/HF;i++){if(ag)S.g=1;fisica(HF)}S.t+=t}};
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({cub:1,cro:1});

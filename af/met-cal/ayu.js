@@ -31,6 +31,7 @@ ayCro(CRO,'Mide el tiempo desde que se conecta la resistencia. Con él se sabe c
 /* ----- el circuito ----- */
 AYA.cir={n:'Circuito'};
 ayPar('clp','cir','Clavija roja','Al enchufarla se cierra el circuito, y la resistencia empieza a calentar. Ese es el comienzo de la medida, y el cronómetro arranca a la vez.',{p:'clp',v:()=>S.f===2&&!S.z?'conectada':'suelta'});
+ayPar('hoj','cir','Esquema del circuito','Enseña cómo están conectados los aparatos de la mesa. El polímetro naranja mide la corriente, <i>I</i>. Está en serie con la resistencia, así que pasa por él la misma corriente que por ella. El azul mide la tensión, <i>V</i>. Está en paralelo, con una clavija en cada borne de la fuente. Haz doble clic para verlo de cerca.',{p:[HOJA.g]});
 ayuda({R:{'Termómetro':'ter','Cronómetro':'cro','Balanza':'bal'},AP:AYA,L:AYL});
 // los mandos del panel (tfe_ayu.js y cua_ayu.js, AYU.pan): qué se está haciendo al moverlos, y para qué
 AYU.pan([
