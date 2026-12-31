@@ -117,7 +117,7 @@ header .gbtn{display:none}.side .mnote{display:none}
 html,body{height:100vh;height:100dvh;overflow:hidden}body{display:flex;flex-direction:column}
 header{flex:none;height:46px;padding:0 8px 0 2px;gap:4px;align-items:center;flex-wrap:nowrap}
 header a{order:-1;flex:none;font-size:0;width:40px;height:40px;display:grid;place-items:center;border-radius:8px}header a::before{content:'\2190';font-size:22px;font-weight:600;color:var(--navy)}
-header h1{flex:1;min-width:0;font-size:16px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header h1{flex:1;min-width:0;font-size:16px;line-height:1.2;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 header .gbtn{display:inline-flex;align-items:center;gap:.4em;flex:none;font:inherit;font-size:14px;font-weight:600;color:var(--navy);background:#fff;border:1px solid #9fb0c2;border-radius:8px;padding:.42em .8em;cursor:pointer}
 header .gbtn::before{content:'i';display:inline-grid;place-items:center;width:1.15em;height:1.15em;border-radius:50%;border:1.5px solid currentColor;font-size:.8em;font-weight:800;font-style:italic;font-family:Georgia,serif}
 body.guide header .gbtn{background:var(--navy);color:#fff;border-color:var(--navy)}body.guide header .gbtn::before{content:'\2715';border:0;font-style:normal;font-family:inherit}
