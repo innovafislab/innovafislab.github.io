@@ -6,7 +6,7 @@ require('./base.js')({p:'_met-ear.html',w:1500,h:900},async T=>{const {p,ev,ok,w
  hoja=(t,l)=>{const d=new Date(t);return DS[d.getUTCDay()]+' '+d.getUTCDate()+' '+MES[d.getUTCMonth()]+' '+d.getUTCFullYear()+' '+l+' '+d2(d.getUTCHours())+':00 UTC'};
  let s,q,r,a,Z;
  // sin conexión (base.js no deja salir de aquí)
- await w(2500);q=await cal();ok('sin conexión, lo dice en la hoja del calendario',/Sin conexión/.test(q)&&/No llegan los datos de hoy/.test(q),q);s=await S();ok('y sigue en el día de hoy',s.dia===0,s);ok('el globo se ve igual',await ev(()=>__app.NF()>0&&__app.FOTO.suelo===2));
+ await w(2500);q=await cal();ok('sin conexión, lo dice en la hoja del calendario',/Sin conexión/.test(q)&&/Sin datos de hoy/.test(q),q);s=await S();ok('y sigue en el día de hoy',s.dia===0,s);ok('el globo se ve igual',await ev(()=>__app.NF()>0&&__app.FOTO.suelo===2));
  await dia('DANA').click();await pasa(()=>__app.quieta()&&__app.DV()===1);ok('los días guardados funcionan sin salir de la web',/29 oct 2024 DANA de Valencia 12:00 UTC/.test(await cal()),await cal());await dia('Hoy').click();await w(500);
  // vuelve la conexión: aparece solo
  await red(p,R);await pasa(()=>__app.VIVO.Z.est===2,null,40000);ok('al volver la conexión, el día de hoy aparece solo',true);await quieto();await pasa(()=>__app.NUB()===1);

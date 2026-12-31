@@ -11,7 +11,7 @@ def incluye(t, d):
 def cambia(t, a, b):
     assert t.count(a) == 1, (a[:70], t.count(a)); return t.replace(a, b)
 head = cambia('\n'.join(L(1, 144)), '<title>Campo magnético de una bobina · INNOVA-FIS-LAB</title>', '<title>'+T+' · INNOVA-FIS-LAB</title>')
-tail = cambia(cambia('\n'.join(L(1244, len(B))), "encodeURIComponent('\"'+'Campo magnético'+'\"')", "encodeURIComponent('\"'+'"+T+"'+'\"')"), 'var N={"ampliacion": "Ampliación de Física"},l=\'ampliacion\'', 'var N='+json.dumps({LAB: LABN}, ensure_ascii=False)+',l=\''+LAB+'\'')
+tail = cambia(cambia('\n'.join(L(1244, len(B))), "encodeURIComponent('\"'+'Campo magnético'+'\"')", "encodeURIComponent('\"'+'"+T+"'+'\"')"), "l='ampliacion';try{var q=", "l='"+LAB+"';try{var q=")
 # de build.py se toman el arreglo del botón de atrás (al cerrar algo nada más abrirlo, retrocedía dos pasos) y el botón del sonido, para que sean siempre los mismos
 for a, b in __import__('ast').literal_eval(re.search(r'^HS = (\[.*\])$', R(M/'build.py'), re.M).group(1)): tail = cambia(tail, a, b)
 SND = re.search(r"SND = '''(.*?)'''", R(M/'build.py'), re.S).group(1)
