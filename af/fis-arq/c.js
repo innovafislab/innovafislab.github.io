@@ -18,7 +18,7 @@ function paso(dt){if(dt<=0)return true;let mv=false;const ks=S.p?4:S.e;
  // para medir una esfera se descuelga y se deja en el paño, con las demás; si entonces se elige otra, no hay nada que colgar hasta el final
  {const o=CM.on?1:0;if(D.de!==o&&!D.tr&&D.k<4&&(D.de>0||D.h>HF[0]-.0015)){if(!D.de)D.xs=D.x;D.de=o?Math.min(1,D.de+dt/.80):CM.s<.35?D.de:Math.max(0,D.de-dt/.80);if(!D.de)D.x=D.v=0;mv=true}if(D.de===1&&D.k!==S.e){D.k=S.e;mv=true}}
  // cambio de esfera o de parte: primero sube el brazo; después, las piezas van y vienen
- if(!quieto()&&!D.tr&&!D.de&&!CM.on&&D.h>HF[D.p]-.0015&&D.a.every(v=>v===0||v===1)){D.tr=1e-6;D.ok=D.k;D.tk=ks;D.op=D.p;D.tp=S.p;D.T=D.op===D.tp?1.05:2.3;D.xs=D.x}
+ if(!quieto()&&!D.tr&&!D.de&&!CM.on&&D.h>HF[D.p]-.0015&&D.a.every(v=>v===0||v===1)){D.tr=1e-6;D.ok=D.k;D.tk=ks;D.op=D.p;D.tp=S.p;D.T=D.op===D.tp?1.05:TALL?3.2:2.3;D.xs=D.x}
  if(D.tr){D.tr+=dt/D.T;mv=true;const f=D.op===D.tp?.12:.05;D.x=D.xs*Math.max(0,1-D.tr/f)**2;D.v=0;if(D.tr>=1){D.tr=0;D.k=D.tk;D.p=D.tp;D.x=0;D.v=0;mcSync()}}
  // las pesas, de una en una, con el brazo arriba
  if(quieto()&&D.k===4&&!pesOk()&&D.h>HF[1]-.0015)for(let i=0;i<NP;i++){const on=i<S.n,v=D.a[i];if(on&&v<1&&(i===0||D.a[i-1]>=(v>0?0:.45))){const w=Math.min(1,v+dt/.80);D.a[i]=i>0&&w>=1&&D.a[i-1]<1?.9999:w;mv=true}else if(!on&&v>0&&(i===NP-1||D.a[i+1]<=(v<1?1:.55))){D.a[i]=Math.max(0,v-dt/.80);mv=true}}
@@ -32,7 +32,7 @@ function paso(dt){if(dt<=0)return true;let mv=false;const ks=S.p?4:S.e;
 /* ================= todo en su sitio ================= */
 const arco=(a,b,t,al)=>{const s=ease(t);return a.clone().lerp(b,s).add(V3(0,al*Math.sin(Math.PI*s),0))},Q0=new THREE.Quaternion(),EJY=V3(0,1,0),sst2=(a,b,x)=>{const t=cl((x-a)/(b-a),0,1);return t*t*(3-2*t)};
 // el vaso y la probeta se cambian el sitio resbalando por la mesa, cada uno por un lado; f: 0, bajo el dinamómetro; 1, detrás
-const via=(f,k)=>{const s=ease(f),w=Math.sin(Math.PI*s)*k;return V3(ESP.x*s+.731*w,0,ESP.z*s+.682*w)};
+const via=(f,k)=>{const s=ease(f),w=Math.sin(Math.PI*s)*k/Math.hypot(ESP.x,ESP.z);return V3(ESP.x*s-ESP.z*w,0,ESP.z*s+ESP.x*w)};
 function ponV(p){VA.g.position.copy(via(p,.056));PR.g.position.copy(via(1-p,-.046))}
 function wSync(){const h=D.h,s=D.tr,G0=V3(0,h-DT.g-D.x,0),cp=D.op!==D.tp;ARM.position.y=h;DIN.g.position.set(0,h,0);DIN.set(D.x);
  const u1=s?cl(s/(cp?.40:.72),0,1):0,u3=s?cl(cp?(s-.60)/.40:(s-.28)/.72,0,1):0,uv=s&&cp?cl((s-.30)/.36,0,1):0;ponV(cp&&s?(D.op?1-uv:uv):D.p);
@@ -64,7 +64,7 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={p:Math.round(f('p',0,1,0)
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.17,.22],T:[-.22,.24],P:[-.15,.18]};
 // en el móvil en vertical, el paño va delante y los recuadros, en la pared, a la derecha del dinamómetro: así el montaje llena la altura
-function layout(){const t=TALL;tiende(t?.066:.264,t?.168:.036,t?-.05:-.035);CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=t?1.42:-.10;CAL_T.position.set(t?-.112:.232,.0004,t?.262:-.108);if(typeof PIN!=='undefined')PIN.zone=t?false:undefined;box.classList.toggle('alto',t);
+function layout(){const t=TALL;ESP.set(t?.560:.140,0,t?-.100:-.150);tiende(t?.066:.264,t?.168:.036,t?-.05:-.035);CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=t?1.42:-.10;CAL_T.position.set(t?-.112:.232,.0004,t?.262:-.108);if(typeof PIN!=='undefined')PIN.zone=t?false:undefined;box.classList.toggle('alto',t);
  D.lay=1;CM.sync();if(D.h)wSync()}
 // la probeta con su portapesas pide mucha más altura que el vaso: en la primera parte la vista está más cerca. Al cambiar de parte se acerca o se aleja despacio, si nadie la ha movido
 const encuadra=()=>{if(touched||!DESK.ready)return;DESK.pts=null;DESK.res=null;const v=fitV0();flyTo(v.tg,v.dist,v.az,v.el);touched=false};
@@ -86,7 +86,7 @@ const HLG={};for(let i=0;i<NE;i++)HLG['e'+i]=[ESF[i].B];HLG.por=[PB];
 // el encuadre de cada parte: el pie, lo que hay en la mesa y hasta donde sube el brazo en ella. La varilla sigue más arriba
 SOP.g.userData.noFit=ARM.userData.noFit=true;for(const o of[DIN.g,VA.g,PR.g,POS,...ESF.map(e=>e.g),...HILA.map(h=>h.g),...PEW.map(p=>p.g)])o.userData.noFit=true;
 const PIE=(()=>{const o=[],v=V3();SOP.g.updateMatrixWorld(true);SOP.g.traverse(q=>{const p=q.isMesh&&q.geometry.attributes.position;if(p)for(let i=0;i<p.count;i+=7){v.fromBufferAttribute(p,i).applyMatrix4(q.matrixWorld);if(v.y<.06)o.push(v.clone())}});return o})();
-DESK.more=()=>{const o=PIE.slice(),c=(x,z,r,h)=>{for(const a of[0,1,2,3])for(const y of[0,h])o.push(V3(x+r*Math.cos(a*1.571),y,z+r*Math.sin(a*1.571)))},p=S.p;c(p?ESP.x:0,p?ESP.z:0,.047,VH);c(p?0:ESP.x,p?0:ESP.z,.018,PR.h);o.push(V3(RX,HF[p]+.030,RZ),V3(-.17,HF[p]+.02,RZ-.03),V3(.012,HF[p]+.012,0));for(const x of[-1,1])for(const z of[-1,1])o.push(GPA.localToWorld(V3(x*PW/2,0,z*PD/2)));if(p)o.push(V3(RX,YRT,RZ));return o};
+DESK.more=()=>{const o=PIE.slice(),c=(x,z,r,h)=>{for(const a of[0,1,2,3])for(const y of[0,h])o.push(V3(x+r*Math.cos(a*1.571),y,z+r*Math.sin(a*1.571)))},p=S.p;if(TALL){c(0,0,p?.018:.047,p?PR.h:VH);for(const x of[-1,1])for(const z of[-1,1])o.push(V3(-.212+x*.067,0,.124+z*.094))}else{c(p?ESP.x:0,p?ESP.z:0,.047,VH);c(p?0:ESP.x,p?0:ESP.z,.018,PR.h)}o.push(V3(RX,HF[p]+.030,RZ),V3(-.17,HF[p]+.02,RZ-.03),V3(.012,HF[p]+.012,0));for(const x of[-1,1])for(const z of[-1,1])o.push(GPA.localToWorld(V3(x*PW/2,0,z*PD/2)));if(p)o.push(V3(RX,YRT,RZ));return o};
 
 
 /* ================= la escala del dinamómetro y el recipiente, de cerca ================= */
