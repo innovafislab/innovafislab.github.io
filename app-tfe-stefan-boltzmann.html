@@ -3208,6 +3208,8 @@ const HLG={kf:[FUE.k.B]};
 
 // las cifras se leen en los propios polímetros, también en el móvil: no hay ventanitas, y solo se busca sitio para el panel
 ventanitas({el:document.createElement('div')});
+// en apaisado, la hoja de la pared se corre lo justo para que la bombilla, desde la vista de partida, caiga en el hueco que hay entre los dos circuitos
+{const f=fitV0;fitV0=()=>{const v=f();if(!TALL){const e=v.dist*Math.cos(v.el),a=v.tg.x+e*Math.sin(v.az),b=v.tg.z+e*Math.cos(v.az),l=PSO.lam(),g=HOJ.g.position,x=a+(l.x-a)*(g.z-b)/(l.z-b)+.0025;if(Math.abs(x-g.x)>.0015){HOJ.sit(x,g.y,HOJ.s);BAKE.request();invalidate()}}return v}}
 
 /* ================= radiación y corriente (vista añadida: en el laboratorio no se ve) ================= */
 // El filamento radia hacia todos los lados: unos rayos quietos, que se notan más cuanto más radia. De todos, solo los que entran por el tubo negro y llegan hasta el cono de la termopila la calientan: es el haz que se dibuja entero.
