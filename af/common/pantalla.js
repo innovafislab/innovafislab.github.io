@@ -14,6 +14,8 @@ var st=D.createElement('style');st.textContent=
  // la altura de verdad de la pantalla: con html body:not(#_):not(#_) gana a la de la plantilla (100dvh), de pie y tumbado
  '@media '+PEQ+'{html body:not(#_):not(#_){height:var(--alto,100vh)}}@supports (height:100svh){@media '+PEQ+'{html body:not(#_):not(#_){height:min(100svh,var(--alto,100svh))}}}'
 +'@media '+PEQ+'{html body.pcom:not(#_) main>.left{bottom:auto;height:var(--alto,100%)}}'
+// los mandos, con el móvil tumbado, cuando no caben todos en su columna (--mk, en cabe())
++'@media '+TUM+'{html body:not(#_):not(#_) .mctl.mk-enc{width:var(--mw)!important;height:var(--mh)!important;min-width:0!important;max-width:none!important;max-height:none!important;transform:translate(var(--mx,0px),var(--my,0px)) scale(var(--mk));transform-origin:0 0}}'
 +'html body .pcb.pcb.fbtn{position:absolute;left:0;top:calc(100% + 6px);width:30px;height:30px;min-width:0;min-height:0;margin:0;padding:0;display:flex;align-items:center;justify-content:center;border-radius:8px;pointer-events:auto}'
 +'.pcb.fbtn svg{width:17px;height:17px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}'
 // en el móvil, algo más de sitio para el dedo, sin quitárselo a los botones de encima
@@ -53,6 +55,14 @@ function alto(){if(!matchMedia(PEQ).matches)return;var v=window.visualViewport,h
  if(v){if(v.scale>1.02)return;h=Math.min(h,v.height)}h=Math.floor(h*10)/10;if(h<120||Math.abs(h-ALT)<.5)return;var p=ALT;ALT=h;H.style.setProperty('--alto',h+'px');if(p&&D.body)dispatchEvent(new Event('resize'))}
 function altos(){alto();ALV.forEach(clearTimeout);ALV=[60,200,450,900,1600].map(function(t){return setTimeout(alto,t)})}
 alto();addEventListener('resize',alto);['orientationchange','pageshow','load'].forEach(function(n){addEventListener(n,altos)});['fullscreenchange','webkitfullscreenchange'].forEach(function(n){D.addEventListener(n,altos)});if(window.visualViewport)visualViewport.addEventListener('resize',alto);if(screen.orientation&&screen.orientation.addEventListener)screen.orientation.addEventListener('change',altos);
+// Con el móvil tumbado, los mandos van en una columna estrecha, y en una pantalla muy baja (con las barras del navegador a la vista, o un iPhone) los últimos quedaban fuera. Si no caben, se encogen lo justo para que se vean todos. Se vuelve a mirar cuando cambia de tamaño la columna o una de sus filas (al cambiar de parte, por ejemplo)
+var MK=0,MKR=null,MKN=0;
+function cabe(){var m=q('.left>.mctl');if(!m)return;var s=m.style,R,W,h,k=function(n,v){v==null?s.removeProperty(n):s.setProperty(n,v)},cab=function(){return m.scrollHeight<=m.clientHeight+1},
+ pon=function(c){var e=c<1,r;m.classList.toggle('mk-enc',e);k('--mk',e?c:null);k('--mw',e?W/c+'px':null);k('--mh',e?h/c+'px':null);k('--mx');k('--my');if(e){r=m.getBoundingClientRect();k('--mx',R.left-r.left+'px');k('--my',R.top-r.top+'px')}};
+ if(!matchMedia(TUM).matches){if(MK){pon(1);MK=0}return}
+ pon(1);if(m.clientHeight<60||cab()){MK=0;return}R=m.getBoundingClientRect();W=R.width;h=R.height;
+ var a=.62,b=1,i,c;for(i=0;i<6;i++){c=Math.round((a+b)*500)/1000;pon(c);if(cab())a=c;else b=c}pon(a);MK=a}
+function mandos(){var m=q('.left>.mctl');if(!m||MKR||!window.ResizeObserver)return;var ob=function(){MKR.disconnect();MKR.observe(m);[].forEach.call(m.children,function(e){MKR.observe(e)})};MKR=new ResizeObserver(function(){cancelAnimationFrame(MKN);MKN=requestAnimationFrame(cabe)});ob();new MutationObserver(ob).observe(m,{childList:true});var u=0;addEventListener('resize',function(){clearTimeout(u);u=setTimeout(cabe,250)})}
 var fs=function(){return D.fullscreenElement||D.webkitFullscreenElement},en=function(){return H.lang==='en'},q=function(s){return D.querySelector(s)},movil=function(){return matchMedia('(max-width:820px),(max-height:520px)').matches};
 function pinta(){
  var t=on?en()?'Exit full screen (Esc)':'Salir de la pantalla completa (Esc)':en()?'Full screen':'Pantalla completa';
@@ -105,5 +115,5 @@ function listo(){
  D.addEventListener('keydown',function(e){if(e.key==='Escape'&&on&&!fs()&&!e.defaultPrevented)pon(false)});
  new MutationObserver(pinta).observe(H,{attributes:true,attributeFilter:['lang']});new MutationObserver(rotula).observe(B,{attributes:true,attributeFilter:['class']});if(F())new MutationObserver(rotula).observe(F(),{childList:true,characterData:true,subtree:true});
  if(window.ResizeObserver)new ResizeObserver(sitio).observe(c);addEventListener('resize',function(){if(P!==null){ya();return}if(on){an=Math.max(an,innerWidth);al=Math.max(al,innerHeight)}sitio()})}
-if(D.readyState!=='loading')listo();else D.addEventListener('DOMContentLoaded',listo)
+var va=function(){listo();mandos()};if(D.readyState!=='loading')va();else D.addEventListener('DOMContentLoaded',va)
 })();
