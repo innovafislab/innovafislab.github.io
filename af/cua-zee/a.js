@@ -12,7 +12,7 @@ const PSU=fuenteZ(SC),ORD=ordenadorZ(SC),CBS={},enL=q=>MX(q[0],0,q[1],0,q[2]);
 function cables(k){const l=LAY[k],B=new Body(SC),R=new Body(B.g),F=enL(l.psu),G=mul(enL(l.mon),MX(0,ALM,0)),P=enL(l.pc),H=[],T=k==='T',zb=SCN.tbl.z0,q=(a,z,v,o,D=B)=>cuTub(D,cuCab(a,z,v,o,H),M.cab),fin=x=>cuCae(x,.0028).Z,
   a=LAM.cab,b=enMar(F,PSU.cab),c=CAZ.usb,d=enMar(P,ORD.usb),h1=enMar(P,ORD.pch),h2=enMar(G,ORD.hd),r1=enMar(P,ORD.pcr),r2=enMar(G,ORD.re);
  // de la lámpara a su fuente, por detrás del banco
- q(a,b,T?[[a.p.x+.030,a.p.y-.004,-.020],[a.p.x+.046,.130,-.080],[a.p.x+.020,.024,-.130],[b.p.x+.130,b.p.z+.030],[b.p.x+.062,.012,b.p.z+.040]]:[[a.p.x+.030,a.p.y-.004,-.020],[a.p.x+.046,.130,-.080],[a.p.x+.030,.024,-.140],[b.p.x+.070,b.p.z+.090],[b.p.x+.022,.012,b.p.z+.050]],{r:.0031,k2:.020});
+ q(a,b,T?[[a.p.x+.030,a.p.y-.004,-.020],[a.p.x+.046,.130,-.080],[a.p.x+.024,.024,-.134],[b.p.x+.096,b.p.z+.062],[b.p.x+.040,.012,b.p.z+.047]]:[[a.p.x+.030,a.p.y-.004,-.020],[a.p.x+.046,.130,-.080],[a.p.x+.030,.024,-.140],[b.p.x+.070,b.p.z+.090],[b.p.x+.022,.012,b.p.z+.050]],{r:.0031,k2:.020});
  // de la cámara al ordenador
  q(c,d,T?[[c.p.x-.036,c.p.y-.016,-.004],[c.p.x-.050,.120,-.026],[c.p.x-.036,.022,-.070],[-.500,-.078],[-.452,-.090],[-.433,-.113]]:[[c.p.x-.034,c.p.y-.016,-.004],[c.p.x-.046,.120,-.026],[c.p.x-.034,.022,-.070],[d.p.x-.030,d.p.z+.060]],{r:.0023});
  // del ordenador al monitor, y los de red, que se van por detrás de la mesa. Los del monitor bajan pegados a su columna, por detrás. w: punto dado desde uno de los dos aparatos
