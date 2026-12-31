@@ -1,7 +1,7 @@
 /* ================= parámetros del montaje ================= */
 // Los valores que cambian con el código: los mismos que daba la versión anterior con cada código
 const HP=COD.q('newton',604333141,'E5v6UOWNvgsjNZyJHDqu8Qo7nkDYu0Li36ZbUyECHHoKwPECkounVCOJUQQ0vbbDJpeb99l/t2AvQH1Y81kwir/tqccig+WYRFnU9ByambZpGoLROw/Sh+jKqWQZKp/eugJbukZTokf5Qhx5LBqwUr5aYA==');
-sala({ca:2.1,az:-75});mate();mesaSuave();
+sala({ca:2.1,az:-75});LAB3.u.uLv.des=1.7;mate();mesaSuave();
 // YSU: el suelo del laboratorio (lab3d.js), donde se para el portapesas
 const YSU=SCN.suelo;
 /* ================= el carril ================= */
