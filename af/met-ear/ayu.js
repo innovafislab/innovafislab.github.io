@@ -30,7 +30,7 @@ const AYU=(()=>{
  mas('rug','Mapa','Los cuarenta rugientes','Si tu región está tan al sur, lo normal es que haga mucho viento, porque casi no hay tierra que lo frene, y las borrascas pasan una detrás de otra.');
  /* ----- la lectura, la fecha y los mandos ----- */
  mas('mar','Globo','Punto de medida','Es el sitio del que se lee el valor. En cada perfil, tócalo una vez y no lo muevas al cambiar de nivel, porque las temperaturas tienen que ser del mismo punto.');
- mas('lec','Lectura','Lo que se mide','Aquí se lee el valor del mapa en el punto elegido, la temperatura, con una décima de grado. Debajo, su latitud y su longitud, que también se anotan.');
+ mas('lec','Lectura','Lo que se mide','Aquí se lee el valor del mapa en el punto elegido, la temperatura, con una décima de grado. A su derecha, la latitud y la longitud del punto, que también se anotan.');
  mas('esc','Lectura','Escala de colores','Dice qué valor tiene cada color, y así se puede describir toda la región de un vistazo, sin ir punto por punto. La marca blanca es el valor del punto elegido.');
  mas('cal','Fecha','Día y hora que se ven','Los tres perfiles tienen que ser de la misma hora. Anótala. Es la UTC; en la península es una hora más en invierno y dos más en verano.');
  mas('d0','Fecha','Hoy','Con él se hace la práctica. Son las últimas 24 horas. Las nubes llegan con menos de hora y media de retraso; los mapas se renuevan cada seis horas.');
