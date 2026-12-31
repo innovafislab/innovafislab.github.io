@@ -29,7 +29,7 @@ function wSync(){const t=D.t%1000,hz=D.h;ARM.position.y=hz;const s=D.tr,cam=s>0&
  for(let i=0;i<3;i++){const q=DIN[i],hang=s>0?(i===D.od&&i===D.td):i===D.d;q.set(hang?D.x:0);if(hang){q.g.position.set(0,hz,0);q.g.quaternion.copy(Q1)}else if(s>0&&(i===D.od||i===D.td)){const sale=i===D.od,u=sale?cl(s/.72,0,1):cl((s-.28)/.72,0,1),A=V3(0,hz,0);const w=sale?u:1-u;q.g.position.copy(descuelga(A,DT[i],w));tumba(q.g.quaternion,w)}else{q.g.position.copy(DT[i]);q.g.quaternion.copy(QT)}}
  // cada esfera: dónde está, hacia dónde queda el taladro (g.rotation.y) y cómo cae su cordón (k: 0, estirado; 1, suelto). Por el aire va colgada de él
  const C=V3(0,hz-LRE-D.x,0);for(let i=0;i<NE;i++){const g=ESF[i].g,W=WH[i];W.y=PAN.y+rad(i);let w=0;if(s>0){if(i===D.oe&&i===D.te){const u=s<.5?cl(s/.5,0,1):cl((1-s)/.5,0,1);g.position.copy(cad?arco(C,V3(.075,hz-LRE,.05),u,0):C)}else if(i===D.oe)g.position.copy(arco(C,W,w=cl(s/.72,0,1),.06));else if(i===D.te)g.position.copy(arco(C,W,w=1-cl((s-.28)/.72,0,1),.06));else{g.position.copy(W);w=1}}else{w=i===D.e?0:1;g.position.copy(w?W:C)}
-  let k=ease(cl((w-.62)/.38,0,1)),y=GYE+(WY[i]-GYE)*ease(w);const u=CM.u[i];if(u>0){g.position.copy(arco(g.position,V3(XME,rad(i),ZME),u,.05));k=Math.max(k*(1-ease(cl(u/.30,0,1))),ease(cl((u-.66)/.34,0,1)));y+=(YME-y)*ease(u)}g.rotation.y=y;CUE[i].set(k)}
+  let k=ease(cl((w-.62)/.38,0,1)),y=GYE+(WY[i]-GYE)*ease(w);const u=CM.u[i];if(u>0){const [x,z]=LME();g.position.copy(arco(g.position,V3(x,rad(i),z),u,TALL?.11:.05));k=Math.max(k*(1-ease(cl(u/.30,0,1))),ease(cl((u-.66)/.34,0,1)));y+=(YME-y)*ease(u)}g.rotation.y=y;CUE[i].set(k)}
  VA.W.u.uHl.value=D.y;VA.W.visible=true;CAU.upd(D.y);{const q=ESF[D.e].g.position,i=s>0||CM.u[D.e]>0?-1:D.e;VA.W.u.uOb.value.set(q.x,i<0?9:q.y,q.z,rad(D.e))}VA.W.u.uRp.value.set(.0011*D.rip,t*30,0,0);if(AUGON)augStep()}
 const sig=()=>{mcSync();invalidate()};
 function setH(v){v=cl(v,HLOW,HTOP);if(v===S.h)return;S.h=v;sig()}
@@ -40,12 +40,15 @@ function reinicio(){S=initState();applyState();mcSync()}
 function sesLoad(s,x,f){const ok=(a,n,p,q)=>Array.isArray(a)&&a.length===n&&a.every(v=>v>p&&v<q);if(!(ok(x.D,NE,34,36)&&ok(x.r,NE,1000,13000)&&ok(x.k,3,.9,1.1)))return;LAB={D:x.D,r:x.r,k:x.k};const e=Math.round(f('e',0,4,1)),d=Math.round(f('d',0,2,1)),m=Math.round(f('m',0,4,1));S={e,d,h:f('h',HLOW,HTOP,H00),m,q:f('q',LAB.D[m],70)}}
 
 /* ================= el diámetro de cada esfera, con el calibre ================= */
-// La esfera se deja en la mesa, delante del vaso, con el taladro de delante atrás, para medirla donde no hay agujero. El calibre va inclinado (TCA), con la cara hacia arriba: la regla toca la esfera por detrás y las patas bajan por los lados sin llegar a la mesa
-const XME=.012,ZME=.165,YME=-Math.PI/2,TCA=.90,CM=calAqui({open(){S.m=S.e},listo:i=>i!==D.e||!D.tr&&D.h>HTOP-.0015,P:ESN.map((n,i)=>({q0:45,a:30,b:60,sal:V3(0,.060,0),lo:()=>LAB.D[i],m:()=>mul(MX(XME,rad(i),ZME,-TCA),MX(-rad(i),rad(i),-.0015)),v(){const K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect;return CAM.aspect>1?[V3(XME+(innerHeight<=520?-.003:.006),.026,ZME-.004),Math.max(.205,.170/K),-.08,.62]:[V3(XME+.018,.015,ZME+.003),.124/K,-.08,.62]}}))});
+// La esfera se deja en la mesa, delante del vaso (en el móvil de pie, a la derecha: delante está el paño), con el taladro de delante atrás, para medirla donde no hay agujero. El calibre va inclinado (TCA), con la cara hacia arriba: la regla toca la esfera por detrás y las patas bajan por los lados sin llegar a la mesa
+const LME=()=>TALL?[.290,.055]:[.012,.165],YME=-Math.PI/2,TCA=.90,CM=calAqui({open(){S.m=S.e},listo:i=>i!==D.e||!D.tr&&D.h>HTOP-.0015,P:ESN.map((n,i)=>({q0:45,a:30,b:60,sal:V3(0,.060,0),lo:()=>LAB.D[i],via:()=>TALL?[V3(-.02,.16,.21),V3(.18,.16,.13)]:[],m(){const [x,z]=LME();return mul(MX(x,rad(i),z,-TCA),MX(-rad(i),rad(i),-.0015))},v(){const [x,z]=LME(),K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect;return CAM.aspect>1?[V3(x+(innerHeight<=520?-.003:.006),.026,z-.004),Math.max(.205,.170/K),-.08,.62]:[V3(x+.018,.015,z+.003),.124/K,-.08,.62]}}))});
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[-.18,.36],T:[-.24,.42],P:[-.16,.32]};
-function layout(){}
+const VW={S:[-.18,.36],T:[-.20,.29],P:[-.16,.32]};
+// en el móvil de pie, el paño y los otros dos dinamómetros van delante, y los recuadros, en la pared, a la derecha: así el montaje llena la altura. La varilla sigue más arriba
+function layout(){const t=TALL;tiende(t?.062:.256,t?.163:-.062);DT.forEach((p,i)=>p.set(t?.200:.410,.0080,(t?.236:.030)+i*(t?.0285:.0300)));CAL_T.rotation.z=t?1.42:.05;CAL_T.position.set(t?-.118:-.150,.0004,t?.281:.120);SOP.g.userData.noFit=t;PIN.zone=t?false:undefined;box.classList.toggle('alto',t);CM.sync();wSync()}
+const PIE=(()=>{const o=[],v=V3();SOP.g.updateMatrixWorld(true);SOP.g.traverse(q=>{const p=q.isMesh&&q.geometry.attributes.position;if(p)for(let i=0;i<p.count;i+=7){v.fromBufferAttribute(p,i).applyMatrix4(q.matrixWorld);if(v.y<.06)o.push(v.clone())}});return o})();
+DESK.more=()=>TALL?PIE.concat(V3(RX-.03,HTOP+.030,RZ),V3(.012,HTOP+.014,0),V3(.245,0,.20)):[];
 // lo que cuelga se sube y se baja arrastrándolo
 const subir=h=>{if(D.tr||D.e!==S.e||D.d!==S.d)return null;const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const o=S.h-p.y;return {move(){const q=planePt(n,h.point);if(q)setH(q.y+o)},end(){}}};
 // se coge de cualquier sitio de lo que cuelga, o de su alrededor (gesto.js). Solo con un gesto de arriba abajo: de lado, gira la vista
@@ -53,18 +56,16 @@ const SUB=porGesto({v:subir});zonaG(ARM,'arm',()=>D.tr||D.e!==S.e||D.d!==S.d?nul
 const KEYS={arm:{grab:SUB,mar:1,dbl:()=>[V3(-.03,D.h,0),.34,-.2,.2]},vas:{grab:(h,e)=>!D.tr&&ray.ray.distanceToPoint(V3(0,D.z,0))<DED?SUB(h,e):null,dbl:()=>[V3(0,.075,0),.34,-.10,.22]},...CM.keys};
 for(let i=0;i<NE;i++){tag(ESF[i].B,'e'+i);tag(CUE[i].B,'e'+i);KEYS['e'+i]={grab:(h,e)=>D.e===i?SUB(h,e):null,mar:()=>D.e===i,tap(){esfera(i)},dbl:()=>D.e===i?[V3(0,D.z+.022,0),.30,-.12,.16]:false}}
 for(let i=0;i<3;i++){tag(DIN[i].B,'d'+i);{const q=new THREE.Mesh(new THREE.CylinderGeometry(.0110,.0110,DR.L,14,1).translate(0,-DR.T0-DR.L/2,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k:'d'+i,pick:true,noFit:true,noFis:true};DIN[i].g.add(q)}tag(DIN[i].S,'d'+i);KEYS['d'+i]={grab:(h,e)=>D.d===i?SUB(h,e):null,mar:()=>D.d===i,tap(){dinam(i)},dbl:()=>D.d===i?[V3(0,D.h-LT0-.040,0),.30,-.05,.06]:false}}
-for(const k in KEYS){const K=KEYS[k];if(K.dbl&&/^[ed]\d/.test(k)){const f=K.dbl;K.dbl=()=>f()||[V3(.24,.03,.02),.36,.0,.62]}}
+for(const k in KEYS){const K=KEYS[k];if(K.dbl&&/^[ed]\d/.test(k)){const f=K.dbl;K.dbl=()=>f()||(TALL?[V3(.050,.01,.220),.44,.0,.72]:[V3(.24,.03,.02),.36,.0,.62])}}
 tag(AR,'arm');zonaV(SC,'vas',.0464,.001,VH);
 const HLG={arm:[AR]};for(let i=0;i<NE;i++)HLG['e'+i]=[ESF[i].B,CUE[i].B];for(let i=0;i<3;i++)HLG['d'+i]=[DIN[i].B,DIN[i].S];
 
 /* ================= la escala y la esfera, de cerca ================= */
 const UPY=V3(0,1,0),FZ=V3(0,0,-1),fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},rz=(l,c)=>{const d=document.createElement('div');d.className='rz '+(c||'');d.setAttribute('role','img');d.setAttribute('aria-label',l);return d};
-// El vaso se ve como en el montaje, un poco desde arriba, y más de cerca: ahí se ve cómo entra la esfera en el agua y si la cubre del todo. Va debajo de la escala; en el móvil de pie, suelto, en el hueco que queda a la derecha del dinamómetro (pinV), y así el montaje no se hace más pequeño
-const RZ1=rz('La escala del dinamómetro, junto al indicador rojo','r1'),[RZ2,RZ3]=[0,1].map(()=>rz('La esfera y el vaso, de cerca','r2')),
- verV=(r,br)=>{if(r.offsetParent)drawPers(rectIn(r,br),V3(-.055,.150,.430),V3(-.001,.0635,0),19.6,{antes(){SOP.g.visible=false},luego(){SOP.g.visible=true}})},
- PIN=mkPin('pinL','','El dinamómetro y el vaso, de cerca',{cls:'lect fix',draw(br){AG.visible=false;drawOrtho(rectIn(RZ1,br),V3(0,D.h-LT0-D.x,0),FZ,UPY,.0225,{near:.03,far:.03,bg:CLARO,e:['y',D.h-LT0]});verV(RZ2,br);AG.visible=AUGON}}),
- PIV=mkPin('pinV','','El vaso, de cerca',{cls:'lect fix',zone:false,draw(br){AG.visible=false;verV(RZ3,br);AG.visible=AUGON}});
-PIN.el.append(fig('Dinamómetro (N)',RZ1),fig('La esfera',RZ2));PIV.el.append(fig('La esfera',RZ3));
+// El vaso se ve como en el montaje, un poco desde arriba, y más de cerca: ahí se ve cómo entra la esfera en el agua y si la cubre del todo
+const RZ1=rz('La escala del dinamómetro, junto al indicador rojo','r1'),RZ2=rz('La esfera y el vaso, de cerca','r2'),
+ PIN=mkPin('pinL','','El dinamómetro y el vaso, de cerca',{cls:'lect fix',draw(br){AG.visible=false;drawOrtho(rectIn(RZ1,br),V3(0,D.h-LT0-D.x,0),FZ,UPY,.0225,{near:.03,far:.03,bg:CLARO,e:['y',D.h-LT0]});drawPers(rectIn(RZ2,br),V3(-.055,.150,.430),V3(-.001,.0635,0),19.6,{antes(){SOP.g.visible=false},luego(){SOP.g.visible=true}});AG.visible=AUGON}});
+PIN.el.append(fig('Dinamómetro (N)',RZ1),fig('La esfera',RZ2));
 RECU.on=true; // el recuadro que repite lo que ya se lee en el aparato se retira
 
 /* ================= las fuerzas sobre la esfera (vista añadida: en el laboratorio no se ve) ================= */

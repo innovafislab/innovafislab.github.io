@@ -5,7 +5,7 @@ salaH({az:70});mate();
 const R0=.0175,RAG=.0014,NE=5,ESN=['Aluminio','Hierro','Latón','Cobre','Plomo'],PW=.292,PD=.104,ESF=[],ESM=(()=>{
  // acabado de cada esfera. Ninguna es un espejo: torneado (surcos finos en paralelos), roces en todas direcciones, huellas y, según el metal, óxido. Sobre el paño lo reflejan a él, no la mesa
  const F=(t,r0,r1,o)=>'{vec3 n=normalize(vOP),q=abs(n);float lo=atan(n.z,n.x)*.15915,la=asin(clamp(n.y,-1.,1.));vec4 a=tz(23.,0.),b=tz(56.,.3),c=tz(170.,.6);vec2 h=vec2(fract(n.x*3.7+n.y*2.1),fract(n.z*3.1-n.y*1.7));float hu=smoothstep(.52,.74,a.g)*(.86+.14*sin((n.x*41.+n.y*63.+a.g*16.)*3.));float su=texture2D(tN,vec2(la*'+t+',lo*.5+.2)).a,ro=max(b.b,c.b*.7);'+
-  'vec3 op=vOP*1200.;float od=.16*(sin(op.x*.31+1.7*sin(op.y*.17))+sin(op.y*.29+1.3*sin(op.z*.21)+1.)+sin(op.z*.33+1.9*sin(op.x*.13)+2.));float w=clamp((.00016/gW-.25)/.9,0.,1.);float wt=clamp((.0055/max(fwidth(la)*'+t+',1e-7)-1.2)/2.,0.,1.);roughnessFactor=clamp('+r0+'+'+r1+'*(a.g*.55+hu*.35+ro*.55+(c.r-.5)*.5),.06,1.);normal=bumpN(normal,-vViewPosition,(su-.5)*'+(o.su||'.0000040')+'*w*wt+od*'+(o.on||'.00006')+'-ro*.0000025*w);'+(o.x||'')+'}',p=o=>{const q=refPano(o,PW,PD,'1.25');q.after='if(vWP.x>.095){'+q.after+'}';return q}; // lejos del paño, su reflejo es una mancha que no se entiende
+  'vec3 op=vOP*1200.;float od=.16*(sin(op.x*.31+1.7*sin(op.y*.17))+sin(op.y*.29+1.3*sin(op.z*.21)+1.)+sin(op.z*.33+1.9*sin(op.x*.13)+2.));float w=clamp((.00016/gW-.25)/.9,0.,1.);float wt=clamp((.0055/max(fwidth(la)*'+t+',1e-7)-1.2)/2.,0.,1.);roughnessFactor=clamp('+r0+'+'+r1+'*(a.g*.55+hu*.35+ro*.55+(c.r-.5)*.5),.06,1.);normal=bumpN(normal,-vViewPosition,(su-.5)*'+(o.su||'.0000040')+'*w*wt+od*'+(o.on||'.00006')+'-ro*.0000025*w);'+(o.x||'')+'}',p=o=>{const q=refPano(o,PW,PD,'1.25');q.after='if(abs(vWP.x-uPan.x)<.161&&abs(vWP.z-uPan.y)<.104){'+q.after+'}';return q}; // lejos del paño, su reflejo es una mancha que no se entiende
 
  return [mat('#cfd1d2',.4,.96,p({id:'e1',frag:F('16.','.24','.34',{su:'.0000060',on:'.00003',x:'diffuseColor.rgb*=.86+.16*a.g-.10*hu;'})})),
   mat('#a3a5a7',.3,.98,p({id:'e2',frag:F('7.','.15','.36',{on:'.00004',x:'float ox=smoothstep(.62,.92,a.g*.7+b.g*.35);diffuseColor.rgb*=(.86+.16*b.g-.12*hu)*mix(vec3(1.),vec3(.74,.62,.52),ox*.6);roughnessFactor=min(1.,roughnessFactor+.12*ox);'})})),
@@ -40,7 +40,10 @@ const CUE=(()=>{const pasa=(c,n)=>{const q=new THREE.CatmullRomCurve3(c.map(p=>V
    return {B,L0,set(k){k=Math.round(k*250)/250;if(k===o.u)return false;o.u=k;pon(o,k,P.array,N.array);P.needsUpdate=N.needsUpdate=true;B.deforma(m);return true}}})})();
 /* ================= el paño en el que descansan ================= */
 // WH[i]: sitio de cada esfera; WY[i]: hacia dónde queda su taladro. El cordón cae hacia delante
-const BX=.256,BZ=-.062,DXE=.0545,WH=[0,1,2,3,4].map(i=>V3(BX+(i-2)*DXE+[.001,-.0015,.001,.0005,-.001][i],PAN.y+R0,BZ-.0195+[.002,-.003,.001,-.002,.003][i])),WY=[.10,-.16,.05,.18,-.12];pano(SC,BX,BZ,PW,PD,.012);uPan.value.set(BX,BZ,Math.cos(.012),Math.sin(.012));
+// tiende(x, z) lo coloca, con ellas encima: a la derecha del soporte o, en el móvil de pie, delante (layout)
+const DXE=.0545,GPA=new THREE.Group(),WH=[0,1,2,3,4].map(()=>V3(0,PAN.y+R0,0)),WY=[.10,-.16,.05,.18,-.12];SC.add(GPA);pano(GPA,0,0,PW,PD,0);GPA.rotation.y=.012;
+function tiende(x,z){GPA.position.set(x,0,z);GPA.updateMatrixWorld(true);uPan.value.set(x,z,Math.cos(.012),Math.sin(.012));WH.forEach((p,i)=>{p.x=x+(i-2)*DXE+[.001,-.0015,.001,.0005,-.001][i];p.z=z-.0195+[.002,-.003,.001,-.002,.003][i]})}
+tiende(.256,-.062);
 
 /* ================= los tres dinamómetros ================= */
 // Los del laboratorio: cada alcance, con su color. LT0: del punto del que cuelga al cero de la escala; LGA: del cero a la punta del gancho, sin carga
