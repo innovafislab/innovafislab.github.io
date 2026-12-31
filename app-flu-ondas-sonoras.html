@@ -2754,7 +2754,7 @@ function sesLoad(s,x,f){const nu=(q,a,b)=>typeof q==='number'&&q>a&&q<b;if(!(nu(
 // Se mide la barra de la derecha: la pata fija entra entre las dos barras, y la móvil, por fuera. La regla del calibre queda por encima de los extremos, algo inclinada hacia atrás, como se sujeta para que le dé la luz
 const YJ=.027,bmm=()=>(S.t?LAB.bl:LAB.b)*1000,fM=()=>S.t?DG[0]:DP[D.cur],CM=calAqui({open(){if(AUGON)setAug(false);D.a=[0,0];D.b=[0,0];S.q=bmm()+8},P:[{get q0(){return Math.round(bmm()+8)},a:3,b:30,sal:V3(0,.050,0),lo:bmm,
  m(){const o=v(TALL),f=fM(),[x,z]=EN(o,f.r*f.G.scale.x,0);return MX(x,yF()+LF()+YJ,z,0,o.r||0).multiply(MX(0,0,-.0058,-.14))},
- v(){const o=v(TALL),K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,a=CAM.aspect>1,[x,z]=EN(o,a?.014:.021,0);return [V3(x,yF()+LF()+(a?-.004:-.006),z),a?Math.max(.220,.178/K):.112/K,(o.r||0)-.12,.14]}}]});
+ v(){const o=v(TALL),K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect,a=CAM.aspect>1,[x,z]=EN(o,a?.014:.021,0);return [V3(x,yF()+LF()+(a?innerHeight<=520?.013:-.004:-.006),z),a?Math.max(.220,.178/K):.112/K,(o.r||0)-.12,.14]}}]});
 
 /* ================= vistas de partida y piezas que se manejan ================= */
 const VW={S:[-.20,.30],T:[-.07,.52],P:[-.18,.27]};
