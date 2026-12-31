@@ -2509,7 +2509,7 @@ loop=function(now){frame=0;if(document.hidden||ESPERA_)return;if(SOM.pinta())dir
  const mete=e=>{const q=e.getBoundingClientRect();if(!q.width||!q.height)return;const l=q.left-br.left,r=q.right-br.left,t=q.top-br.top,b=q.bottom-br.top,ar=(t+b)/2<H/2;R.push([(l-m)/W*2-1,(r+m)/W*2-1,ar?1-(b+m)/H*2:-9,ar?9:1-(t-m)/H*2])};
  for(const e of document.querySelectorAll('.ctls .ctl>*:not([hidden]),.pcb'))if(e.offsetParent)mete(e);for(const p of PINS)if(p.zone!==false&&p.el.offsetParent)for(const f of p.el.querySelectorAll('.rz,canvas,figcaption'))mete(f);
  const PA=DESK.pts.concat(DESK.extra,DESK.more?DESK.more():[]),key=[W,H,v.az,v.el,PA.length].concat(R.map(r=>r.map(q=>q.toFixed(3)).join(':'))).join('|');if(P0!==DESK.pts){P0=DESK.pts;ME.clear()}const g0=ME.get(key);if(g0)return Object.assign({},g0,{tg:g0.tg.clone()});
- const ce=Math.cos(v.el),se=Math.sin(v.el),sa=Math.sin(v.az),ca=Math.cos(v.az),ky=1/Math.tan(CAM.fov*Math.PI/360),kx=ky/CAM.aspect,C=new Map();
+ const ce=Math.cos(v.el),se=Math.sin(v.el),sa=Math.sin(v.az),ca=Math.cos(v.az),ky=1/Math.tan(CAM.fov*Math.PI/360),kx=ky*H/W,C=new Map();
  // de los puntos que caen casi en el mismo sitio basta el más cercano a la cámara
  for(const p of PA){const x=p.x*ca-p.z*sa,y=-p.x*se*sa+p.y*ce-p.z*se*ca,g=p.x*ce*sa+p.y*se+p.z*ce*ca,k=Math.round(x*140)*4096+Math.round(y*140),q=C.get(k);if(!q||g>q[2])C.set(k,[x,y,g])}
  const Q=[...C.values()],n=Q.length,X=new Float64Array(n),Y=new Float64Array(n),G=new Float64Array(n);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;Q.forEach((q,i)=>{X[i]=q[0];Y[i]=q[1];G[i]=q[2];x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});

@@ -343,7 +343,7 @@ const dk=()=>document.documentElement.classList.contains('dk');
 /* ================= la escena: mesa y luz ================= */
 // detrás, el banco elevado (amp_ban.js); en el móvil, la mesa llega más adelante: la escena es alta
 const HONDA=matchMedia('(pointer:coarse)').matches||innerHeight>innerWidth;
-const SCN={tbl:{x0:-.66,x1:.66,z0:-.66,z1:HONDA?1.06:.53},ty:.05,piv:()=>TALL?[0,.33,.03,.20]:[.01,.025,.05,.18]};
+const SCN={tbl:{x0:-.66,x1:.66,z0:-.66,z1:HONDA?1.24:.53},ty:.05,piv:()=>TALL?[0,.06,.05,.18]:[.01,.025,.05,.18]};
 /* ================= renderizador ================= */
 // Con WebGL 2 la escena se dibuja en salas propias (drawView), con los bordes suavizados y del tamaño que haga falta, y después se lleva al lienzo: así el lienzo no necesita suavizado y cuesta menos
 const GL2=(()=>{try{return cv.getContext('webgl2',{alpha:false,depth:true,stencil:true,antialias:false,premultipliedAlpha:true,preserveDrawingBuffer:false,powerPreference:'high-performance'})}catch(e){return null}})();
@@ -2798,7 +2798,7 @@ loop=function(now){frame=0;if(document.hidden||ESPERA_)return;if(SOM.pinta())dir
  const mete=e=>{const q=e.getBoundingClientRect();if(!q.width||!q.height)return;const l=q.left-br.left,r=q.right-br.left,t=q.top-br.top,b=q.bottom-br.top,ar=(t+b)/2<H/2;R.push([(l-m)/W*2-1,(r+m)/W*2-1,ar?1-(b+m)/H*2:-9,ar?9:1-(t-m)/H*2])};
  for(const e of document.querySelectorAll('.ctls .ctl>*:not([hidden]),.pcb'))if(e.offsetParent)mete(e);for(const p of PINS)if(p.zone!==false&&p.el.offsetParent)for(const f of p.el.querySelectorAll('.rz,canvas,figcaption'))mete(f);
  const PA=DESK.pts.concat(DESK.extra,DESK.more?DESK.more():[]),key=[W,H,v.az,v.el,PA.length].concat(R.map(r=>r.map(q=>q.toFixed(3)).join(':'))).join('|');if(P0!==DESK.pts){P0=DESK.pts;ME.clear()}const g0=ME.get(key);if(g0)return Object.assign({},g0,{tg:g0.tg.clone()});
- const ce=Math.cos(v.el),se=Math.sin(v.el),sa=Math.sin(v.az),ca=Math.cos(v.az),ky=1/Math.tan(CAM.fov*Math.PI/360),kx=ky/CAM.aspect,C=new Map();
+ const ce=Math.cos(v.el),se=Math.sin(v.el),sa=Math.sin(v.az),ca=Math.cos(v.az),ky=1/Math.tan(CAM.fov*Math.PI/360),kx=ky*H/W,C=new Map();
  // de los puntos que caen casi en el mismo sitio basta el más cercano a la cámara
  for(const p of PA){const x=p.x*ca-p.z*sa,y=-p.x*se*sa+p.y*ce-p.z*se*ca,g=p.x*ce*sa+p.y*se+p.z*ce*ca,k=Math.round(x*140)*4096+Math.round(y*140),q=C.get(k);if(!q||g>q[2])C.set(k,[x,y,g])}
  const Q=[...C.values()],n=Q.length,X=new Float64Array(n),Y=new Float64Array(n),G=new Float64Array(n);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;Q.forEach((q,i)=>{X[i]=q[0];Y[i]=q[1];G[i]=q[2];x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])});
@@ -3682,8 +3682,8 @@ const ejeX=(i,me)=>(-BOCA-FUE+SEC[i].H/2)*(1-me); // centro de la bobina sobre e
 const enEje=(i,x)=>mul(PRI.W,MX(x,PR.yc-(PR.Ri-SO.R)*cl((BOCA+SEC[i].H/2+x)/SEC[i].H,0,1),0),TUM,MX(0,-SEC[i].H/2,0)),dentro=(i,me)=>enEje(i,ejeX(i,me));
 function pose(i,u,me=0){SOM.sucio=true;const o=SEC[i],s=LAY[LK].sit[i],h=o.H/2,xf=-BOCA-.012-h;if(u>=1){pon(o,dentro(i,me));return}
  if(u>.80){const k=sst(.80,1,u);pon(o,enEje(i,xf+(ejeX(i,0)-xf)*k));return} // por el eje, desde fuera
- // del banco a la boca: se levanta lo justo para pasar por encima de lo que tiene delante, y se tumba por el camino. En apaisado sale primero hacia delante, y va a la boca por delante de las demás, sobre la bobina de campo; en vertical, derecha, y las de la fila de detrás se levantan más
- const ap=LK!=='T',D=enEje(i,xf),mx=sst(ap?.22:.15,.72,u),mz=ap?sst(.05,.28,u):mx,y0=s[3]+h+(ap?.092:i>2?.208:.110)*sst(0,.20,u);Q0.setFromAxisAngle(QY,s[2]||0);Q1.setFromRotationMatrix(MB.extractRotation(D));V1.set(0,h,0).applyMatrix4(D);const za=V1.z-(ap?.045:0);
+ // del banco a la boca: se levanta lo justo para pasar por encima de lo que tiene delante, y se tumba por el camino. Sale primero hacia delante, y va a la boca por delante de las demás, sobre la bobina de campo; en vertical, las de la fila de detrás se levantan más
+ const D=enEje(i,xf),mx=sst(.22,.72,u),mz=sst(.05,.28,u),y0=s[3]+h+(LK==='T'&&i>2?.208:.092)*sst(0,.20,u);Q0.setFromAxisAngle(QY,s[2]||0);Q1.setFromRotationMatrix(MB.extractRotation(D));V1.set(0,h,0).applyMatrix4(D);const za=V1.z-.045;
  VC.set(s[0]+(V1.x-s[0])*mx,y0+(V1.y-y0)*sst(.60,.80,u),s[1]+(za-s[1])*mz+(V1.z-za)*sst(.50,.72,u));Q0.slerp(Q1,sst(.26,.62,u));MB.compose(VC,Q0,ES);pon(o,mul(MB,MX(0,-h,0)))}
 const QA=new THREE.Quaternion(),QB=new THREE.Quaternion(),PA=V3(),PB=V3(),GIR=[-90,-90]; // GIR: hacia dónde sale el cable de cada clavija, en el marco de la bobina
 // clavijas: puestas en la bobina que las lleva, o sueltas en la mesa, delante de la boca
@@ -3710,27 +3710,25 @@ function setPart(p){if(p===S.part)return;S.part=p;applyState();sig()}
 const enP=(x,z)=>{const L=LAY[LK||'S'].pri,c=Math.cos(L[2]),s=Math.sin(L[2]);return [L[0]+x*c+z*s,L[1]-x*s+z*c]};
 // Apaisado: en el banco, de izquierda a derecha, el generador, el polímetro de sobremesa y las bobinas de inducción, en fila; delante, en el centro, la bobina de campo, que es la protagonista, y a sus pies los dos polímetros de mano
 const YB=BAN.y,LAY={S:{pri:[.010,.022,Math.PI],bmu:[-.115,-.298,.02,YB],gen:[-.405,-.262,.03],amm:[-.205,.332,.03],vol:[.215,.332,-.03],plg:[-.480,-.085],sit:SOL.map((_,i)=>[.078+.080*i,-.268,0,YB]),rp:[.030,.204,0],rs:[.030,.276,0]},
- // En vertical: en el banco, los mismos, con las bobinas en dos filas, las cortas delante; en la mesa, la bobina de campo en el centro, con la boca hacia quien mira; a su izquierda, el amperímetro, y a su derecha, el voltímetro
- T:{pri:[.000,.345,Math.PI/2],bmu:[-.048,-.298,.01,YB],gen:[-.314,-.262,.02],amm:[-.215,.655,.02],vol:[.215,.655,-.02],plg:[-.488,.060],sit:[[.152,-.285,0,YB],[.228,-.285,0,YB],[.304,-.285,0,YB],[.149,-.400,0,YB],[.224,-.400,0,YB],[.299,-.400,0,YB],[.374,-.400,0,YB]],rp:[-.206,.140,0,1.85],rs:[.212,.140,0,1.85],rn:[.212,.185,0,1.5]}};
+ // En vertical, igual, con las bobinas de inducción en dos filas, las cortas delante, y los polímetros más cerca. La bobina de campo se ve también de lado y entera (el profesor, 31 dic 2026: «lo que queremos es también que el experimento principal se vea bien […] De nada sirve una perspectiva así en diagonal»): la de inducción, al cambiarla, sale y entra por la derecha
+ T:{pri:[.000,.060,Math.PI],bmu:[-.048,-.298,.01,YB],gen:[-.314,-.262,.02],amm:[-.185,.640,.02],vol:[.185,.640,-.02],plg:[-.395,-.150],sit:[[.152,-.285,0,YB],[.228,-.285,0,YB],[.304,-.285,0,YB],[.149,-.400,0,YB],[.224,-.400,0,YB],[.299,-.400,0,YB],[.374,-.400,0,YB]],rp:[.018,.300,0,1.80],rs:[.018,.405,0,1.80],rn:[.018,.462,0,1.36]}};
 let LK='';
 const K=k=>({P1:()=>[GEN.sal(GEN.cl.s),AMM.sal(AMM.cl.mA)],P2:()=>[AMM.sal(AMM.cl.COM),PRI.sal(PRI.cl.i)],P3:()=>[GEN.sal(GEN.cl.m),PRI.sal(PRI.cl.d)],F1:()=>[GEN.sal(GEN.cl.s2),BMU.sal(BMU.cl.Hz)],F2:()=>[GEN.sal(GEN.cl.m2),BMU.sal(BMU.cl.COM)],S1:()=>[PLG[0].cab(),VOL.sal(VOL.cl.V)],S2:()=>[PLG[1].cab(),VOL.sal(VOL.cl.COM)]})[k]();
 const pr=(x,z,y=CABR+.0002)=>{const p=PRI.eje(x,y-PR.yc,z);return [p.x,p.y,p.z]};
 // los dos de la bobina de inducción: por dentro del tubo, hasta la boca, y de ahí a la mesa; lo que queda por detrás de la clavija no cuenta
 const viaS=(a,s)=>{const q=hacia(PRI.W.clone().invert(),a.p.x,a.p.y,a.p.z),y=PR.yc,o=s*.0055,P=[];for(let x=.10;x>-BOCA+.02;x-=.075)P.push([x,y-.014,o]);
- // al salir, cuelgan del labio de la boca y bajan a la mesa: en apaisado, curvándose hacia delante
- if(LK==='S')P.push(...(s<0?[[-BOCA-.002,y-.024,o-.002],[-BOCA-.030,.068,-.010],[-BOCA-.060,.042,-.022],[-BOCA-.082,.013,-.046]]:[[-BOCA-.004,y-.024,o-.001],[-BOCA-.040,.069,.001],[-BOCA-.076,.046,-.006],[-BOCA-.104,.014,-.030]]));else P.push([-BOCA-.004,y-.026,o],[-BOCA-.040,y-.052,o*1.2],[-BOCA-.072,.022,o*1.6]);return P.filter(p=>p[0]<q.x-.030).map(p=>pr(p[0],p[2],p[1]))};
+ // al salir, cuelgan del labio de la boca y bajan a la mesa, curvándose hacia delante; en vertical, más pegados a la boca, para que no se salgan de la imagen
+ if(LK==='T')P.push(...(s<0?[[-BOCA-.003,y-.024,o-.001],[-BOCA-.018,.077,-.014],[-BOCA-.0265,.060,-.044],[-BOCA-.0275,.034,-.080],[-BOCA-.0255,.010,-.116]]:[[-BOCA-.004,y-.024,o-.001],[-BOCA-.022,.076,-.006],[-BOCA-.0325,.059,-.034],[-BOCA-.0340,.034,-.068],[-BOCA-.0325,.010,-.106]]));else P.push(...(s<0?[[-BOCA-.002,y-.024,o-.002],[-BOCA-.030,.068,-.010],[-BOCA-.060,.042,-.022],[-BOCA-.082,.013,-.046]]:[[-BOCA-.004,y-.024,o-.001],[-BOCA-.040,.069,.001],[-BOCA-.076,.046,-.006],[-BOCA-.104,.014,-.030]]));return P.filter(p=>p[0]<q.x-(LK==='T'?.037:.030)).map(p=>pr(p[0],p[2],p[1]))};
 // punto delante del frente del polímetro de sobremesa
 const bu=(x,y,z)=>{const p=hacia(BMU.M,x,y,z);return [p.x,p.y,p.z]};
 const ge=(x,y,z)=>{const p=hacia(mul(GEN.W,GEN.F),x,y,z);return [p.x,p.y,p.z]};
-// de la ruta con las clavijas sueltas en la mesa (A) a la de las clavijas puestas (B), a la vez que ellas
-const entre=(A,B)=>{const k=CA.c<0?0:sst(0,.7,CA.pl);return A.map((p,i)=>p.map((v,j)=>v+(B[i][j]-v)*k))};
 const zBF=BAN.f; // la cara de delante del banco
 // del generador al polímetro de sobremesa, colgando de una clavija a la otra por delante de su asa
 const FR={F1:([a,b])=>arcoC(a,b,.44,.010),F2:([a,b])=>arcoC(a,b,.40,.004)};
 const VIA={S:{P1:()=>[[-.367,.128,zBF+.010],[-.376,.100,zBF+.020],[-.387,.060,zBF+.023],[-.402,.022,zBF+.028],[-.424,zBF+.050],[-.454,-.112],[-.486,-.045],[-.508,.035],[-.510,.110],[-.489,.180],[-.446,.239],[-.388,.290],[-.324,.333],[-.268,.367],[-.232,.014,.373]],P2:()=>[[-.176,.014,.372],[-.153,.384],[-.124,.365],[-.106,.302],[-.101,.222],[-.086,.156],[-.034,.114],[.060,.103],[.160,.101],[.260,.101],[.350,.105],[.415,.118],[.458,.122],[.484,.105],[.474,.012,.080]],P3:()=>[[-.342,.127,zBF+.009],[-.348,.100,zBF+.018],[-.357,.060,zBF+.021],[-.370,.022,zBF+.026],[-.392,zBF+.046],[-.418,-.136],[-.444,-.082],[-.460,-.034],[-.464,.006,-.013],[-.456,.014,-.002]],
   ...FR,S1:a=>[...viaS(a[0],-1),[.512,.146],[.484,.221],[.430,.281],[.366,.322],[.314,.352],[.284,.370],[.253,.012,.377]],S2:a=>[...viaS(a[0],1),[.542,.137],[.522,.225],[.466,.302],[.392,.355],[.326,.381],[.270,.389],[.231,.010,.383]]},
- T:{P1:()=>[[-.276,.128,zBF+.010],[-.281,.100,zBF+.020],[-.287,.060,zBF+.023],[-.295,.022,zBF+.028],[-.309,zBF+.054],[-.329,-.080],[-.344,.060],[-.348,.230],[-.346,.420],[-.336,.572],[-.315,.681],[-.280,.740],[-.240,.012,.707]],P2:()=>[[-.187,.012,.707],[-.184,.757],[-.163,.799],[-.123,.825],[-.083,.830],pr(-.461,-.054,.014)],P3:()=>[[-.250,.127,zBF+.009],[-.248,.100,zBF+.018],[-.243,.060,zBF+.021],[-.234,.022,zBF+.026],[-.212,zBF+.044],[-.165,-.146],[-.110,-.124],[-.070,-.113],pr(.452,-.012,.010)],
-  ...FR,S1:a=>[...viaS(a[0],-1),...entre([[.052,.872],[.078,.880],[.112,.868],[.146,.842],[.186,.801],[.226,.757]],[[.004,.860],[.042,.865],[.088,.850],[.134,.821],[.182,.785],[.226,.752]]),[.250,.730],[.252,.012,.710]],S2:a=>[...viaS(a[0],1),...entre([[.083,.864],[.103,.859],[.130,.833],[.162,.797],[.196,.758]],[[.032,.840],[.066,.838],[.110,.816],[.154,.785],[.194,.753]]),[.222,.732],[.228,.010,.720]]}};
+ T:{P1:()=>[[-.276,.128,zBF+.010],[-.280,.100,zBF+.020],[-.284,.060,zBF+.023],[-.289,.022,zBF+.028],[-.296,zBF+.054],[-.302,-.060],[-.303,.060],[-.300,.220],[-.292,.380],[-.284,.520],[-.280,.620],[-.272,.690],[-.248,.724],[-.212,.012,.692]],P2:()=>[[-.157,.012,.690],[-.138,.720],[-.117,.700],[-.113,.640],[-.115,.520],[-.119,.390],[-.112,.270],[-.076,.186],[.000,.158],[.130,.150],[.280,.150],[.380,.152],[.425,.146],[.447,.012,.124]],P3:()=>[[-.250,.127,zBF+.009],[-.252,.100,zBF+.018],[-.258,.060,zBF+.021],[-.268,.022,zBF+.026],[-.284,.0102,zBF+.043],[-.318,.0074,-.128],[-.376,-.092],[-.424,-.046],[-.446,.002],[-.4530,.008,.026],[-.4520,.015,.0355]],
+  ...FR,S1:a=>[...viaS(a[0],-1),[.441,.225],[.428,.330],[.402,.450],[.368,.560],[.330,.650],[.292,.704],[.256,.718],[.228,.012,.694]],S2:a=>[...viaS(a[0],1),[.450,.216],[.441,.325],[.419,.450],[.388,.565],[.348,.662],[.302,.724],[.252,.741],[.214,.010,.702]]}};
 function cable(k){const e=K(k),v=VIA[LK][k](e),H=k[0]==='S'?HS:HZ;H.set(k,...e,v.length?v:null,{})}
 // el generador, en el banco: apoya los dos pies de atrás y la barra del asa plegada, que le levanta el frente 5,8°
 function ponGen(x,z,a){const m=mul(MX(x,YB,z,0,a),MX(0,.0120,0,-.1007));pon(GEN,m);for(const f of GEN.re)f()}
@@ -3744,7 +3742,7 @@ addEventListener('resize',()=>{if(LK==='S'&&!TALL&&RANC!==ANCHA()){dePol();inval
 // los rótulos de los polímetros también cuentan para el encuadre: ninguna ventanita los tapa
 DESK.more=()=>[RT.amm,RT.vol].flatMap(q=>{q.updateMatrixWorld();return [-.061,.061].map(x=>V3(x,0,.0215).applyMatrix4(q.matrixWorld))}).concat(LK==='T'?[-1,1].map(k=>V3(k*.446,0,-.200)):[]); // en vertical, además, un poco de aire a los lados
 /* ================= vistas ================= */
-const VW={get S(){return [0,ANCHA()?.48:.55]},T:[0,.66],P:[0,.50]};
+const VW={get S(){return [0,ANCHA()?.48:.55]},T:[0,.52],P:[0,.50]};
 function applyState(){const e=E();mandosG();GEN.N.pon(e.nc);GEN.pon(e.on);BMU.set(e.b);BMU.pon(e.bo);BMU.ya();POL.forEach((o,i)=>{o.set(e.m[i].d);o.enc(e.m[i].on)});quieta();fusible();if(AUGON)augSync();mide();invalidate()}
 function paso(dt){let r=relevo(dt);if(AUGON&&AUX.paso(dt))r=true;return r}
 /* ================= lo que no se ve: corrientes y campo B ================= */
@@ -3785,7 +3783,7 @@ const detG=()=>{const m=mul(GEN.W,GEN.F),n=rumbo(m,0,0,-1);return [hacia(m,0,.07
 const detB=()=>{const m=BMU.M,n=rumbo(m,0,0,-1);return [hacia(m,-.02,.055,-BU.D),.56,Math.atan2(n.x,n.z)-.35,.30]};
 // de cerca, el generador: algo desde arriba, para que la bobina de campo, que está delante, no tape su salida
 const verG=()=>{const [q,d,a]=GEN.vista();return [V3(q.x,q.y+(LK==='T'?0:.022),q.z),d*(LK==='T'?1:1.10),a,.46]};
-const KEYS={gen:{dbl:()=>verG()},gsw:{tap:enchufa,dbl:detG,des:1},bsw:{tap:enchufaB,dbl:detB,des:1},pri:{dbl:()=>[PRI.eje(-.20),.62,PRI.g.rotation.y*.35,.42]},plg:{dbl:()=>[PRI.eje(-BOCA),.40,LK==='T'?PRI.g.rotation.y-.9:.85,.34]}};
+const KEYS={gen:{dbl:()=>verG()},gsw:{tap:enchufa,dbl:detG,des:1},bsw:{tap:enchufaB,dbl:detB,des:1},pri:{dbl:()=>[PRI.eje(-.20),.62,PRI.g.rotation.y*.35,.42]},plg:{dbl:()=>[PRI.eje(-BOCA),.40,.85,.34]}};
 {const e=new THREE.Mesh(new THREE.PlaneGeometry(.0270,.0200),new THREE.MeshBasicMaterial({visible:false}));e.applyMatrix4(mul(GEN.F,MX(0,0,-CPQ.D,0,Math.PI),MX(.0480,CPY+.0300,.0080)));e.userData={pick:true,k:'gsw',noFit:true,noFis:true};GEN.g.add(e)} // el interruptor de red, detrás, sobre la toma
 {const e=new THREE.Mesh(new THREE.PlaneGeometry(.0270,.0200),new THREE.MeshBasicMaterial({visible:false}));e.applyMatrix4(mul(BMU.F,MX(0,0,-BU.D,0,Math.PI),MX(-.0740,.0680,.0085)));e.userData={pick:true,k:'bsw',noFit:true,noFis:true};BMU.g.add(e)}tag(GEN.SW,'gsw');tag(BMU.SW,'bsw');mandoK('gN',GEN.N,{get:()=>E().nc,set:setNc,p:.1,r:1},verG);vivosK(BMU);
 tag(GEN.B,'gen');tag(GEN.B2,'gen');tag(PRI.B,'pri');for(const p of PLG)tag(p.B,'plg');SEC.forEach((o,i)=>{tag(o.B,'so'+i);KEYS['so'+i]={tap:()=>cambia(i),dbl:()=>CA.us[i]>0?[hacia(o.W,0,o.H*.55,0),.34,o.g.rotation.y,.55]:cerca([0,o.H,o.H+.02].flatMap(y=>[...Array(10).keys()].map(k=>hacia(o.W,(SO.R+.004)*Math.cos(k*Math.PI/5),y,(SO.R+.004)*Math.sin(k*Math.PI/5)))),o.g.rotation.y,.70,.26),des:1}}); // de cerca, la bobina entera, con su rótulo de arriba
