@@ -38,7 +38,7 @@ function reinicio(){S=initState();applyState()}
 function sesLoad(s,x,f){if(!(x.T0>20&&x.T0<23&&Math.abs(x.a-1)<.04&&Math.abs(x.b)<3&&x.f>=0&&x.f<6.3&&Math.abs(x.k)<.8))return;LAB={T0:+x.T0,a:+x.a,b:+x.b,f:+x.f,k:+x.k};const i=initState();const nm=v=>typeof v==='string'&&/^-?\d+\.\d\d$/.test(v)?v:'';S={on:s.on===0?0:1,P:f('P',PMI,PMA,i.P),lim:Math.round(f('lim',0,2,2)),vel:[0,1,10,30].includes(s.vel)?s.vel:1,T:f('T',15,70,i.T),Tv:f('Tv',15,70,i.T),Td:f('Td',15,70,i.T),dg:s.dg===0?0:1,dm:Math.round(f('dm',0,2,0)),dr:nm(s.dr),dz:nm(s.dz),dl:s.dl?1:0,dx:f('dx',15,70,i.T),dn:f('dn',15,70,i.T)}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[-.38,.27],T:[-.38,.27],P:[-.38,.24]};
+const VW={S:[-.38,.27],T:[-.34,.36],P:[-.38,.24]};
 function layout(){const k=TALL?'T':'S',[x,z,g]=LAY[k].d;GDI.position.set(x,0,z);GDI.rotation.y=g;for(const j in CAB)CAB[j].g.visible=j===k;SC.updateMatrixWorld(true);DESK.extra=flanco(TVI.B.g)}
 const punta=()=>V3(0,TVI.y(marca(S.Tv)),0).applyMatrix4(TVI.g.matrixWorld);
 // el mando se gira arrastrándolo alrededor; al tocar un número de su escala, va a él
