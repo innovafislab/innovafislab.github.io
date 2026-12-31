@@ -17,9 +17,10 @@ const RSH=.060,IDS=2.1e-5,VTH=.0385,celdaV=I=>{let v=Math.min(I*RSH,.30+VTH*Math
 function voltios(a,d,k){const t=a*DEG,ex=Math.cos(t),ez=Math.sin(t),n=[-ez,0,ex],z=CEL.z;let V=0;for(let i=0;i<4;i++){let E=0;for(let j=-1;j<2;j++)for(const w of[-.0134,.0134]){const x=-.0396+.0264*i+j*.0083,[g,c]=luzP(d+x*ex+z*n[0],HC+w,x*ez+z*n[2],n);if(g)E+=g*c*FR(c)/FR0}V+=celdaV(E/6*k*LAB.K+LAB.b)}return V}
 /* ================= disposición ================= */
 // o: el cero de la regla en la mesa [x, z]; g: hacia dónde alumbra el foco (giro alrededor de y); p: polímetro; l: fotómetro; r: su sensor en la mesa [x, z, giro]; s: interruptor; n: por dónde sale el cable de la red
+// En vertical (T), el foco delante, a la izquierda, y la célula al fondo, a la derecha: los dos de lado, con la regla entre ellos: lo primero es que se entienda el experimento. A lo ancho del todo no cabe: la regla mide un metro y se quedaría muy pequeño. Los aparatos, delante, que es donde se leen
 const LAY={S:{o:[-.42,-.36],g:0,p:[.030,.150,.16],l:[.400,.060,.06],r:[.550,-.050,-.20],s:[-.520,-.105,.10],n:-.470,tp:[.042,.226,.16],tl:[.408,.194,.06],ev:[[.394,-.020,-.6,-.8,.122],[.550,-.050,-.6,-.8,.078,1]],
   vl:(a,e)=>[[a.x-.010,.045,a.z+.004],[a.x-.012,a.z+.050],[-.738,-.215],[-.705,-.135],[e.x-.050,e.z-.010]],vn:(p,d)=>[[p.x+d.x*.030,p.z+d.z*.030],[-.405,-.150],[-.418,-.215],[-.448,-.300],[-.462,-.420],[-.468,-.530]]},
- T:{o:[-.05,.42],g:1.2217,p:[.180,.475,.06],l:[.322,.420,.02],r:[.322,.150,1.45],s:[-.275,.560,1.5708],n:-.700,tp:[.185,.565,.06],tl:[.322,.552,.02],ev:[[.323,.350,-1,0,.068],[.322,.150,-1,0,.064,1]],vl:(a,e)=>[[a.x-.016,.045,a.z+.026],[a.x-.040,a.z+.050],[e.x+.010,e.z+.020]],vn:(p,d)=>[[p.x+d.x*.030,p.z+d.z*.030],[p.x-.050,p.z-.120],[-.520,.300],[-.680,-.050]]}};
+ T:{o:[-.255,.155],g:.74,p:[.040,.640,.05],l:[.222,.630,-.02],r:[.330,.420,1.45],s:[-.425,.600,-1.5708],n:-.740,tp:[.045,.744,.05],tl:[.219,.770,-.02],ev:[[.222,.560,-1,0,.068],[.330,.420,-1,0,.064,1]],vl:(a,e)=>[[a.x-.010,.060,a.z+.022],[a.x-.004,a.z+.070],[e.x-.012,e.z-.020]],vn:(p,d)=>[[p.x+d.x*.030,p.z+d.z*.030],[-.470,.716],[-.550,.694],[-.625,.560],[-.690,.300],[-.735,0]]}};
 let LK='S',UX=[1,0],VX=[0,1];
 const B2W=(u,v)=>{const o=LAY[LK].o;return [o[0]+u*UX[0]+v*VX[0],o[1]+u*UX[1]+v*VX[1]]},W2B=(x,z)=>{const o=LAY[LK].o,a=x-o[0],b=z-o[1];return [a*UX[0]+b*UX[1],a*VX[0]+b*VX[1]]};
 // rectángulos que tapan la luz del foco: la placa, su canto y el sensor
@@ -65,9 +66,9 @@ function cables(){const m=CELU.g.matrixWorld,ce=[CAR.position.x,CAR.position.z],
 /* ================= montaje ================= */
 function pon(){const [x,z]=B2W(S.d,0);CAR.position.set(x,0,z);CELU.g.rotation.y=-S.a*DEG;CAR.updateMatrixWorld(true);if(!AN)sensor(S.f);else sensor(UF_);cables();LUZF.toca();if(AUGON)rayos()}
 function layout(){LK=TALL?'T':'S';const L=LAY[LK],g=L.g;UX=[Math.cos(g),-Math.sin(g)];VX=[Math.sin(g),Math.cos(g)];let p=B2W(UF+.0330-.1950,FCO.XR);FCO.G.position.set(p[0],0,p[1]);FCO.R.rotation.y=g+Math.PI/2;FCO.G.updateMatrixWorld(true);
- p=B2W(0,-DIS.R-.0009);RGL.position.set(p[0],0,p[1]);RGL.rotation.y=g;CAR.rotation.y=g;POL.sit(...L.p);for(const k of['S','T'])PCL[k].g.visible=k===LK;LXO.sit(...L.l);SWI.g.position.set(L.s[0],0,L.s[1]);SWI.g.rotation.y=L.s[2];SWI.g.updateMatrixWorld(true);for(const k of['pol','lux']){const t=L['t'+k[0]];RT[k].position.set(t[0],.0003,t[1]);RT[k].rotation.y=t[2]}
+ p=B2W(0,-DIS.R-.0009);RGL.position.set(p[0],0,p[1]);RGL.rotation.y=g;CAR.rotation.y=g;POL.sit(...L.p);for(const k of['S','T'])PCL[k].g.visible=k===LK;LXO.sit(...L.l);SWI.g.position.set(L.s[0],0,L.s[1]);SWI.g.rotation.y=L.s[2];SWI.g.updateMatrixWorld(true);for(const k of['pol','lux']){const t=L['t'+k[0]];RT[k].position.set(t[0],.0003,t[1]);RT[k].rotation.y=t[2];RT[k].scale.setScalar(LK==='T'?1.45:1)}
  const m=FCO.H.matrixWorld,a=FCO.sal.p.clone().applyMatrix4(m),d=FCO.sal.d.clone().transformDirection(m),i=SWI.sal(-1);HL_.set('L',{p:a,d,c:'n'},i,L.vl(a.clone().addScaledVector(d,.026),i.p.clone().addScaledVector(i.d,.040)),{});const s=SWI.sal(1);HR.set('N',...redA(s,L.n,L.vn(s.p,s.d)));HR.B.g.userData.noFit=TALL;
- const [bp,bd]=LUZF.at();FOP.value.copy(bp);DESK.extra=[];for(const t of[L.tp,L.tl])for(const s of[-.050,.050])DESK.extra.push(V3(t[0]+s*Math.cos(t[2]),0,t[1]-s*Math.sin(t[2])+.016)); // también los rótulos de la mesa
+ const [bp,bd]=LUZF.at();FOP.value.copy(bp);DESK.extra=[];for(const t of[L.tp,L.tl])for(const s of[-.050,.050])DESK.extra.push(V3(t[0]+s*Math.cos(t[2]),0,t[1]-s*Math.sin(t[2])+(LK==='T'?.022:.016))); // también los rótulos de la mesa
  for(const d of[DMIN,DMAX])for(const [u,y,v] of[[-.103,0,0],[.103,0,0],[0,0,.103],[-.056,.245,0],[.056,.245,0],[0,.245,.056],[0,.245,-.056]]){const q=B2W(d+u,v);DESK.extra.push(V3(q[0],y,q[1]))}pon()}
 /* ================= lo que hace el alumno ================= */
 const sig=()=>{mcSync();invalidate()};
@@ -88,14 +89,14 @@ function paso(dt){dt=Math.min(dt,.1);let mv=false;
  if(LXO.paso(dt))mv=true;if(rayStep(dt))mv=true;if(lee(k))refresca();return mv?true:2}
 function lee(k){D.V=voltios(S.a,S.d,k);const m=LXO.S.g.matrixWorld,p=LXO.S.dom.clone().applyMatrix4(m),n=rumbo(m,0,1,0),[u,v]=W2B(p.x,p.z),[g,c]=luzP(u,p.y,v,[n.x*UX[0]+n.z*UX[1],n.y,n.x*VX[0]+n.z*VX[1]]);D.E=(LAB.I*g*c*k+LAB.s)*LAB.c;const a=POL.lee(D.V+.00035*gau()),b=LXO.lee(D.E);return a||b}
 /* ================= vistas y piezas que se manejan ================= */
-const VW={S:[.36,.57],T:[0,.66],P:[.2,.50]};
+const VW={S:[.36,.57],T:[0,.60],P:[.2,.50]};
 function applyState(){AN=null;KL=S.on?1:0;LUZF.luz(KL);SWI.pon(!!S.on);POL.set(S.pos);POL.enc(S.ep);lxEst();pon();lee(KL);mcSync()}
 function reinicio(){S=initState();applyState()}
 function sesLoad(s,x,f){if(!(Math.abs(x.K-1)<.07&&x.b>.012&&x.b<.03&&x.I>1300&&x.I<1650&&x.s>40&&x.s<80&&Math.abs(x.c-1)<.03))return;LAB={K:+x.K,b:+x.b,I:+x.I,s:+x.s,c:+x.c};S={a:f('a',0,90,60),d:f('d',DMIN,DMAX,.75),on:s.on?1:0,f:s.f?1:0,u:s.u==='fc'?'fc':'lx',lx:s.lx?1:0,ret:0,pos:podP(s.pos)?s.pos:'DCV2',ep:s.ep===0?0:1}}
 const cenW=(o,y)=>o.getWorldPosition(V3()).add(V3(0,y,0));
-const KEYS={cel:{grab(h){const n=V3(0,1,0),c=CAR.position,q=h.point.clone(),lej=Math.hypot(q.x-c.x,q.z-c.z)>.018,an=p=>Math.atan2(-(p.z-c.z),p.x-c.x);let a0=an(q),a=S.a,x0=null;return {move(e){if(lej){const p=planePt(n,q);if(!p)return;const b=an(p);let d=b-a0;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;a0=b;a=cl(a-d/DEG,-8,98)}else{if(x0!==null)a=cl(a+(e.clientX-x0)*.45,-8,98);x0=e.clientX}setA(a)}}},dbl:()=>[cenW(CAR,.17),.62,.10,.30]},
- dis:{grab(h){const n=V3(0,1,0),q=h.point.clone(),p0=planePt(n,q),d0=S.d;return p0?{move(){const p=planePt(n,q);if(p)setD(d0+(p.x-p0.x)*UX[0]+(p.z-p0.z)*UX[1])}}:null},dbl:()=>[cenW(CAR,.01),.46,0,.95]},
- reg:{dbl:()=>{const [x,z]=B2W(S.d,-DIS.R-.012);return [V3(x,.005,z),.26,0,1.40]}},foc:{dbl:()=>[V3(0,0,-.08).applyMatrix4(FCO.boca()),.78,.55,.28]},swi:{tap:foco_,dbl:()=>[cenW(SWI.g,.01),.30,SWI.g.rotation.y,.80]},sen:{tap:fotom,dbl:()=>[cenW(LXO.S.g,.01),.34,0,.55],des:1},lux:{dbl:()=>[cenW(LXO.g,.02),.46,LXO.g.rotation.y,.95]}};
+const KEYS={cel:{grab(h){const n=V3(0,1,0),c=CAR.position,q=h.point.clone(),lej=Math.hypot(q.x-c.x,q.z-c.z)>.018,an=p=>Math.atan2(-(p.z-c.z),p.x-c.x);let a0=an(q),a=S.a,x0=null;return {move(e){if(lej){const p=planePt(n,q);if(!p)return;const b=an(p);let d=b-a0;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;a0=b;a=cl(a-d/DEG,-8,98)}else{if(x0!==null)a=cl(a+(e.clientX-x0)*.45,-8,98);x0=e.clientX}setA(a)}}},dbl:()=>[cenW(CAR,TALL?.215:.17),.62,.10,.30]},
+ dis:{grab(h){const n=V3(0,1,0),q=h.point.clone(),p0=planePt(n,q),d0=S.d;return p0?{move(){const p=planePt(n,q);if(p)setD(d0+(p.x-p0.x)*UX[0]+(p.z-p0.z)*UX[1])}}:null},dbl:()=>TALL?[cenW(CAR,.036).add(V3(0,0,-.037)),.56,0,.95]:[cenW(CAR,.01),.46,0,.95]},
+ reg:{dbl:()=>{const [x,z]=B2W(S.d,-DIS.R-.012);return [V3(x,.005,z),.26,LAY[LK].g,1.40]}},foc:{dbl:()=>[V3(0,0,-.08).applyMatrix4(FCO.boca()),.78,.55,.28]},swi:{tap:foco_,dbl:()=>[cenW(SWI.g,.01),.30,SWI.g.rotation.y,.80]},sen:{tap:fotom,dbl:()=>[cenW(LXO.S.g,.01),.34,0,.55],des:1},lux:{dbl:()=>[cenW(LXO.g,.02),.46,LXO.g.rotation.y,.95]}};
 tag(CELU.B,'cel');tag(DSC.B,'dis');DSC.q.userData.k='dis';DSC.q.userData.pick=true;tag(RGB_,'reg');for(const b of[FCO.B,FCO.P,FCO.Q])tag(b,'foc');tag(SWI.B,'swi');tag(SWI.K,'swi');tag(LXO.S.B,'sen');tag(LXO.B,'lux');for(const [id,t] of Object.entries(LXO.T)){tag(t.B,'t'+id);KEYS['t'+id]={tap:()=>tecla(id),dbl:KEYS.lux.dbl}}polK(POL,setPol,encPol);
 CIAS.H.forEach((q,i)=>{tocaM(q.B.g,'ci'+i);KEYS['ci'+i]={tap(){CIAS.toca(i);sig()},dbl:()=>[CIAS.cen(i),.36*CIAS.g.scale.x,0,.02]}});
 const HLG={cel:[CELU.B],dis:[DSC.B,CELU.B]};
@@ -108,7 +109,10 @@ const dA=quieto(RZA,q=>{const [x,z]=B2W(S.d+.0465,.0465);drawOrtho(q,V3(x,.120,z
 // el polímetro y el fotómetro se leen en la propia escena
 //@@FILE met_doble.js
 const PIN=mkPin('pinL','','El ángulo y la distancia, de cerca',{cls:'lect fix',draw(br){dA(br);dD(br)}});PIN.el.append(fig('Ángulo (°)',RZA),fig('Distancia (mm)',RZD));RECU.on=true;
-Object.defineProperty(PIN,'zone',{get(){const q=TALL&&box.clientHeight>400;if(q)PIN.el.classList.add('col');return !q}});
+// de pie, los dos arriba, uno al lado del otro, en el hueco que queda detrás del foco (enc: el encuadre les deja su sitio, y no toda su franja)
+PIN.enc=true;Object.defineProperty(PIN,'zone',{get(){const q=TALL&&box.clientHeight>400;for(const c of['col','dos'])PIN.el.classList.toggle(c,q);return !q}});
+// de pie, si se mira de cerca otra cosa (un aparato, el foco), los recuadros la taparían por arriba: se retiran hasta que la vista se aleja o vuelve a la célula
+{const f0=RECU.mira;let no=false;RECU.mira=()=>{let m=f0();const c=CAR.position,v=TALL&&dist<D0*.6&&Math.hypot(TG.x-c.x,TG.z-c.z)>.14;if(v!==no){no=v;for(const g of PIN.el.querySelectorAll('figure')){g.style.visibility=v?'hidden':'';g.querySelector('.rz')._off=v||g.classList.contains('sob')}m=true}return m}}
 /* ================= la luz (vista añadida) ================= */
 // Rayos que salen de la bombilla, todos separados lo mismo (PRA grados). Los que dan en las células van en naranja y acaban en ellas; los demás, tenues, se pierden. Al inclinar la célula o alejarla le llegan menos
 const PRA=1.3,NRH=10,NRV=5,RAY=(()=>{const n=(2*NRH+1)*(2*NRV+1),g=new THREE.BufferGeometry(),A={};for(const [k,m] of[['position',3],['aD',3],['aQ',2],['aP',2]])g.setAttribute(k,A[k]=new THREE.BufferAttribute(new Float32Array(n*4*m),m));const I=[],L=[];for(let i=0;i<n;i++){[[0,-1],[1,-1],[1,1],[0,1]].forEach((q,j)=>A.aQ.array.set(q,(4*i+j)*2));I.push(4*i,4*i+1,4*i+2,4*i,4*i+2,4*i+3)}g.setIndex(I);for(let a=-NRH;a<=NRH;a++)for(let b=-NRV;b<=NRV;b++){const x=Math.tan(a*PRA*DEG),y=Math.tan(b*PRA*DEG),l=Math.hypot(1,x,y);L.push([1/l,y/l,x/l])}
