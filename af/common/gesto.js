@@ -1,5 +1,5 @@
 /* ================= lo que se arrastra solo en una dirección ================= */
-// El profesor, 28 dic 2026: «quiero pinchar para rotar y […] estoy pinchando encima de la puerta fotoeléctrica y entonces directamente me recoge la cuerda […] para mover la puerta tiene que haber un movimiento claro vertical»; y de lo que cuelga: «el alumno de primeras no sabe dónde tiene que pinchar […] que la zona de pinchaje del dedo sea más amplia».
+// Al arrastrar para girar la vista no se coge sin querer la pieza que hay debajo: para mover la puerta hace falta un movimiento claro en vertical. Lo que cuelga se coge en una zona más amplia, porque de primeras no se sabe dónde pinchar (encargo del 28 dic 2026).
 // porGesto({v, h}): un grab (KEYS) que espera a ver hacia dónde va el gesto. v(h, e) coge la pieza si va de arriba abajo; h(h, e), si va de lado. Si nadie recoge ese gesto, gira la vista, como en cualquier otro sitio, y la pieza ni se entera. Se decide a los 9 puntos con el dedo y a los 5 con el ratón
 const porGesto=({v,h:l})=>(h,e)=>{const x=e.clientX,y=e.clientY,t=e.pointerType==='touch'?9:5;let d=null;return {move(q){if(d){d.move(q);return}const a=Math.abs(q.clientX-x),b=Math.abs(q.clientY-y);if(Math.hypot(a,b)<t)return;
   const f=v&&b>(l?1:1.5)*a?v:l&&a>(v?1:1.5)*b?l:null;if(f){setRay(e);d=f(h,e);setRay(q);if(d){d.move(q);return}}

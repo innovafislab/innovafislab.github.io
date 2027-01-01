@@ -1,5 +1,5 @@
 /* ================= la pizarra de la pared, con el ciclo de Stirling ================= */
-// Lo pidió el profesor el 28 dic 2026: «puedes poner atrás en el fondo de la baldosa una pequeña pizarra más o menos centrada, donde veas tú que hay hueco, con el ciclo de Stirling». Con met_muro.js y met_pizarra.js (la pizarra, la tiza y el sitio en el que se cuelga, de Meteorología). A la izquierda, el ciclo ideal en el diagrama p-V: dos isotermas y dos isócoras; a la derecha, qué hace el aire en cada tramo. Con la notación de la guía: T₁, la del extremo caliente; T₂, la del frío
+// Encargo del 28 dic 2026: una pizarra pequeña en el hueco de la pared, con el ciclo de Stirling. Con met_muro.js y met_pizarra.js (la pizarra, la tiza y el sitio en el que se cuelga, de Meteorología). A la izquierda, el ciclo ideal en el diagrama p-V: dos isotermas y dos isócoras; a la derecha, qué hace el aire en cada tramo. Con la notación de la guía: T₁, la del extremo caliente; T₂, la del frío
 // desde detrás de la pared no se ve lo que cuelga de ella (cuelga, de met_piezas.js)
 function cuelga(G,z=MURZ){const f=SC.onBeforeRender;SC.onBeforeRender=function(r,s,c,t){G.visible=!c.isPerspectiveCamera||c.position.z>z;f.call(this,r,s,c,t)}}
 // las letras que faltan (como las de fis_muro.js)

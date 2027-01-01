@@ -10,7 +10,7 @@ let S=initState();
 let MT=null;const KNB=()=>MT?MT.k:S.k[S.p],DIA=i=>MT?MT.d[i]:S.d[S.p][i],CIR=()=>MT?MT.c:S.p;
 /* ================= física ================= */
 // Filamento de wolframio: su resistencia crece con la temperatura, R = R0 (1 + α t + β t²), con t en °C. Se calienta con la potencia eléctrica y se enfría radiando (casi como T⁴) y, un poco, por el gas y los soportes.
-// La termopila recibe una parte fija de lo que radia el filamento, y también la luz del laboratorio si está encendida (LAB.am; el profesor, 28 dic 2026, 20:05: «un botón de apagar luz, o de mucha menos luz, para que en el fotómetro no entre luz ambiente»), y da una tensión proporcional, de milivoltios, que el amplificador multiplica. El voltímetro mide en la caja de conexiones: ve también la pequeña resistencia del cable de la lámpara.
+// La termopila recibe una parte fija de lo que radia el filamento, y también la luz del laboratorio si está encendida (LAB.am; se quita con el botón de apagar la luz, encargo del 28 dic 2026), y da una tensión proporcional, de milivoltios, que el amplificador multiplica. El voltímetro mide en la caja de conexiones: ve también la pequeña resistencia del cable de la lámpara.
 const ALF=4.82e-3,BET=6.76e-7,NRAD=4.183,KCON=.00344,CTH=.085,RSRC=.10,AMPG=[1,10,100,1e3,1e4,1e5],AMPT=[0,.1,.3,1,3]; // pérdidas por conducción (W/K), capacidad calorífica (J/K) y resistencia interna de la fuente
 const gau=()=>Math.sqrt(-2*Math.log(1-rnd()))*Math.cos(2*Math.PI*rnd()),TAK=()=>LAB.ta+273.15,rfil=T=>{const t=T-273.15;return LAB.r0*(1+ALF*t+BET*t*t)},prad=T=>LAB.cr*(Math.pow(T,NRAD)-Math.pow(TAK(),NRAD));
 const D={T:293,vt:0,vo:null,dr:0,out:0,I:0,V:0,E:0,tm:0,ov:0,s:['','',''],A:{},pb:0,pf:0,f0:0,f1:0,L:-1,dT:0,lz:1};

@@ -171,7 +171,7 @@ function bloqueN(par){const g=new THREE.Group(),p=new THREE.Group();par.add(g);g
  return {g,p,B,P,enc:s=>mul(Mm(s*w/2,2,0,0,s*Math.PI/2),Mm(0,0,1.6)),cab:Mm(xc,h/2+18.4,0),var:[xv,h/2]}}
 
 /* ----- canaleta de enchufes de la mesa: sobre ella está el cronómetro, como en la foto del 25 de septiembre de 2024 ----- */
-// Caja de PVC casi blanco, más claro que el aluminio del carril (el profesor, 30 dic 2026), con su tapa a presión, a lo largo de toda la mesa. Origen: el centro de su planta, en la mesa; x, a lo largo; +z, hacia quien mira. CANA: altura y distancia a la cara de delante
+// Caja de PVC casi blanco, más claro que el aluminio del carril (30 dic 2026), con su tapa a presión, a lo largo de toda la mesa. Origen: el centro de su planta, en la mesa; x, a lo largo; +z, hacia quien mira. CANA: altura y distancia a la cara de delante
 const CANA={h:112,z:78};
 MF.can=mat('#c6c7c4',.42,0,{grain:.000012,gs:.016,cloud:.05,scr:.06,dust:.02,id:'can',frag:'{float w=max(fwidth(vWP.x),1e-5),d=min(abs(vWP.x-.610),abs(vWP.x+.985)),k=clamp((.00035-d)/w+.5,0.,1.)*min(1.,.0009/w+.2)*step(.0850,vWP.y);diffuseColor.rgb*=1.-.55*k;}'}); // con la junta entre dos tramos de tapa
 MF.enl=mat('#dedddb',.34,0,{grain:.000008,gs:.02,cloud:.05,scr:.08,dust:.02,id:'enl'});

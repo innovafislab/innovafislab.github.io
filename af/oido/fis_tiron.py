@@ -1,5 +1,5 @@
 """fis_tiron.py <carpeta con las grabaciones> : el tirón de los hilos de la rueda de Maxwell al llegar abajo → fis-max/mue.js
-Con grabaciones de dominio público (Kenney, CC0): el golpe sordo es el de las pesas de Newton en el suelo («suelo», de fis-new/m.js) y, encima, más flojo, una correa de cuero que se tensa (rpg-audio/handleSmallLeather). Sin agudos por encima de 2 kHz, sin eco y sin tono: con un zumbido calculado, el profesor dijo que era horrible.
+Con grabaciones de dominio público (Kenney, CC0): el golpe sordo es el de las pesas de Newton en el suelo («suelo», de fis-new/m.js) y, encima, más flojo, una correa de cuero que se tensa (rpg-audio/handleSmallLeather). Sin agudos por encima de 2 kHz, sin eco y sin tono: el zumbido calculado de antes sonaba mal.
 La correa se tensa durante 36 ms y ahí da el golpe: lo mismo que tardan los hilos en frenar la rueda, media vuelta del eje"""
 import sys,os,re,json,base64,subprocess,glob,numpy as np
 from scipy.signal import butter,sosfiltfilt,sosfilt,lfilter,resample

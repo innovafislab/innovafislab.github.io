@@ -1,4 +1,4 @@
-/* Botón «Ficha» de las simulaciones, a la izquierda de «Ocultar guía rápida». En azul, como las pestañas, va siempre lo que se está viendo: el de la guía mientras se ve la guía, y el de la ficha solo mientras se ve la ficha (el profesor, 28 dic 2026: «si pones el botón del Word también azul, parece que la guía que estamos viendo realmente es el Word»). Aquí se escriben también el rótulo de los dos y, si hay una ficha por parte, la línea que abre la guía, con la parte que se ve.
+/* Botón «Ficha» de las simulaciones, a la izquierda de «Ocultar guía rápida». En azul, como las pestañas, va siempre lo que se está viendo: el de la guía mientras se ve la guía, y el de la ficha solo mientras se ve la ficha (28 dic 2026: si los dos fueran en azul, parecería que lo que se ve es el Word). Aquí se escriben también el rótulo de los dos y, si hay una ficha por parte, la línea que abre la guía, con la parte que se ve.
    Enseña la ficha de la práctica en el panel de la guía, en su mismo sitio y con su mismo ancho: el montaje no se mueve ni cambia de tamaño.
    También convierte en un enlace el «rellenar en Word» de la guía: abre la ficha por esa misma tabla.
    Es uno para todas. Cada página lo carga con una línea en su <head>:  <script src="lib/ficha.js"></script>
@@ -89,7 +89,7 @@ var QG=function(m){return en()?(m?'Show':'Hide')+' quick guide':(m?'Mostrar':'Oc
 function guia(){
  if(!g)return;var h='<span class="gv">'+QG(on||!vista())+'</span><b class="gc">'+QC()+'</b>';
  if(g._fi!==h||g.innerHTML!==h){g.innerHTML=h;g._fi=h}}
-// si hay una ficha por parte, cada parte es una práctica distinta: la guía empieza diciendo cuál es la que se ve. El profesor, 28 dic 2026: «pon Parte 1 o Parte 2 directamente y una nota de haz solo la parte que te corresponda»; con una sola ficha, nada
+// si hay una ficha por parte, cada parte es una práctica distinta: la guía empieza diciendo cuál es la que se ve. Pone Parte 1 o Parte 2 y una nota para que cada uno haga solo la suya (encargo del 28 dic 2026); con una sola ficha, nada
 function aviso(){
  if(!sigue)return;var s=q(GU);if(!s||!b||s.closest('header'))return;var a=s.querySelector('.fiav');if(!a){var h=s.querySelector('h2,h3');if(!h)return;a=D.createElement('p');a.className='fiav';h.parentNode.insertBefore(a,h)}
  var z=B.getAttribute('data-part')==='0',x=(z?'':'<b>'+(en()?'Part ':'Parte ')+(cual+1)+'</b>')+'<span>'+(en()?'Do only the part assigned to you'+(z?': choose it above.':'.'):'Haz solo la parte que te corresponda'+(z?': elígela arriba.':'.'))+'</span>';
@@ -124,7 +124,7 @@ function pinta(){b.setAttribute('aria-pressed',on?'true':'false');guia();guarda(
 function cabeza(){return q('header.snav')||q('header')}
 
 /* ---------- «rellenar en Word» ---------- */
-// Al lado del título de cada tabla, la guía de cada página dice <small class="rw">(rellenar en Word)</small>. Aquí se convierte en un enlace que abre la ficha por esa misma tabla. El profesor, 28 dic 2026: «debería ser un enlace que si pinchas te lleve a la ficha correspondiente, para que no haya ninguna duda de que el Word que queremos que rellenen es el de la ficha». Donde no hay Word, sino un guion en PDF (Termodinámica), dice «rellenar según el guion» y lleva a él
+// Al lado del título de cada tabla, la guía de cada página dice <small class="rw">(rellenar en Word)</small>. Aquí se convierte en un enlace que abre la ficha por esa misma tabla. Así no hay duda de qué Word hay que rellenar (encargo del 28 dic 2026). Donde no hay Word, sino un guion en PDF (Termodinámica), dice «rellenar según el guion» y lleva a él
 function deWord(){var s=function(i){return !DOC[i].pdf&&/^Ficha/.test(DOC[i].rot)};if(sigue||s(cual))return cual;for(var i=0;i<DOC.length;i++)if(s(i))return i;return 0} // la que se rellena: ni un anexo, ni la guía meteorológica, ni una ficha en PDF
 function word(){
  var d=DOC[deWord()],h=archivo(d),x=ICO(d.pdf)+'<span>'+(en()?d.pdf?'fill in following the lab script':'fill in the Word worksheet':d.pdf?'rellenar según el guion':'rellenar en el Word de la ficha')+'</span>';

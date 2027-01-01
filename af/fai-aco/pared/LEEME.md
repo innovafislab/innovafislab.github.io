@@ -1,9 +1,9 @@
 # La pared de Péndulos acoplados: cinco propuestas (30 dic 2026)
 
-El profesor: «en la pared de péndulos acoplados […] como está muy sosaina, está toda blanca, pues puedes poner alguna pizarra o algún papel con lo que a ti te parezca […] pon por defecto una, pero si quieres ponme aquí varias propuestas». Van numeradas, y se las mandé por el chat con ese número.
+El profesor: la pared de Péndulos acoplados, toda blanca, quedaba sosa. Una pizarra o un papel puesto, y varias propuestas más. Van numeradas, y se las mandé por el chat con ese número.
 
 1. **Los relojes de Huygens** (`huygens.js`): dos relojes colgados de la misma viga acaban en oposición. Estuvo puesta una hora.
-2. **Los columpios atados** (`../muro.js`): la que está puesta, elegida por el profesor. Es «Solo el 1», con niños. «Pues realmente como aquí no tenemos sincronización, casi prefiero el de quién empuja a quién».
+2. **Los columpios atados** (`../muro.js`): la que está puesta, elegida por el profesor. Es «Solo el 1», con niños. Como aquí no hay sincronización, mejor el de quién empuja a quién.
 3. **Las mareas** (`mareas.js`): la de la Luna y la del Sol hacen un batido de 15 días. La curva está calculada.
 4. **Dibujado por dos péndulos** (`armonografo.js`): lámina con la curva de un armonógrafo, calculada.
 5. **Un péndulo en un rascacielos** (`torre.js`): lámina con el péndulo de 660 toneladas del Taipei 101.

@@ -98,7 +98,7 @@ const AYX={
  /* osciloscopio: los mandos que se usan, las teclas y la entrada del canal 1, con su clavija puesta */
  L.oV=ayP('oV',{p:[OSC.V.B],v:()=>fV(OVD[S.vd]).replace('mV',' mV')});L.oT=ayP('oT',{p:[OSC.T.B],v:()=>OTD[S.td]+' µs'});L.oY=ayP('oY',{p:[OSC.Y.B]});L.oX=ayP('oX',{p:[OSC.X.B]});
  L.niv=ayV('niv','osc','d');L.en1=ayP('en1',{p:[EX.Bo]});
- // las demás teclas, una a una, también las que no se usan (el profesor, 28 dic 2026): los textos que valen para cualquier práctica salen de ayu_gen.js
+ // las demás teclas, una a una, también las que no se usan (28 dic 2026): los textos que valen para cualquier práctica salen de ayu_gen.js
  {const t=(k,q,...N)=>{L['tec_'+k]=ayVG(q,'osc',...(N.length?N:[k]))},z=(k,q,...b)=>{L['osc_'+k]=Object.assign({a:'osc',z:ayC(...b,OSC.g)},q)};
   t('marcha',AYD('Tecla «Marcha/Paro»','“Marcha/Paro” (run/stop) key','Detiene la imagen, para medir con calma, y la pone otra vez en marcha. En rojo, la imagen se queda quieta.','It freezes the image, to measure at ease, and sets it going again. In red, the image stays still.'));
   t('auto',AYD('Tecla «Autoajuste»','“Autoajuste” (autoset) key','Elige automáticamente las escalas y el disparo, para que se vea la señal. Aquí recupera los que había al empezar.','It chooses the scales and the trigger by itself, so that the signal can be seen. Here it recovers those there were at the start.'));

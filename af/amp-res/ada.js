@@ -1,5 +1,5 @@
 /* ================= el adaptador de 5 V: la fuente de tensión de la parte 2 ================= */
-// El profesor, 28 dic 2026, 22:37: «es un adaptador como el de un portátil de 5V». Una caja negra que se deja en la mesa, con el cable de la red por detrás y, por delante, uno negro que se abre en dos, con sus clavijas de 4 mm, roja y negra. Las medidas son las del que se vende con la práctica (102 × 47 mm, 5 V y 4 A). Sin marcas
+// Un adaptador de red de 5 V, como el de un portátil (28 dic 2026). Una caja negra que se deja en la mesa, con el cable de la red por detrás y, por delante, uno negro que se abre en dos, con sus clavijas de 4 mm, roja y negra. Las medidas son las del que se vende con la práctica (102 × 47 mm, 5 V y 4 A). Sin marcas
 const ADM={caj:mat('#1f2022',.50,0,{grain:.000032,gs:.030,cloud:.18,scr:.22,dust:.05,id:'adc'}),jun:mat('#0d0d0e',.8,0,{id:'adj'}),
  pil:mat('#46c765',.24,0,{id:'adp',frag:'totalEmissiveRadiance+=vec3(.10,.78,.20);'})};
 const ADW=47,ADL=102,ADH=.0310,ADY=.0012; // ancho y largo (mm); alto y lo que lo levantan las patas (m)

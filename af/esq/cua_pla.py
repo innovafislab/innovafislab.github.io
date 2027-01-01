@@ -1,5 +1,5 @@
 # Constante de Planck: la luz arranca electrones y una tensión los frena
-# El profesor, 28 dic 2026, 16:26 y 16:27: «la gran mayoría de gente no sabe cuál es el cátodo y cuál es el ánodo»; «los electrones, ¿cómo van? ¿Por el aire o cómo? ¿O por un cable?»; «si los frena no llegan al ánodo. ¿Dónde los frena?». Por eso la célula lleva escrito que está al vacío, el ánodo es negativo y los electrones regresan por el cable
+# Lo que tiene que quedar claro (28 dic 2026): cuál es el cátodo y cuál el ánodo, si los electrones van por el aire o por un cable, y dónde se frenan. Por eso la célula lleva escrito que está al vacío, el ánodo es negativo y los electrones regresan por el cable
 # 17:10: «la propia imagen […] una especie de esquema móvil en el tiempo, donde se vean electrones que llegan al otro lado y otros que no son capaces de llegar. Y además que al variar los sliders también varíe esa ilustración». Lo mueve af/cua-pla/c.js (plaLee) con lo que lleva escrito cada pieza:
 #   .est, lo que solo se ve con el dibujo quieto (el haz, un electrón rápido y otro lento); .fil y .luz, lo que toma el color del filtro; .tap, la tapa de la célula; .sig, los signos de la tensión, del primero al último; .mov, donde van los fotones y los electrones; .ele, el rótulo del cable, que se apaga si no pasa ninguno; .lam, la lámpara
 from esq import *

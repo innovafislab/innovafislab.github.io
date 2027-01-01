@@ -1,5 +1,5 @@
 # Densidad y temperatura: la balanza de Mohr, con el flotador dentro del líquido, y una misma masa del líquido, de cerca, que al calentarlo ocupa más. Lo mueve af/den/dib.js
-# El profesor, 29 dic 2026, de la figura de antes: «parece que lo que estabas calentando era el material del flotador, no el líquido […] que eso quede claro». El flotador va en gris, y es el líquido el que recibe el calor, cambia de color y sube de nivel. Lo de frío se queda marcado
+# En la figura de antes parecía que se calentaba el flotador, y no el líquido (29 dic 2026). El flotador va en gris, y es el líquido el que recibe el calor, cambia de color y sube de nivel. Lo de frío se queda marcado
 from mov import *
 CAR='den'
 def d(en):

@@ -1,5 +1,5 @@
 /* ================= la luz y la mesa del laboratorio (prácticas de Cuántica) ================= */
-// La mesa azul de canto negro y la pared de baldosa blanca de Electromagnetismo y de casi todas las demás prácticas (el profesor, 26 dic: «creo que ahí es donde se consigue mayor realismo»), con los mismos tonos en la pantalla: unos 125, 163, 191 y 237, 239, 235. Y para la luz, los reflejos y lo que se ve alrededor, la misma sala que ellas (af/motor/env.js): paredes blancas y ventanas a la izquierda. Se ponen una sola vez, al leer SCN.mesa, antes de que el motor calcule nada; lo que traía el motor común (la fotografía de otro laboratorio) deja de usarse
+// La mesa azul de canto negro y la pared de baldosa blanca de Electromagnetismo y de casi todas las demás prácticas (26 dic 2026, por el realismo), con los mismos tonos en la pantalla: unos 125, 163, 191 y 237, 239, 235. Y para la luz, los reflejos y lo que se ve alrededor, la misma sala que ellas (af/motor/env.js): paredes blancas y ventanas a la izquierda. Se ponen una sola vez, al leer SCN.mesa, antes de que el motor calcule nada; lo que traía el motor común (la fotografía de otro laboratorio) deja de usarse
 const CULUZ=(()=>{const L=(()=>{
 //@@FILE ../motor/env.js
 return ENVD})();let ya=false;

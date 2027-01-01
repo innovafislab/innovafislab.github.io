@@ -1,5 +1,5 @@
 # Vibración de cuerdas: el hilo, siempre en su modo fundamental, y cómo cambia la frecuencia con la longitud y con la tensión. Lo mueve af/vib/dib.js
-# El profesor, 29 dic 2026, de la figura de antes: «Empiezas poniendo pulsos que viajan de izquierda a derecha […] eso es súper confuso. Parece que le das a pensar al alumno que tiene que medir algo ahí […] si eso es transitorio, dibuja ya […] la onda estacionaria y ya está»
+# La figura de antes empezaba con pulsos que viajaban de izquierda a derecha, un transitorio que no se mide y confundía. Ahora se dibuja directamente la onda estacionaria (29 dic 2026)
 from mov import *
 CAR='vib'
 def d(en):

@@ -1,6 +1,6 @@
 /* ================= la ayuda: los sitios de los aparatos que salen en varias prácticas ================= */
 // Cada función devuelve un grupo de los que pide ayuda() (cua_ayu.js). id: con qué empiezan sus claves. Los textos los pone cada práctica: primero, para qué está ahí esa pieza y cómo se deja; después, si ayuda, una frase más
-// Desde el 28 dic 2026 (el profesor: «deberíamos todos los botones de los aparatos estar explicados y saber su función cuál es»), todo mando, borne y piloto tiene su texto. De lo que no se usa se dice primero eso (ayNO) y después qué hace
+// Desde el 28 dic 2026, todo mando, borne y piloto tiene su texto. De lo que no se usa se dice primero eso (ayNO) y después qué hace
 const ayNO='En esta práctica no se usa.',ayUSA='Es la que se usa en esta práctica.';
 // los textos comunes, de ayu_gen.js, como los pide ayuda(): [título, texto, contexto]; apuntan su inglés en el diccionario. ayTN, uno propio, en los dos idiomas. u: 0, no se usa; 2, es la que se usa
 const ayTN=(()=>{const D={},en=(a,b)=>{const k=a.replace(/\s+/g,' ').trim();if(!(k in D)){D[k]=b;LNGU.mas({[k]:b})}};en(ayNO,'It is not used in this experiment.');en(ayUSA,'It is the one used in this experiment.');return (t,te,d,de,u=1)=>{en(t,te);en(d,de);return u===1?[t,d,'']:[t,u?ayUSA:ayNO,d]}})(),ayGN=(k,u=1)=>{const q=AYG(k);return ayTN(q.t.es,q.t.en,q.d.es,q.d.en,u)};

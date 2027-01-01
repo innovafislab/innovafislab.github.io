@@ -49,7 +49,7 @@ La sombra de lo que se mueve (`movil`) sale borrosa, y un mazo o un calibre apoy
 
 ## Probado y descartado: una versión más realista de Ondas sonoras (28 dic 2026)
 
-Llevaba madera, metal y luz nuevos, y estuvo unas horas en la web al lado de la de siempre. Al profesor no le gustó: primero la vio oscura (13:45) y con brillos molestos en la mesa y en la tapa (13:51), y ya corregida, a las 16:13, «en general está mejor la vieja»: en la vista inicial las vetas de la madera se veían mejor antes y los diapasones «parecen blancos». Se ha quitado de la web y de aquí; está en el historial (`af/ond-nueva`, hasta `b558fc20`). Lo aprendido:
+Llevaba madera, metal y luz nuevos, y estuvo unas horas en la web al lado de la de siempre. Al profesor no le gustó: primero la vio oscura (13:45) y con brillos molestos en la mesa y en la tapa (13:51), y ya corregida, a las 16:13, mejor la vieja, en general: en la vista inicial las vetas de la madera se veían mejor antes y los diapasones parecían blancos. Se ha quitado de la web y de aquí; está en el historial (`af/ond-nueva`, hasta `b558fc20`). Lo aprendido:
 
 - **La luz y los colores de lo publicado le gustan.** No se tocan si no lo pide, y si pide una cosa se hace esa y nada más.
 - **Lo que mira es la vista inicial**, no los detalles de cerca. Una mejora que solo se aprecia al acercarse, para él no es una mejora.
@@ -164,7 +164,7 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 
 ## Medir sobre el propio aparato (`medc.js`, `cinta.js`)
 
-El profesor no quiere ventanas de medida: «no se ve esa sensación de realidad». El calibre, la regla o la cinta salen de la mesa, van hasta la pieza y la cámara se acerca; un recuadro enseña ampliado lo que hay que leer. Al cerrar, todo vuelve a su sitio.
+El profesor no quiere ventanas de medida: les quitan realismo. El calibre, la regla o la cinta salen de la mesa, van hasta la pieza y la cámara se acerca; un recuadro enseña ampliado lo que hay que leer. Al cerrar, todo vuelve a su sitio.
 
 - `const CM=calAqui({...})`, con `cal.js` (si hay calibre) y `medc.js` en `mods`. Las opciones están explicadas al principio de `medc.js`. Hay que llamar a `CM.paso(dt)` en `paso`, a `CM.sync()` al aplicar el estado, y poner `...CM.keys` en `KEYS` y `CM.on?CM.sl():{…}` en `mcSl`.
 - Ejemplos: con el calibre, una pieza que se saca a la mesa (`af/arq`, `af/ten`), una boca por dentro (`af/vac`, `af/dar`) o una pieza que no se mueve (`af/ond`); con una regla, `af/dar` y `af/vis`; con la cinta métrica, `af/mod`.

@@ -1,7 +1,7 @@
 /* ================= las llaves del agua, que se giran con la mano ================= */
 // Una llave que se ve a través del vidrio de un depósito, o justo al lado, también se coge (junto, motor/core.js)
 junto=(f=>function(e,h){return f(e,h&&h.object.userData.vid?null:h)})(junto);
-// El profesor, 31 dic 2026: «lo normal es apretar con el ratón y girarla con el ratón. […] las dos posibilidades estarían bien […]. Cuando la intento girar hacia un lado, con el ratón me gira hacia el otro. […] Tanto con el ratón como con el dedo. Que funcione bien, que sea intuitivo, que sea fácil de usar»
+// La llave se coge y se gira arrastrando, con el ratón o con el dedo, y va hacia el mismo lado que la mano; un toque sigue valiendo (encargo del 31 dic 2026)
 // agarra(o): el grab de una llave, en KEYS. El sitio por el que se coge va detrás del puntero, como con la mano; si se coge por el centro, es como cogerla por arriba, y en una palanca, por la punta. Llevando el puntero lejos se gira igual, y no hace falta dar la vuelta con precisión
 // k, su clave en KEYS; c(), el centro del giro; n(), el eje, hacia fuera; R, por dónde se coge (m, desde el centro); g() y s(t), el ángulo (rad), que crece en contra de las agujas del reloj mirando desde la punta del eje, como al abrir un grifo; a0 y a1, sus topes; d(), en una palanca, hacia dónde apunta; tap, lo que hace un toque sin mover, que también vale un poco al lado; fin(), al soltarla
 const agarra=o=>(h,e)=>{const c=o.c(),n=o.n().normalize(),ej=i=>V3().setFromMatrixColumn(CAM.matrixWorld,i),ex=ej(0),ey=ej(1),px=2*CAM.position.distanceTo(c)*Math.tan(CAM.fov*Math.PI/360)/Math.max(1,box.clientHeight),R=Math.max(o.R,16*px),

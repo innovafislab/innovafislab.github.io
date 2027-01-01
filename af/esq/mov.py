@@ -1,8 +1,8 @@
 # Lo común a los dibujos que se mueven, en todos los bloques (los mueve dib.js, en la carpeta de la práctica, con DIBG, de common/cua_dib.js). from mov import *
-# Los hizo el chat de Cuántica el 28 dic 2026, por encargo del profesor: «repasa todas, sobre todo la intro después de objetivo, que suele ser lo más flojo», «todas las de todos los bloques». El dibujo enseña lo que pasa y por qué, por casos, con una frase corta en cada uno; quieto, sin el .js, tiene que entenderse igual
+# Los hizo el chat de Cuántica el 28 dic 2026, por encargo del profesor, para la introducción de las guías de todos los bloques. El dibujo enseña lo que pasa y por qué, por casos, con una frase corta en cada uno; quieto, sin el .js, tiene que entenderse igual
 from esq import *
 VI='#7d6fb3'
-# las frases, una por caso, todas a la vista y quietas: «a veces es un poco estresante, porque […] se pasa muy rápido el texto […] al final son 4 o 5 frases y ya cada uno que lo lea a su ritmo» (el profesor, 30 dic 2026). Seguidas tienen que leerse como un texto. La rayita de la izquierda dice cuál es la del caso que se está viendo; k, la que la lleva con el dibujo quieto
+# las frases, una por caso, todas a la vista y quietas: así no pasan deprisa y cada uno las lee a su ritmo (30 dic 2026). Seguidas tienen que leerse como un texto. La rayita de la izquierda dice cuál es la del caso que se está viendo; k, la que la lleva con el dibujo quieto
 FRR='<span style="display:block;padding-left:10px;border-left:2px solid %s">'
 def FRA(q,k=0):return '<div class="fra" style="'+FRN+'">'+''.join(FRR%('#5583c4' if i==k else 'transparent')+s.replace('<sub>','<sub style="line-height:0">').replace('<sup>','<sup style="line-height:0">')+'</span>' for i,s in enumerate(q))+'</div>'
 # un grupo y un trazo con su clase, para que el .js los encuentre; ex, otros atributos. No usar p1, p2… ni pp: en las páginas son las clases de las partes

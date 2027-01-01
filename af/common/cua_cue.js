@@ -1,4 +1,4 @@
-// Los modos de una cuerda: la frecuencia del vibrador pasa de un modo a otro, y la cuerda responde. El profesor, 29 dic 2026: «si al final se acaba formando un modo normal en la cuerda, ¿por qué no pones directamente un modo normal?». Lo usan Acústica y Fluidos (mod) y Física Aplicada (fai-cue); el dibujo, modos() de af/esq/flu_mod.py
+// Los modos de una cuerda: la frecuencia del vibrador pasa de un modo a otro, y la cuerda responde. Se ve directamente el modo normal, sin los pulsos que lo forman (encargo del 29 dic 2026). Lo usan Acústica y Fluidos (mod) y Física Aplicada (fai-cue); el dibujo, modos() de af/esq/flu_mod.py
 function DMO(sel){DIBG(sel,(s,P)=>{const E=DE(P),Y=82,A=46,B=276,F=[1,2,3],no=P.l('no');let h=0,a=25,f=1;
  return {T:[4.8,4.8,5.4],ini:[0,1],pinta(k,q,dt){f=dt?DMZ(F[(k+2)%3],F[k],DSU((q-.1)/1)):F[k];h+=dt*(1.1+.55*f);
  // la amplitud: grande solo cerca de los modos

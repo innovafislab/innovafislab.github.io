@@ -1,5 +1,5 @@
 # Leyes de Newton: un carrito del que tiran unas pesas, hasta una puerta que está a una distancia s. El hilo no se estira: las pesas bajan la misma distancia que avanza el carrito. Lo mueve af/fis-new/dib.js
-# El 29 dic 2026, por la noche, se dejó quieto; esa misma madrugada el profesor lo pidió móvil, «mismo comportamiento que las otras»: dos vueltas, se para y la flechita lo repite
+# El 29 dic 2026 se dejó quieto, y después, en movimiento, como los demás: dos vueltas, se para y la flechita lo repite
 from mov import *
 CAR='fis-new'
 # las mismas medidas que en dib.js. Y, el carril; S, la distancia; x0, el carrito al salir; xp, la polea; yp, la cara de arriba de las pesas al salir

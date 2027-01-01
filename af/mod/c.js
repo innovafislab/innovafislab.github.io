@@ -4,7 +4,7 @@ const LFA=typeof LAF==='object'?LAF:null,G=LFA?LFA.g:9.8,MAS=.0200,FMN=1,FMX=120
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: densidad lineal de la cuerda (kg/m), rozamiento de la polea y anchura de las resonancias (Hz)
 function newLab(){return LFA?LFA.lab:{mu:.70e-3*(1+(rnd()-.5)*.10),p:1-rnd()*.006,w:.34+rnd()*.05}}
 let LAB=newLab();const SESV=5;
-// Al abrir, la cuerda, de unos 64 cm, vibra en su modo fundamental (lo pidió el profesor, 31 dic 2026), cerca de su máximo, y las teclas cambian las décimas. x: sitio del vibrador (m); f: frecuencia (Hz); a: amplitud (%); dg: cifra que cambian los botones, desde la derecha, o −1; du: la última que se eligió; on: interruptor; wv: forma de la señal; rx: sitio del cero de la cinta métrica (mm)
+// Al abrir, la cuerda, de unos 64 cm, vibra en su modo fundamental (encargo del 31 dic 2026), cerca de su máximo, y las teclas cambian las décimas. x: sitio del vibrador (m); f: frecuencia (Hz); a: amplitud (%); dg: cifra que cambian los botones, desde la derecha, o −1; du: la última que se eligió; on: interruptor; wv: forma de la señal; rx: sitio del cero de la cinta métrica (mm)
 const initState=()=>{const x=LFA&&LFA.x||-.340,L=XP-x,c=Math.sqrt(MAS*G*LAB.p/LAB.mu);return {x,f:Math.round((c/(2*L)+.2)*10)/10,a:85,dg:0,du:0,on:1,wv:0,rx:0,W:0}};
 let S=initState();const N0=CU.n,D={A:new Float32Array(N0+1),C:new Float32Array(N0+1),Y:new Float32Array(N0+1),Z:new Float32Array(N0+1),t:0,ph:0,x:S.x,mx:0,qt:0,en:0};
 const cel=()=>Math.sqrt(MAS*G*LAB.p/LAB.mu),arm=n=>n*cel()/(2*(XP-S.x));
@@ -56,7 +56,7 @@ CM.ME.em=1.19; // con la cinta junto a la cuerda se mira desde arriba, como hay 
 function setR(v){v=cl(v,0,RXM);if(v===S.rx)return;const f=CM.dentro();S.rx=v;if(f)CTA.ext(ESA(v));CM.sync();sig()}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[0,.28],T:[0,.30],P:[0,.28]}; // siempre de frente, también de pie en el móvil, aunque salga más pequeño: los modos hay que verlos de frente (el profesor, 31 dic 2026)
+const VW={S:[0,.28],T:[0,.30],P:[0,.28]}; // siempre de frente, también de pie en el móvil, aunque salga más pequeño: los modos hay que verlos de frente (31 dic 2026)
 function layout(){CM.sync()}
 // el generador, de cerca: por delante o, si se está mirando desde atrás, por detrás. cabG: a qué distancia cabe entero, también en una pantalla estrecha
 const cabG=()=>Math.max(.30,.185/KV()+.04),enG=(x,y,z)=>V3(x,y,z).applyMatrix4(GNG.matrixWorld),cerG=()=>Math.cos(az-GNG.rotation.y)<-.15?[enG(.006,.045,-.065),cabG(),GNG.rotation.y+Math.PI+.12,.20]:[enG(0,.052,.05),cabG(),GNG.rotation.y,.12];
@@ -68,7 +68,7 @@ DESK.more=()=>{const p=[];for(let i=1;i<12;i++)for(const y of[-.026,.026])p.push
 const HLG={amp:[KNB],vib:[VBO],dsp:[],sw:[SWB]};
 
 /* ================= la frecuencia, de cerca ================= */
-// La frecuencia se lee en la pantalla del generador, que en la escena queda pequeña. Por eso va también en un recuadro, abajo a la izquierda, siempre a la vista (lo pidió el profesor, 31 dic 2026). Se retira solo al acercarse al aparato, cuando sus cifras ya se ven así de grandes
+// La frecuencia se lee en la pantalla del generador, que en la escena queda pequeña. Por eso va también en un recuadro, abajo a la izquierda, siempre a la vista (encargo del 31 dic 2026). Se retira solo al acercarse al aparato, cuando sus cifras ya se ven así de grandes
 const PIN=mkPin('pinL','<figure><figcaption>Frecuencia</figcaption></figure>','La pantalla del generador, de cerca',{cls:'lect fix'});PIN.el.firstChild.prepend(DSG.dom());RECU.on=true;
 
 /* ================= a cámara lenta (vista añadida: en el laboratorio va demasiado deprisa para verla) ================= */
@@ -84,7 +84,7 @@ function augSync(){wSync()}
 
 /* ================= panel ================= */
 const IB='<svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M7.500 1.500 3 6l4.500 4.500" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-// Desplaza el vibrador, pero se llama por lo que cambia, la longitud (el profesor, 28 dic 2026). Por eso va en mm de cuerda: hacia la derecha y con +, más larga
+// Desplaza el vibrador, pero se llama por lo que cambia, la longitud (28 dic 2026). Por eso va en mm de cuerda: hacia la derecha y con +, más larga
 mcSl(()=>({l:()=>'Longitud',n:'Longitud de la cuerda',a:Math.round((XP-XV2)*1000),b:Math.round((XP-XV1)*1000),s:.5,f:.5,g:()=>(XP-S.x)*1000,w:v=>setX(XP-v/1000),hl:'vib'}));
 mcSl(()=>CM.on?CM.sl():{l:()=>'Frecuencia',n:'Frecuencia del generador',a:FMN,b:FMX,s:.1,f:.1,g:()=>S.f,w:setF});
 mcSl(()=>CM.on?null:{l:()=>'Amplitud',n:'Amplitud del generador',a:0,b:100,s:1,f:2,g:()=>S.a,w:setA,hl:'amp'});

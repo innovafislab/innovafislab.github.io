@@ -8,7 +8,7 @@ import sys,re,json,os,subprocess,base64,numpy as np
 from scipy.signal import butter,sosfilt,lfilter
 AQ=os.path.dirname(os.path.abspath(__file__));AF=os.path.dirname(AQ);SR=44100
 # nombre: [archivo, pieza, sonoridad que debe tener (dB, ponderación K, los 60 ms más fuertes)]
-# Las teclas, los selectores, los interruptores, el relé y los topes son los «toques blandos» de Ampliación (amp_mue.py blando: sin agudos por encima de 1 o 2 kHz). Con los de Electromagnetismo, de 4 a 9 kHz, el profesor dijo que sonaban metálicos, «como de bolígrafo»
+# Las teclas, los selectores, los interruptores, el relé y los topes son los «toques blandos» de Ampliación (amp_mue.py blando: sin agudos por encima de 1 o 2 kHz). Con los de Electromagnetismo, de 4 a 9 kHz, sonaban metálicos, como de bolígrafo
 P={'boton':['amp_mue.js','boton',-25.5],'bascula':['amp_mue.js','bascula',-26.5],'muesca':['amp_mue.js','muesca',-28],'dial':['amp_mue.js','dial',-26.5],'rele':['amp_mue.js','palanca',-26],
  'gota':['flu_gra.js','gota',-22],'corcho':['flu_gra.js','corcho',-17],'tope':['amp_mue.js','tope',-22],'vidrio':['cua_mue.js','vidrio',-14],'madera':['cua_mue.js','madera',-23],'capsula':['emo_mue.js','capsula',-23.5]}
 # los sonidos continuos: [archivo, pieza, quién los usa en s.js]

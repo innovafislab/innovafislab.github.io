@@ -1,9 +1,9 @@
 # Carga específica del electrón: el haz da una vuelta dentro de la ampolla. Lo mueve af/amp-esp/dib.js
-# El profesor, 29 dic 2026: «más que rapidez hablamos de velocidad, y más que de tensión, realmente la ley de Lorentz se escribe en términos de campo y velocidad». La tensión del cañón solo da la velocidad
+# Se dice velocidad, no rapidez, y la fuerza de Lorentz se escribe con el campo y la velocidad (29 dic 2026). La tensión del cañón solo da la velocidad
 from mov import *
 CAR='amp-esp'
 def d(en):
-    t=lambda a,b:b if en else a;o='';X,Y,RA=150,84,76;HZ,HE='#ecbc2e','#c48f08' # el haz, amarillo como en la práctica (el profesor, 29 dic 2026)
+    t=lambda a,b:b if en else a;o='';X,Y,RA=150,84,76;HZ,HE='#ecbc2e','#c48f08' # el haz, amarillo como en la práctica (29 dic 2026)
     # campo hacia dentro del papel: con él, los electrones, de carga negativa, giran en ese sentido
     o+=GC('ca',''.join(C(x,y,4,AZ,1.1)+L(x-2.4,y-2.4,x+2.4,y+2.4,AZ,1.1)+L(x-2.4,y+2.4,x+2.4,y-2.4,AZ,1.1) for x,y in ((X-90+30*i,Y-60+30*j) for i in range(6) for j in range(5) if (i,j)!=(1,1))),'opacity=".55"')
     o+=C(X,Y,RA,GR,1.8,'none')+PA('ha','',HZ,3.6)+GC('el',''.join(Bc(0,0,2.8,HE) for i in range(9)))

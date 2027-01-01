@@ -1,5 +1,5 @@
 # Momento y momento angular: el plato visto desde arriba, con el hilo que sale tangente de su canal, la polea, la masa que cuelga y la puerta; a la derecha, la gráfica de lo que se comprueba en cada parte, que se dibuja a la vez que gira. Lo mueve af/mec-ang/dib.js
-# El profesor, 29 dic 2026, 01:23, del dibujo de antes, en perspectiva y con dos barras: «es mejorable». De frente se ve el giro y se ve el ángulo de verdad, y la gráfica dice cómo crece. Con las franjas azules del plato del laboratorio, y la puerta, la polea y la pantalla en el lado en que están en la mesa
+# El dibujo de antes iba en perspectiva y con dos barras (29 dic 2026). De frente se ve el giro y se ve el ángulo de verdad, y la gráfica dice cómo crece. Con las franjas azules del plato del laboratorio, y la puerta, la polea y la pantalla en el lado en que están en la mesa
 from mov import *
 CAR='mec-ang'
 # los mismos números, en dib.js: centro y radio del plato, radio del canal, polea, sitio de la masa, principio y ángulo girado

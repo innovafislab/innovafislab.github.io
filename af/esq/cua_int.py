@@ -1,5 +1,5 @@
 # Interferencias y difracción: las ondas que salen de las rendijas, de la abertura o de la red, y lo que se ve en la pantalla
-# El profesor, 28 dic 2026, 22:55, de las guías de Cuántica: «repasa todas, sobre todo la intro después de objetivo, que suele ser lo más flojo». Los dibujos de antes solo tenían el montaje: no se veía por qué hay máximos.
+# Encargo del 28 dic 2026: repasar la introducción de todas las guías de Cuántica. Los dibujos de antes solo tenían el montaje: no se veía por qué hay máximos.
 # Los mueve af/cua-int/idb.js. p1: .on1 y .on2, las dos ondas; .mas, lo que un camino tiene de más, y .mar, su rótulo; .per, la raya que lo marca; .pun, el punto al que llegan; .cd, la cota de d. p2: lo mismo, y .hue, los dos trozos de la placa; .ray, lo que llega de los demás puntos de la abertura; .pu y .pf, el punto, de lado y de frente; .vu, la vuelta que da; .air, la figura; .cr, .c2 y .c3, las cotas. p3: .ray, las ondas; .mas, lo que cada una tiene de más; .per; .dir, la dirección; .ang, el ángulo; .cr, la cota. .fre, los frentes del láser; .fra, las frases
 from mov import *
 CAR='cua-int'
@@ -34,7 +34,7 @@ def p1(en):
      t(f'Con una longitud de onda, <i>λ</i>, de diferencia vuelven a llegar en fase. Es el máximo {N(1)}.',f'With a difference of one wavelength, <i>λ</i>, they arrive in phase again. It is the maximum {N(1)}.'),
      t(f'Con dos longitudes de onda de diferencia sale el máximo {N(2)}. Los máximos están igual de separados.',f'With a difference of two wavelengths there is the maximum {N(2)}. The maxima are equally spaced.')],2)
 # ---------- abertura. IDB: centro, placa, pantalla y centro de la figura; radio de la abertura en el dibujo quieto y longitud de onda
-# El profesor, 29 dic 2026, 00:59, del dibujo de antes, que solo enseñaba cómo se abre la luz: «yo no entiendo por qué se forman los anillos. No me queda del todo claro». Ahora se siguen las ondas de las dos mitades de la abertura hasta un punto de la pantalla, y ese punto da la vuelta alrededor del centro: lo que pasa a una distancia pasa en todas las direcciones
+# El dibujo de antes solo enseñaba cómo se abre la luz, y no quedaba claro por qué se forman los anillos (29 dic 2026). Ahora se siguen las ondas de las dos mitades de la abertura hasta un punto de la pantalla, y ese punto da la vuelta alrededor del centro: lo que pasa a una distancia pasa en todas las direcciones
 def airy(u):
     # intensidad de Airy, u = r R/(λ a): (2 J1(x)/x)², con x = 2πu
     x=2*math.pi*u

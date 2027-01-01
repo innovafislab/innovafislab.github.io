@@ -99,7 +99,7 @@ function setDial(i,id){const k=i?'d2':'d1';if(S[k]===id)return;S[k]=id;(i?PV:PA)
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. k: calorímetro; b: balanza; r: cronómetro; c: clavija suelta
 const LAY={S:{src:[-.165,-.120,.06],k:[.158,-.050,0],b:[.282,.078,-.16],pa:[.020,.090,-.02],pv:[-.322,.082,.16],r:typeof muroG==='function'?[.176,.206,-.10]:[-.045,.203,-.10],c:[-.112,.034,-.35]},
- // en el móvil, de pie, a todo el ancho y con los recuadros abajo, en fila (encargo del profesor, 31 dic 2026): detrás, la fuente y el calorímetro; delante, los dos polímetros y la balanza; a la izquierda, el cronómetro. Nada se tapa
+ // en el móvil, de pie, a todo el ancho y con los recuadros abajo, en fila (encargo del 31 dic 2026): detrás, la fuente y el calorímetro; delante, los dos polímetros y la balanza; a la izquierda, el cronómetro. Nada se tapa
  T:{src:[-.064,-.205,.04],k:[.177,-.070,0],b:[.172,.173,-.05],pa:[.052,.1915,0],pv:[-.068,.1915,.03],r:[-.209,-.100,.40],c:[.070,-.196,-.45]}};
 // por dónde va cada cable: [x, z] en la mesa, o [x, y, z]. En R, u dice si la clavija está en la mesa (0) o en la fuente (1)
 const VIA={S:{V1:{v:[[-.141,-.046],[-.150,.030],[-.190,.092],[-.244,.112]]},V2:{v:[[-.122,-.044],[-.132,.044],[-.186,.110],[-.256,.130],[-.288,.124]]},R:{v:u=>[[-.106-.030*u,.006*u,.074-.110*u],[-.100-.026*u,.0085*u,.100-.066*u],[-.078,.122],[-.046,.128]]},
@@ -127,7 +127,7 @@ const KEYS={cal:{dbl:()=>[GK.position.clone().add(V3(0,.10,0)),.52,-.10,.34]},ag
 tag(FIE,'cal');tag(TAP,'cal');tag(TAR,'cal');tag(TER.B,'cal');zonaV(GK,'cal',KO2+.001,0,KH2);tag(BLZ,'bal');tag(SRC.B,'src');tag(CVS,'clp');tag(CRO.B,'cro');tag(CRO.L,'cro');tag(SRC.sw.B,'red');SRC.sw.z.userData.k=SRC.zl.userData.k='red';
 cronoK(CRO,{run:()=>S.run,marcha(){S.run=!S.run},cero(){S.t=0}},vCr);
 /* ================= el esquema del circuito ================= */
-// Un papel en la pared, detrás del calorímetro, para que el alumno sepa qué está midiendo (encargo del profesor, 31 dic 2026). El amperímetro es el naranja y el voltímetro, el azul, como en Circuitos
+// Un papel en la pared, detrás del calorímetro, para que el alumno sepa qué está midiendo (encargo del 31 dic 2026). El amperímetro es el naranja y el voltímetro, el azul, como en Circuitos
 // Se dibuja lo que está conectado en la mesa, con los colores de sus cables: el voltímetro va a los bornes de la fuente, y el amperímetro, entre el positivo y la resistencia. En mm, con la y hacia abajo
 const pintaEsq=q=>{const x=q.x,{T,R,A,N,P}=HOC,es=LNG.t('es','en')==='es',y0=45,y1=122,xs=31,xv=85,xa=119,ym=84,r=12.5,bx=[148,192],by=[63,112];esqTit(q);
  // palabra y letra de la magnitud, desde a

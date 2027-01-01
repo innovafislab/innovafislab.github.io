@@ -1,5 +1,5 @@
 /* ================= una hoja impresa, pegada en la pared (prácticas de Cuántica) ================= */
-// La pidió el profesor para Stefan-Boltzmann (31 dic 2026, 19:47): «echo de menos en la pared […] un papel con el circuito de la parte 1 y el circuito que estamos montando en la parte 2 […] Da igual que esté un poco tapado por la bombilla». Es un A4 tumbado: el mismo papel que la de Calor latente (met_hoja.js), con las cuentas de esta pared (cua_pared.js)
+// Para Stefan-Boltzmann (encargo del 31 dic 2026): un papel en la pared con el circuito de la parte 1 y el de la parte 2, aunque la bombilla lo tape un poco. Es un A4 tumbado: el mismo papel que la de Calor latente (met_hoja.js), con las cuentas de esta pared (cua_pared.js)
 // k: nombre para tocarla; pinta(q): lo impreso, con el lápiz de abajo, en milímetros, con la y hacia abajo. O.sit(x, y, tamaño): dónde va su centro; O.cerca(az, el): la vista en la que sale entera
 const cuLap=x=>{const T='#1b1e21',q={x,T,R:'#bd2a2c',A:'#1c5fb0',V:'#1f8f49',N:'#d9601a',Y:'#c99400',
  ln(c,w,...P){x.strokeStyle=c;x.lineWidth=w;x.beginPath();P.forEach((p,i)=>i?x.lineTo(...p):x.moveTo(...p));x.stroke()},

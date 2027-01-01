@@ -12,7 +12,7 @@ const sig=()=>{mcSync();invalidate()};
 // Las manos: guion lleva el estado de cada una en D.mn; aquí hay dos, D.ma y D.mb. Cada una llega y se va por donde tiene los dedos abiertos: así ninguno cruza la pesa ni su varilla. Al soltarlas en fase se apartan deprisa (VMN), porque la del 2 tiene detrás la pesa que acaba de soltar; en los otros dos casos la pesa se va hacia el otro lado, y se ve cómo se abren los dedos
 const VMN=()=>S.m===1?2.2:1.2,GMA=['ma','mb'].map((k,i)=>guion(MANS[i],{get mn(){return D[k]},set mn(v){D[k]=v}},()=>{const o=ORO[i].g,a=o.rotation.z;return V3(o.position.x+PO5.c*Math.sin(a),o.position.y-PO5.c*Math.cos(a),0)},V3(i?.52:-.52,.50,.70)));
 // Las manos cogen las dos pesas, las paran sin tirones en su punto de equilibrio y se quedan ahí un momento (TQ, s). Desde él, despacio (TS), las llevan a donde las van a soltar: en fase, las dos hacia el mismo lado; en oposición, se abren; con «Solo el 1», una lo lleva y la otra sujeta el 2 en su sitio. Esperan (TE) y las sueltan a la vez.
-// El profesor, 30 dic 2026: «partiendo del punto de equilibrio, que se vea que se abren las dos manos […]; no sé si es que se hace muy rápido o no se aprecia bien». Antes iban derechas de donde estuvieran, en 0,4 s
+// Las manos salen del punto de equilibrio y se abren despacio, para que se aprecie (encargo del 30 dic 2026). Antes iban derechas de donde estuvieran, en 0,4 s
 const TQ=.50,TS=1.10,TE=.50;
 function lleva(to,s){if(D.e!==2)for(const g of GMA)g.coge();D.e=2;D.f=0;D.T=0;D.to=to;D.es=s}
 const oscila=dt=>{const a=D.x;D.t+=dt;D.x=xde(D.os[0],D.os[1],D.t);D.vx=[0,1].map(i=>(D.x[i]-a[i])/dt)};

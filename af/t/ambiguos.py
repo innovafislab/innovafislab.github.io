@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ambiguos.py textos.json [principio de página…]: los textos de «Mostrar ayuda» que nombran una pieza sin decir cuál («la hoja», y no «la hoja de zinc»).
-Lo pidió el profesor el 30 dic 2026, de Efecto Hall: «se mide I, la corriente que recorre la hoja. ¿Qué hoja?». Cada texto se lee solo, al pasar el ratón, sin haber leído los demás.
+Encargo del 30 dic 2026, a partir de Efecto Hall, donde se hablaba de la hoja sin decir de cuál. Cada texto se lee solo, al pasar el ratón, sin haber leído los demás.
 Los textos se sacan antes con   OUT=textos.json node af/tfe-banco/textos.js app-emo-hall app-…   (con las páginas en http://localhost:8790).
 No todos los que salen están mal: «el péndulo», en Péndulo simple, no tiene pérdida. Hay que leerlos."""
 import json,re,sys

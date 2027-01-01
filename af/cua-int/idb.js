@@ -1,7 +1,7 @@
 /*dib-ini*/{
 //@@FILE cua_dib.js
 /* ----- los dibujos de la guía, en movimiento ----- */
-// Los de antes solo tenían el montaje, y no se veía por qué hay máximos (el profesor, 28 dic 2026, 22:55: «repasa todas, sobre todo la intro después de objetivo»). Los números, en af/esq/cua_int.py; lo común a todos los dibujos, en common/cua_dib.js.
+// Los de antes solo tenían el montaje, y no se veía por qué hay máximos (28 dic 2026). Los números, en af/esq/cua_int.py; lo común a todos los dibujos, en common/cua_dib.js.
 // Doble rendija: las dos ondas van hasta un punto de la pantalla, que pasa del centro al primer mínimo y a los dos primeros máximos. En naranja, lo que un camino tiene de más. m: esa diferencia, en longitudes de onda
 {const G={y:90,b:88,s:264,g:40,d:30,l:12.7,M:[0,.5,1,2]},ata=(e,o)=>{for(const k in o)e.setAttribute(k,o[k])};
 DIBG('.idp1',(s,P)=>{const E={};for(const k of['on1','on2','mas','per','mar','pu','pun','cd','cdl','cdp','cdt','fre'])E[k]=P.e(k);const x0=[...E.fre.children].map(()=>0);let h=0;

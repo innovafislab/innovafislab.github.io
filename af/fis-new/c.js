@@ -86,7 +86,7 @@ function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;const h=parteH();S={p:h<0?Ma
 addEventListener('keydown',e=>{if(e.key!==' '||e.target.closest&&e.target.closest('input,button,textarea,a')||CM.on||pesan())return;e.preventDefault();soltar()});
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-// de frente y desde arriba, con el montaje de lado a lado: la que puso el profesor en su pantalla (30 dic 2026, 01:56; de su captura salen el punto de vista y el encuadre). En el móvil de pie, de frente el carril, de casi dos metros, saldría diminuto: ahí se mira un poco de lado, lo justo para que el carrito, la puerta y la distancia entre ellos se vean bien
+// de frente y desde arriba, con el montaje de lado a lado: la vista elegida el 30 dic 2026 (de una captura salen el punto de vista y el encuadre). En el móvil de pie, de frente el carril, de casi dos metros, saldría diminuto: ahí se mira un poco de lado, lo justo para que el carrito, la puerta y la distancia entre ellos se vean bien
 const VW={S:[-.009,.57],T:[-.80,.42],P:[-.009,.57]};
 // el brazo llega por la izquierda; en el móvil de pie, que lo mira más de lado, algo más desde atrás, para que se vea el pulgar en el pulsador
 function layout(){box.classList.toggle('alto',TALL);CM.sync();vieneIZ(TALL?1.90:1.68);wSync()}
@@ -99,7 +99,7 @@ tag(PB,'pue');tag(CB,'car');tag(ATD,'car');tag(DIS.B,'dis');tag(DIS.P,'dis');tag
 const HLG={pue:[PB]};
 // el encuadre es el mismo con cualquier posición de la puerta; en el ordenador cuenta con el portapesas en el suelo, y en el móvil, con el principio de su caída
 for(const g of[PUE,CAR,MAS,CAL_T,...LPU.map(o=>o.c.B.g),HLZ.B.g,HLF.B.g])g.userData.noFit=true;
-// de frente cuentan también la mano, sin su manga, y algo de aire al otro lado: así queda donde lo puso el profesor (30 dic 2026)
+// de frente cuentan también la mano, sin su manga, y algo de aire al otro lado: así queda como en la vista elegida (30 dic 2026)
 DESK.more=()=>{const o=[],q=(x,y,z)=>o.push(MO.localToWorld(V3(mm(x),y,mm(z))));for(const z of[-14,14])q(TALL?1550:1655,-.02,z);if(!TALL)for(const y of[.03,.19])for(const z of[0,110])q(-280,y,z);return o};
 
 // En el móvil de pie, la vista inicial mira el carril en diagonal y desde cerca. De frente, para verlo entero, hay que ponerse bastante más atrás: al alejarse, la cámara llega hasta donde haga falta desde el ángulo en que se mira, y con el montaje en el centro
@@ -107,7 +107,7 @@ zoomA=(z=>(x,y,nd)=>{const d=D0,t=TG0.clone(),v=nd>dist&&D0?fitDesk({az,el}):nul
 // lo que se dibuja encima sin ser una pieza: ni da sombra ni se refleja en la mesa
 const capa=(par,g,m,o)=>{const q=new THREE.Mesh(g,m);q.userData.noFis=true;q.renderOrder=o;q.frustumCulled=false;q.raycast=()=>{};par.add(q);return q},plano=(c,o={})=>new THREE.MeshBasicMaterial(Object.assign({color:lin(c),toneMapped:false,depthTest:false,transparent:true},o));
 /* ================= la cota de s y la de la pantalla ================= */
-// Solo con «Visualizar distancias y fuerzas» (el profesor, 30 dic 2026)
+// Solo con «Visualizar distancias y fuerzas» (30 dic 2026)
 // s va del centro de la pantalla en reposo a la puerta
 const COT=new THREE.Group();COT.userData.noFit=COT.userData.noFis=true;MO.add(COT);RF.hide.push(COT);
 // La letra mide siempre lo mismo en la pantalla y las líneas nunca menos de un píxel

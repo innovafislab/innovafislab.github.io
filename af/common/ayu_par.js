@@ -1,6 +1,6 @@
 /* ================= la ayuda: lo que hace cada mando de un aparato corriente, en parejas [español, inglés] ================= */
 // Para las prácticas que escriben así sus textos: Física (fis_ayu.js), Mecánica (mec_ayt.js) y FAI (fai_ayt.js); ayCuerda, también para Modos normales, de Acústica y Fluidos. Va detrás de ayu_gen.js y delante de ellos
-// El profesor, 28 dic 2026: «deberíamos todos los botones de los aparatos estar explicados y saber su función cuál es»
+// Todos los botones de los aparatos llevan su explicación (encargo del 28 dic 2026)
 // AYP(clave, u, s): un texto de ayu_gen.js en parejas, {t, d}; s: [español, inglés], lo que se le añade en la práctica
 const AYP=(k,u,s)=>{const q=AYG(k,u);return {t:[q.t.es,q.t.en],d:[q.d.es+(s?' '+s[0]:''),q.d.en+(s?' '+s[1]:'')]}},
  // la puerta fotoeléctrica con contador, por detrás (mec_piezas.js): dc, los 5 V; sal, la salida de impulsos; dis, la entrada de disparo

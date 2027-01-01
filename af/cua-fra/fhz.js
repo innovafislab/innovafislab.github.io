@@ -2,9 +2,9 @@
 //@@FILE cua_dib.js
 DBOTO=DBOT;DIBYO=DIBY}
 /* ----- el dibujo de la guía, en movimiento ----- */
-// El profesor, 28 dic 2026, 19:59: «el experimento de Franck-Hertz es una muy buena candidata para que la imagen que pones en la guía se pueda animar. Creo que la explicación se podría entender mejor». 22:06, de la segunda versión: «sigo sin entenderlo.. explicame por aqui la figura». Lo usan cua-fra, cua-frd y cua-fne.
+// El dibujo de la guía, animado para que la explicación se entienda mejor (encargo del 28 dic 2026). Lo usan cua-fra, cua-frd y cua-fne.
 // Un solo electrón cada vez, y cuatro casos seguidos, cada uno con su tensión fija, a la que baja una raya: el primer máximo de la curva, el primer mínimo, el segundo máximo y el segundo mínimo. El electrón sale del filamento, su energía se dibuja debajo de él según avanza, y si llega a la de excitación la cede a un átomo, que se queda encendido. Al acabar, se queda quieto un momento para poder mirarlo. Tocar un número de la curva lleva a ese caso.
-// Recorre los cuatro casos dos veces y se queda quieto al final del último; una flechita los repite (el profesor, 29 dic 2026; common/cua_dib.js). También en los ordenadores que llevan quitadas las animaciones de Windows. No depende de los mandos: el dibujo cuenta siempre lo mismo. n: 1, en la última vuelta; FHF: 1, ya se ha parado (se conserva al cambiar de idioma).
+// Recorre los cuatro casos dos veces y se queda quieto al final del último; una flechita los repite (29 dic 2026; common/cua_dib.js). También en los ordenadores que llevan quitadas las animaciones de Windows. No depende de los mandos: el dibujo cuenta siempre lo mismo. n: 1, en la última vuelta; FHF: 1, ya se ha parado (se conserva al cambiar de idioma).
 // Los números, en af/esq/fhz.py. C: en cada caso, la tensión, en energías de excitación, y los átomos que se excitan. ue: lo que quita la tensión de frenado. v: velocidad con la energía de excitación (puntos por segundo); t0, tf y tc, lo que espera antes de salir, al acabar y al pasar al caso siguiente
 const FHD={k:40,g:236,c:284,m:324,y:74,b:185,h:35,ue:.3,v:104,t0:.7,tf:2.7,tc:.9,C:[[.832,[]],[196/184,[9]],[196/107,[5]],[196/92,[4,9]]],az:'#5583c4',na:'#c4625a',gr:'#8b98a6'};
 let FHV=null,FHF=0;

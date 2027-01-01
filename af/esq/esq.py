@@ -1,13 +1,13 @@
 # Los dibujos de las guías rápidas. Cada práctica tiene aquí su archivo, <carpeta>.py, con una función por dibujo; esto son las piezas con que se hacen.
 # python3 af/esq/esq.py carpeta… : escribe af/<carpeta>/esq.html y esq_en.html (o esq_<nombre>.html si hay varios), que la guía incluye con //@@FILE
-# El profesor, 28 dic 2026: «un pequeño dibujo que no ocupe mucho, y a lo mejor eso es mejor que un párrafo de explicaciones […] trazos limpios y sin adornos».
+# Un dibujo pequeño, que explica más que un párrafo, de trazos limpios y sin adornos (encargo del 28 dic 2026).
 # Medidas en puntos: la guía tiene unos 345 de ancho, así que un punto del dibujo es uno de la pantalla. Letra, 13; símbolos, 16. Los trazos y las letras toman el color del texto (currentColor); los colores valen con la página clara y con la oscura
 import math,sys,os,html
 AZ='#5583c4';NA='#23898a';RO='#c4625a';VE='#4f9160';GR='#8b98a6';AM='#b5862a';NJ='#c4722a';PZ='#64707d';MT='#d3dae1';HA='style="filter:drop-shadow(0 0 1px var(--bg,#fff)) drop-shadow(0 0 1px var(--bg,#fff)) drop-shadow(0 0 1px var(--bg,#fff))"'; # NJ, naranja, la corriente, como en el montaje; PZ, pizarra, la carga negativa, para que no se confunda con el azul del campo magnético; MT, un cuerpo de metal, claro: encima se dibujan flechas, y sobre un color fuerte no se ven; HA, un halo del color del papel, para lo que pasa por encima de otra cosa; azul, lo que actúa; naranja, lo que se mide; rojo y verde, si hacen falta; gris, los soportes
 f=lambda v:('%.1f'%v).rstrip('0').rstrip('.') if v%1 else '%d'%v
 def st(c=None,w=1.7,fi='none',d=None,op=None):
     return ' fill="%s" stroke="%s"%s%s%s'%(fi,c or 'currentColor',' stroke-width="%s"'%f(w) if w!=1 else '',' stroke-dasharray="%s"'%d if d else '',' opacity="%s"'%op if op else '')
-# las frases, con aspecto de pie de figura: azul pizarra y algo más pequeña que el texto. El profesor, 29 dic 2026: «para que se vea visualmente que es un caption, no forma parte del texto de explicación»; la probó en Steiner y le gustó
+# las frases, con aspecto de pie de figura: azul pizarra y algo más pequeña que el texto. Así se ve que es un pie de figura y no parte del texto (29 dic 2026; se probó en Steiner)
 FRN='display:grid;row-gap:5px;margin:10px 2px 6px;font-size:.88em;line-height:1.42;font-weight:500;color:#4f6f95;color:color-mix(in srgb,currentColor 40%,#5583c4)'
 def L(x1,y1,x2,y2,c=None,w=1.7,d=None,op=None):return '<path d="M%s %sL%s %s"%s/>'%(f(x1),f(y1),f(x2),f(y2),st(c,w,'none',d,op))
 def P(ps,c=None,w=1.7,fi='none',z=False,d=None,op=None):return '<path d="M'+'L'.join('%s %s'%(f(x),f(y)) for x,y in ps)+('Z' if z else '')+'"%s/>'%st(c,w,fi,d,op)
@@ -96,7 +96,7 @@ def bloque(m,en):
         t=('' if d is None else '//@@FILE esq%s%s.html\n'%('_'+d if d else '','_en' if en else ''))+''.join('<p>%s</p>\n'%q for q in (ing if en else es))
         o+='<div class="%s">\n%s</div>\n'%(c,t) if c else t
     return o+FIN+'\n'
-# «El experimento» va entre «Objetivo» y «Fundamento» (el profesor, 28 dic 2026, 16:28: «habría que poner el objetivo antes que el experimento. Igual es mejor para entender qué estamos haciendo»)
+# «El experimento» va entre «Objetivo» y «Fundamento» (28 dic 2026: con el objetivo delante se entiende mejor lo que se hace)
 def mete(s,b,desde=0):
     import re
     if INI in s[desde:]:

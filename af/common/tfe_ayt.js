@@ -1,5 +1,5 @@
 /* ================= la ayuda: todos los mandos de los aparatos de Termodinámica ================= */
-// Desde el 28 dic 2026 (el profesor: «deberíamos todos los botones de los aparatos estar explicados y saber su función cuál es»). Va detrás de tfe_ayu.js y de ayu_gen.js, que tiene los textos. Cada función apunta en L las partes del aparato a que la práctica no explica por su cuenta
+// Desde el 28 dic 2026, los textos de todos los botones. Va detrás de tfe_ayu.js y de ayu_gen.js, que tiene los textos. Cada función apunta en L las partes del aparato a que la práctica no explica por su cuenta
 const ayPt=(L,a,Q)=>{for(const id in Q)if(!L[id])L[id]=Object.assign({a},Q[id])},ayMm=(x0,x1,y0,y1,z0,z1,en,m)=>zCaja(x0/1000,x1/1000,y0/1000,y1/1000,z0/1000,z1/1000,en,m);
 // polímetro de mano O (tfe_pol.js). k: con qué empiezan sus claves; us: [función que se usa, …los bornes que se usan (0 a 3)]; cab: las clavijas, si van en otro cuerpo; q: textos de la práctica, {clave: {t, d}}
 function ayPoM(L,a,O,k,us,cab,q={}){const N=O.n===7,g=O.G,[f,...J]=us,Q={},b=(i,r)=>{const [x,y]=O.jx[i];return ayMm(x-r,x+r,y-r,y+r,-3,J.includes(i)?42:4,g)},p=[O.B].concat(cab||[]);

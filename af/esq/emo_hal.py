@@ -1,5 +1,5 @@
 # Efecto Hall: las cargas, desviadas hacia el borde superior de la hoja. Lo mueve af/emo-hall/dib.js
-# El profesor, 30 dic 2026: «¿a qué bordes te refieres? ¿Al superior e inferior? […] que se vea claramente […] abajo queda cargado negativo y arriba positivo. […] apenas se ve el campo ese que se forma […] colores que se identifiquen con el propio experimento, que no se repitan entre sí». Los colores, los de «Visualizar corriente y campo B»: B, azul; I, naranja; carga positiva, roja, y negativa, pizarra. La hoja, como se ve en la mesa desde el lado del rótulo: la corriente, hacia la derecha, y el campo, hacia dentro
+# Se dice cuáles son los bordes, el superior y el inferior, y cuál queda positivo y cuál negativo, y se ve bien el campo que se forma entre ellos (encargo del 30 dic 2026). Los colores, los de «Visualizar corriente y campo B»: B, azul; I, naranja; carga positiva, roja, y negativa, pizarra. La hoja, como se ve en la mesa desde el lado del rótulo: la corriente, hacia la derecha, y el campo, hacia dentro
 from mov import *
 CAR='emo-hall'
 X,Y,W,H=62,46,186,78 # la cara de la hoja

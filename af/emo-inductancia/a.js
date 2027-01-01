@@ -10,7 +10,7 @@ const PLG=[-1,1].map(s=>{const O=apa('plg');O.B=new Cuerpo(O.g);O.e=clav(O.B,MX(
 // R1 y R2, del generador a la bobina de excitación; Y1 e Y2, del solenoide a la caja (1, el nudo de atrás); B1 y B2, de la caja al osciloscopio; M1 y M2, los de la red
 const HZ=haz(SC,{R1:['r'],R2:['r'],Y1:['y'],Y2:['y'],B1:['b'],B2:['b']}),HR=haz(SC,{M1:['n',110],M2:['n',110]},{r:.0032}),COR=corrientes(HZ,['R1','R2','Y1','Y2']);
 /* ================= rótulos en la mesa ================= */
-// el profesor, 29 dic 2026, 01:08: «lo que escribes abajo en la mesa que pone 300 espiras, pues […] tienes que poner si esa es la segunda bobina, y la que sea el solenoide, poner el solenoide también en la mesa»
+// los rótulos de la mesa dicen cuál es el solenoide y cuál la segunda bobina (encargo del 29 dic 2026)
 const RT={so:mesaT(0,0,0,'SOLENOIDE, 300 ESPIRAS','Ø 40 mm,  l = 160 mm',.150),exc:mesaT(0,0,0,'BOBINA DE','EXCITACIÓN',.150),caj:mesaT(0,0,0,'CONDENSADORES, 1,47 nF','1 nF y 470 pF en paralelo',.140)};
 /* ================= la hoja con el esquema (lo que lleva impreso, en esq.js) ================= */
 let ESQ=null;const HOJA=hoja('ho',{w:.2970,h:.2100,K:5.2,pinta:(x,W)=>{if(ESQ){x.scale(W/210,W/210);ESQ(x)}}});HOJA.g.userData.noFit=true; // no cuenta para el encuadre: ocupa el hueco que dejan los demás

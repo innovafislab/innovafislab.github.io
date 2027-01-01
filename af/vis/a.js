@@ -1,5 +1,5 @@
 /* ================= el laboratorio, detrás ================= */
-salaH({az:-80});mate();desZoom(); // el fondo, como siempre; solo al final del zoom, muy desenfocado (prueba que pidió el profesor, 31 dic 2026)
+salaH({az:-80});mate();desZoom(); // el fondo, como siempre; solo al final del zoom, muy desenfocado (a prueba, 31 dic 2026)
 /* ================= el depósito, en alto ================= */
 // Medidas (m): TX, eje; RI y RO, radios; YJ, bandeja del elevador; YF, fondo; YO, eje del tubo fino, que es el origen de alturas; YT, borde
 const TX=-.270,RI=.070,RO=.074,YJ=.124,YF=YJ+.030,YO=YF+.022,YT=YO+.448,TL=.420,XE=TX+RI+TL; // TL: longitud del tubo fino; XE: su boca

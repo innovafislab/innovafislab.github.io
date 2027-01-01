@@ -1,6 +1,6 @@
 LA MANO QUE MANEJA EL MECHERO Y EL VOLANTE DEL MOTOR DE STIRLING
 
-Qué es. En app-tfe-motor-stirling.html, la mano hace los pasos de los botones: lleva el mechero a la balanza («Pesar»), lo enciende («Encender»: quita la chimenea, que está fría, prende la mecha con el encendedor, vuelve a poner la chimenea y mete el mechero en su hueco), da el impulso al volante («Impulsar»), lo saca de su hueco cogido por la base y le sopla a la llama («Apagar») y lo lleva otra vez a la balanza. También calibra el medidor («Calibrar») y gira la rueda del freno. El profesor: «que cogen el mechero por la parte de abajo plateada, no por el cristal ese cortado en oblicuo, porque ese cristal va a estar caliente».
+Qué es. En app-tfe-motor-stirling.html, la mano hace los pasos de los botones: lleva el mechero a la balanza («Pesar»), lo enciende («Encender»: quita la chimenea, que está fría, prende la mecha con el encendedor, vuelve a poner la chimenea y mete el mechero en su hueco), da el impulso al volante («Impulsar»), lo saca de su hueco cogido por la base y le sopla a la llama («Apagar») y lo lleva otra vez a la balanza. También calibra el medidor («Calibrar») y gira la rueda del freno. El profesor: el mechero se coge por la parte de abajo, plateada, no por el cristal cortado en oblicuo, que va a estar caliente.
 
 En la página: common/tfe_mano.js (la mano, objeto MBA; MBA.fija(x, q, o) la pone en cualquier postura) y tfe-stirling/mano.js (AGM, cómo coge cada cosa, y MEH, los trabajos). A diferencia del medidor de par, no hay fotogramas guardados: el camino se calcula al vuelo, porque los sitios cambian con la pantalla (LAY, en a.js). La piel es la de la fuente de Stefan-Boltzmann de Cuántica (piel_c.webp y piel_n.webp), la que más le gusta. Es la misma malla que ../stirling.
 
@@ -14,7 +14,7 @@ De dónde salen las posturas (python3 en esta carpeta; hacen falta numpy, scipy,
 5. saca_ag.py         escribe AGM, para pegarlo en mano.js
 6. sit1.py            dónde se dejan el encendedor y la chimenea sin que la mano toque nada (LAY: l y h)
 
-CALIBRAR Y EL FRENO (29 dic 2026, 12:00). El profesor: «con la mano, mueves el volante de metacrilato para que la posición del émbolo sea la adecuada […] y cómo la propia mano pulsa los botones de calibración»; «no hay que bajar la mecha, sino soplar […] se retira primero el quemador hacia afuera, cogiéndolo por la base»; y del freno, «los deditos de la mano girando la rosca […] que se vea un poco el freno, que se entienda bien que se gira la rueda».
+CALIBRAR Y EL FRENO (29 dic 2026, 12:00). El profesor: la mano mueve el volante de metacrilato hasta dejar el émbolo en su sitio y pulsa los botones de calibración; la mecha no se baja, se sopla, y antes se retira el quemador cogiéndolo por la base; y del freno, que se vea la mano girando la rosca, y un poco el freno, para que se entienda.
 - El orden de calibrar es el del guion: ΔT, émbolo abajo, V.
 - Los pulsadores: g_pul.py, g_pul2.py, g_pul3.py  →  pul3.pkl
 - El canto del volante, por varios sitios: g_can.py, g_can3.py … g_can6.py  →  can6.pkl. El pulgar por delante y los demás por detrás, con el brazo por encima. Con el freno puesto solo cabe a un lado (de 151° a 126°) y lo lleva en tres pasadas; más arriba, el pulgar roza la escala

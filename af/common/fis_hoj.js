@@ -1,5 +1,5 @@
 /* ================= una hoja impresa sobre la mesa: el esquema y la ecuación de la práctica ================= */
-// La llevan Plano inclinado, Caída libre y Principio de Arquímedes, que no tienen detrás una pared en la que colgar una pizarra. Antes había una libreta de pie con un dibujo; el profesor, el 27 dic 2026: «pon algo sobre la mesa, como una hoja sobre la mesa […] directamente relacionado con la práctica […]. Alguna ecuación o algo, pero muy relacionado»
+// La llevan Plano inclinado, Caída libre y Principio de Arquímedes, que no tienen detrás una pared en la que colgar una pizarra. Antes había una libreta de pie con un dibujo; desde el 27 dic 2026, una hoja sobre la mesa con algo directamente relacionado con la práctica, como una ecuación
 // TIN(x): líneas, flechas y letras en el lienzo x, en milímetros y con la y hacia abajo. La letra es la de las ecuaciones de la guía (Computer Modern, de KaTeX)
 // Los colores de las fuerzas son los del botón naranja, algo más oscuros, como en tinta: p, peso; f, la que marca el dinamómetro; n, la normal al plano; e, el empuje
 const CTI={k:'#101215',g:'#666c74',p:'#b41c32',f:'#bd6700',n:'#0d7640',e:'#006d8b'};

@@ -1,5 +1,5 @@
 # Carga de un condensador: el circuito con su conmutador (en a, carga; en b, descarga), el condensador, que se llena y se vacía como un depósito, y la corriente. En el último caso, lo que cambia en cada parte. Lo mueve af/emo-carga-condensador/dib.js
-# El profesor, 31 dic 2026: «dices, al cerrar el interruptor, pero luego arriba lo único que pones es cargar y descargar. Y en el interruptor no se sabe cuál es el abierto o el cerrado […]. Que cuando se carga el condensador o se descarga, que se fuera como rellenando, como si fuera agua, con una franja roja […] que se viera como un nivel que sube o baja»
+# El texto y los botones dicen lo mismo, cargar y descargar, y en el conmutador se ve qué posición es cada una. El condensador se llena y se vacía: una franja roja que sube y baja como un nivel (encargo del 31 dic 2026)
 from mov import *
 CAR='emo-carga-condensador'
 # x del centro del condensador; entre sus armaduras, de y1 a y2, el nivel

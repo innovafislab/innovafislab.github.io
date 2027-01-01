@@ -15,7 +15,7 @@ Los enlaces a las páginas llevan «?env=WebView», el modo ligero de SharePoint
     (SitePages/Laboratorios). Cada práctica es una tarjeta: el nombre, hasta tres miniaturas y los botones. Es también su carpeta: una foto que se
     suelta encima entra en ella. Al pulsar una miniatura se abre visor.html, en la web del grupo y en otra pestaña, con todas las fotos de la práctica:
     se amplía con la rueda, se mueve arrastrando, tiene flechas y miniaturas, y su ✕ (o Escape) cierra la pestaña y deja la página donde estaba. Si hay más de tres fotos, el «+3» lo abre por la cuarta. En la página de fotos de cada práctica
-    se abre igual, pero de una en una: allí cada foto es un archivo suelto y SharePoint no dice cuáles son las demás. (El profesor, 30 dic 2026: «me parece mucho más ágil si se puede ampliar con el scroll y además mover con la mano […] una X arriba».)
+    se abre igual, pero de una en una: allí cada foto es un archivo suelto y SharePoint no dice cuáles son las demás. (Encargo del 30 dic 2026: ampliar con la rueda, mover con la mano y una cruz arriba para cerrar.)
     El visor no lleva ninguna foto ni lista: se le dice en la dirección cuáles pedir, y las pide a SharePoint con la cuenta de quien mira. Tiene que estar en la web porque SharePoint no admite programas en sus páginas; hecho solo con
     sus «tarjetas» se probó el mismo día, y ni se podía mover con la mano ni poner una ✕. En el móvil no cambia: allí ya se veían grandes y se amplían con los dedos.
   · En el móvil hay otra entrada, SitePages/Movil/Inicio.aspx, y profesores.html elige según el tamaño de la pantalla: los documentos y un menú con los once laboratorios, todo en una

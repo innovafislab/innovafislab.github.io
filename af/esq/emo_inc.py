@@ -1,9 +1,9 @@
 # Inductancia de solenoides: la energía pasa del solenoide al condensador y vuelve; en el último caso, lo que cambia en cada parte. Lo mueve af/emo-inductancia/dib.js
-# El profesor, 29 dic 2026, 01:08, del dibujo de antes: «lo primero que te salta es cuál es la segunda bobina […] déjalo meridianamente claro»; y 01:09: «el dibujo de la guía está montado al revés que el dibujo del folio que está sobre la mesa […] que respeta la posición natural de los objetos en la práctica». Va en el orden de la mesa y del folio (emo-inductancia/esq.js), con los cables de su color y los mismos nombres
+# En el dibujo de antes no quedaba claro cuál es la segunda bobina, y estaba montado al revés que la hoja de la mesa (29 dic 2026). Va en el orden de la mesa y del folio (emo-inductancia/esq.js), con los cables de su color y los mismos nombres
 from mov import *
 CAR='emo-inductancia'
 AMC='#d6a62c' # los cables amarillos
-# El profesor, 31 dic 2026: «no entiendo por qué has comprimido el condensador […] dale espacio al cableado, igual que hiciste en el esquema del montaje, para que se vea claramente lo que está pasando». El circuito, a todo el ancho, y debajo, lo que se ve en la pantalla
+# El condensador y los cables, con espacio, como en el esquema del montaje (encargo del 31 dic 2026). El circuito, a todo el ancho, y debajo, lo que se ve en la pantalla
 # Y, la altura del centro; yt e yb, los hilos de arriba y de abajo; xc, el condensador, con sus armaduras en y1 e y2; ys, el cero de la pantalla
 Y,YT,YB,XC,Y1,Y2,YS=62,25,99,103,49,75,160
 def d(en,p):

@@ -9,7 +9,7 @@ const ayEn=f=>()=>({matrixWorld:f()}), // un marco que no es el de ninguna pieza
  ayAp=(AP,L,k,q)=>{AP[k]=q;if(q.i)L[k]=Object.assign({},q,{a:k,gen:true,t:q.n,n:0})},
  // varios cables de un haz, como una sola cosa: el circuito entero
  ayCa=(H,...K)=>({p:H.B,tr:()=>K.map(k=>H.c[k].getPointAt(.5).toArray())});
-// Desde el 28 dic 2026 (el profesor: «deberíamos todos los botones de los aparatos estar explicados») cada función da texto a todos los mandos del aparato: el de la práctica, si lo hay, y si no, lo que hace en general, que sale de ayu_gen.js
+// Desde el 28 dic 2026, cada función da texto a todos los mandos del aparato: el de la práctica, si lo hay, y si no, lo que hace en general, que sale de ayu_gen.js
 // el interruptor de la red, en la espalda de una caja azul (espaldaAZ, emo_apa.js) o de una pequeña (espaldaPQ, emo_pq.js). D, H: su fondo y su alto; x: a qué lado está, desde delante
 const ayRed=(e,D=.2000,H=.1680,x=.0600)=>{const y=H*CJ.y1-.0098;return zCaja(x-.0110,x+.0110,y-.0072,y+.0072,-D-.0070,-D+.0010,e)},ayRpq=e=>zCaja(-.0590,-.0370,CPY+.0230,CPY+.0370,-CPQ.D-.0080,-CPQ.D+.0010,e);
 // Polímetro O. ap: lo que se dice de él (n, d, i). sel: su selector; cn: sus dos bornes en uso

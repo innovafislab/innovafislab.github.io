@@ -1,4 +1,4 @@
-// node af/t/dospuntos.js : textos de «Mostrar ayuda» (ayu*.js, *_ayt.js y el inglés de en.js) que llevan dos puntos. El profesor los quiere solo cuando hacen falta. Los que son el nombre de un mando del panel (Espiras) y los avisos de las propias pruebas no cuentan
+// node af/t/dospuntos.js : textos de «Mostrar ayuda» (ayu*.js, *_ayt.js y el inglés de en.js) que llevan dos puntos. Se ponen solo cuando hacen falta. Los que son el nombre de un mando del panel (Espiras) y los avisos de las propias pruebas no cuentan
 const fs=require('fs'),path=require('path');let ac;for(const p of['acorn','/opt/npm-tools/node_modules/acorn'])try{ac=require(p);break}catch(e){}if(!ac){console.log('falta acorn');process.exit(1)}
 const T=path.join(__dirname,'..')+'/',VALE=/^(ayuda: no hay |Corriente de (la espira|las bobinas): límite de su fuente)/,M=new Map(),pon=(k,f)=>{if(!M.has(k))M.set(k,new Set());M.get(k).add(f)};
 const lee=c=>{c=c.split('\n').map(l=>/^\/\/@@/.test(l)?'':l).join('\n');for(const w of[c,'(()=>{const _=['+c+']})','(async()=>{'+c+'\n})','({'+c+'})'])try{return ac.parse(w,{ecmaVersion:'latest',allowReturnOutsideFunction:true})}catch(e){}return null};

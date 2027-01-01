@@ -1,5 +1,5 @@
 /* ================= la pizarra de la pared: dos columpios atados ================= */
-// La pidió el profesor el 30 dic 2026: con la pared vacía, la práctica quedaba muy sosa. Entre cinco propuestas (pared/LEEME.md) eligió esta, y no la de los relojes de Huygens que estaba puesta, porque aquí no hay sincronización. La tiza, el encerado, el marco y el sitio en el que se cuelga son de met_muro.js, met_pizarra.js y fis_muro.js, que van delante. El dibujo se hace otra vez al cambiar de idioma
+// Encargo del 30 dic 2026, para vestir la pared. De cinco propuestas (pared/LEEME.md) se eligió esta, y no la de los relojes de Huygens que estaba puesta, porque aquí no hay sincronización. La tiza, el encerado, el marco y el sitio en el que se cuelga son de met_muro.js, met_pizarra.js y fis_muro.js, que van delante. El dibujo se hace otra vez al cambiar de idioma
 // Es la práctica, con niños en vez de pesas: dos columpios de una cuerda en la misma rama, atados por otra de la que cuelga un cubo. Solo empujaron al 1, y al rato el 1 está quieto y el 2 se columpia
 const PZC={w:640,h:470};
 function dibColumpios(x,k,en){const {w:W,h:H}=PZC,C=CTZ,T=(a,b)=>en?b:a;pizFon(x,W,H,k,61);const O=tizaPz(x,W,H,k,73),{az}=O,po=(P,g,c,a=1,o={pul:.14})=>{for(let i=1;i<P.length;i++)O.recta(...P[i-1],...P[i],g,c,a,o)};

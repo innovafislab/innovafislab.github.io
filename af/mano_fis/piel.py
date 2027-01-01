@@ -1,7 +1,7 @@
 # piel.py : la piel de la mano, con lo que la de «Vitruvian» no trae: rojeces en los nudillos, las yemas y los pliegues, venas y tendones en el dorso, manchas pequeñas, pecas y vello fino
 # Se pinta entre atlas.py y expo.py: lee /tmp/at0.npz (color c8 y relieve g8) y escribe /tmp/at.npz. Todo se coloca en el espacio, sobre la mano extendida (mm: x, hacia el meñique; y, hacia los dedos; z, hacia el dorso), así que en las costuras de la imagen no hay saltos
 import numpy as np,cv2,sys
-# La mano es de alguien de 20 a 30 años (27 dic 2026). Con las venas en relieve, el vello, las pecas, las rojeces y las arrugas de la grabación tal cual, el profesor vio las de una persona de 60 o 70, «un poco creepy». Cuánto queda de cada cosa, sobre lo que hay calculado más abajo:
+# La mano es de alguien de 20 a 30 años (27 dic 2026). Con las venas en relieve, el vello, las pecas, las rojeces y las arrugas de la grabación tal cual, parecía la de una persona de 60 o 70. Cuánto queda de cada cosa, sobre lo que hay calculado más abajo:
 J_=dict(vena=.17,venar=.06,tend=.26,bulto=.46,vello=.05,peca=.10,rojo=.86,mancha=.46,melan=.55,lento=.46,arruga=.40,fino=.56,oscuro=.46)
 from mv import *
 from atlas import coloca,W,H

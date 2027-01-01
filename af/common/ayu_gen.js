@@ -1,5 +1,5 @@
 /* ================= la ayuda: qué hace cada mando de los aparatos corrientes ================= */
-// El profesor, el 28 dic 2026: «deberíamos todos los botones de los aparatos estar explicados y saber su función cuál es». Aquí está lo que hace cada tecla, cada borne y cada piloto de los aparatos que salen en muchas prácticas, en los dos idiomas y con las mismas palabras en todos los bloques. La práctica pone su propio texto en lo que se usa en ella; lo demás sale de aquí
+// Todos los botones de los aparatos llevan su explicación (encargo del 28 dic 2026). Aquí está lo que hace cada tecla, cada borne y cada piloto de los aparatos que salen en muchas prácticas, en los dos idiomas y con las mismas palabras en todos los bloques. La práctica pone su propio texto en lo que se usa en ella; lo demás sale de aquí
 // AYG(clave, u): {t, d}. u: 0, añade que en esta práctica no se usa; 2, que es la que se usa; sin u, no dice nada
 const AYG=(()=>{const T={
  /* ----- polímetros ----- */
