@@ -2376,7 +2376,7 @@ const ayCalT={non:[['Nonio','Vernier scale'],['Da las partes de milímetro. Se b
  // para los ayu.js que llaman a ayuda(). L: donde se apuntan; a: la clave del calibre en AP. ayCalF: lo mismo en parejas, para ayF
  ayCal=(L,a='cal')=>{const Z=ayCalZ();for(const k in ayCalT){const [t,d]=ayCalT[k];L[a+'_'+k]={a,p:[CAL],z:Z[k],si:ayCalC,t:{es:t[0],en:t[1]},d:{es:d[0],en:d[1]}}}return L},ayCalF=(Z=ayCalZ())=>Object.fromEntries(Object.keys(ayCalT).map(k=>['cal_'+k,{a:'cal',p:[CAL],z:Z[k],si:ayCalC,t:ayCalT[k][0],d:ayCalT[k][1]}]));
 /* ================= la ayuda: textos y sitios de los aparatos que se repiten en las prácticas de Meteorología y Clima ================= */
-// No hay textos de soportes ni de cables (el profesor, 25 dic 2026). Cada tecla, cada borne y cada piloto de un aparato lleva el suyo, también si no se usa (el profesor, 28 dic 2026: «deberíamos todos los botones de los aparatos estar explicados y saber su función cuál es»): los de los aparatos corrientes salen de ayu_gen.js
+// No hay textos de soportes ni de cables (el profesor, 25 dic 2026). Cada tecla, cada borne y cada piloto de un aparato lleva el suyo, también si no se usa (28 dic 2026): los de los aparatos corrientes salen de ayu_gen.js
 // Va detrás de tfe_ayu.js, que explica el formato (tfe_ayu.md). AYA: aparatos. AYL: sus partes y sus mandos. Cada práctica añade lo suyo en su ayu.js, que acaba con ayuda({AP: AYA, L: AYL})
 // Cada texto dice primero para qué sirve la cosa en esa práctica: qué se mide o se consigue con ella y dónde entra. Lo que tiene que ver con la medida (cómo se lee, qué pasa si no se hace bien) va después. Cómo es el aparato por dentro no se cuenta: en el laboratorio puede haber otro
 // Por eso los textos de aquí son los que valen en cualquier práctica, y el papel de cada aparato lo pone la suya
@@ -2564,7 +2564,7 @@ const BAL=balL(SC);BAL.g.userData.noFit=true;
 /* ================= cada aparato en su sitio, y las gomas y los cables que los unen ================= */
 // [x, z, giro]: o, matraz y soporte (el tubo, siempre en el origen); b, botella; p, bomba; t, tubo secador; c, cronómetro; k, calibre; w, balanza; a, barómetro, [x, y] en la pared; e, giro del tubo acodado; l, hacia qué lado sale la llave. Una disposición apaisada (S) y otra para el móvil en vertical (T)
 const LAY={S:{o:[0,0,0],b:[-.2350,-.0500,10*DEG],e:47*DEG,l:1,p:[-.1220,-.2050,5*DEG],t:[-.3320,-.0520,-79*DEG],a:[-.1260,.3080],c:[.2300,.1420,-10*DEG],k:[-.0180,.1760,5*DEG],w:[.3230,.0240,-7*DEG]},
- // en el móvil, de pie, de frente, como en el portátil, y repartido a todo el ancho (el profesor, 31 dic 2026: «me gustaría que se viera de frente y te cabe perfectamente de frente»): la bomba a la izquierda, detrás de su goma; el calibre, la balanza y el cronómetro, delante; el barómetro y la lámina, encima
+ // en el móvil, de pie, de frente, como en el portátil, y repartido a todo el ancho (encargo del profesor, 31 dic 2026): la bomba a la izquierda, detrás de su goma; el calibre, la balanza y el cronómetro, delante; el barómetro y la lámina, encima
  T:{o:[0.0300,-0.0200,0],b:[-.1250,-.0200,10*DEG],e:47*DEG,l:1,p:[-.2350,-.1650,80*DEG],t:[-.2350,-.0070,-82*DEG],a:[.0010,.3740],c:[.1950,.1500,-8*DEG],k:[-.2000,.2150,6*DEG],w:[.0500,.2450,4*DEG]}};
 const MLA=(L,k)=>MX(L[k][0],0,L[k][1],0,L[k][2]),PT=(m,x,y,z)=>{const v=V3(x,y,z).applyMatrix4(m);return [v.x,v.y,v.z]};
 const CAB={},gr=GOMR+.0002,tz0=SCN.tbl.z0,RYT=-.150,RZT=tz0+.028,ENCM=mat('#f1f0ea',.38,0,{grain:.00001,gs:.02,cloud:.15,id:'enc'}),
