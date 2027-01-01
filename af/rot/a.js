@@ -43,16 +43,36 @@ const IMT=[],IMC=canvasTex(1024,1024,()=>{});IMC.minFilter=THREE.LinearMipMapLin
   F.length=0;X=4;Y=520;let hf=0;for(const [t,,,h] of L){const k=20,f=h*k;x.font='600 '+f+'px '+FONT;const w=Math.ceil(x.measureText(t).width*1.06)+16;if(X+w>1020){X=4;Y+=hf+6;hf=0}it(x,t,X+w/2,Y+f*.80,f);F.push([X,Y,w,f*1.12,k]);X+=w+6;hf=Math.max(hf,f*1.12)}IMC.needsUpdate=true};
  IMT.dib=dib;dib();
  // cada casilla, un rectángulo en su sitio; el color va en el vértice
- IMT.geo=()=>{const P=[],U=[],C=[],I=[],q=(x,y,w,h,u,v,a,b,c)=>{const n=P.length/3;for(const [i,j] of[[0,0],[1,0],[1,1],[0,1]]){P.push((x+(i-.5)*w)/1000,(y+(j-.5)*h)/1000,0);U.push((u+i*a)/1024,1-(v+(1-j)*b)/1024);C.push(c)}I.push(n,n+1,n+2,n,n+2,n+3)};q(.9,161-16.6,1024/15,33.2*1024/1024,0,8,1024,33.2*15,1);
-  L.forEach(([,x,y,h,c],i)=>{const [a,b,w,g,k]=F[i];q(x,y-.12*h,w/k,g/k,a,b,w,g,c)});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setAttribute('aC',new THREE.Float32BufferAttribute(C,1));g.setIndex(I);return g}}
+ IMT.geo=()=>{const P=[],U=[],C=[],I=[],Z=[],q=(x,y,w,h,u,v,a,b,c)=>{const n=P.length/3;for(const [i,j] of[[0,0],[1,0],[1,1],[0,1]]){P.push((x+(i-.5)*w)/1000,(y+(j-.5)*h)/1000,0);U.push((u+i*a)/1024,1-(v+(1-j)*b)/1024);C.push(c);Z.push(i,j,w,h)}I.push(n,n+1,n+2,n,n+2,n+3)};q(.9,161-16.6,1024/15,33.2*1024/1024,0,8,1024,33.2*15,1);
+  L.forEach(([,x,y,h,c],i)=>{const [a,b,w,g,k]=F[i];q(x,y-.12*h,w/k,g/k,a,b,w,g,c)});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setAttribute('aC',new THREE.Float32BufferAttribute(C,1));g.setAttribute('aT',new THREE.Float32BufferAttribute(Z,4));g.setIndex(I);return g}}
+// uPc: altura del punto más bajo del agua; uPk: ω²/(2g); uRz: rizado por la vibración
+const LQU={uPc:{value:YL},uPk:{value:0},uRz:{value:new THREE.Vector4()}};
+// Lo impreso está en la cara de dentro de la pared de atrás. Se dibuja después del agua, y no con lo opaco: así no entra en la imagen que desplazan las paredes. uCl: la cámara, desde la hoja
+// sit: en profundidad queda donde la cara de delante del hueco, porque el agua deja escrita la suya y por dentro del hueco no pasa nada opaco
+// fran(p, k): en la franja que hay entre la orilla de delante y la de atrás se mira a través de la superficie del agua, que dobla o refleja el rayo. Devuelve el punto de la hoja (mm) que se ve en p; k, cuánta luz llega de él; Tw, lo que recorre por el agua, que la tiñe (tin)
+const ZH=(2*HD+.0004).toFixed(4),IMG={uOr:WET.u.uOr,uCl:{value:V3()},uPc:LQU.uPc,uPk:LQU.uPk,uSg:{value:V3()},uSc:{value:new THREE.Vector4()}},
+ IMV=`uniform float uOr;uniform vec3 uCl;vec4 sit(vec3 p){vec4 q=projectionMatrix*modelViewMatrix*vec4(p,1.);if(uOr<.5&&uCl.z>${ZH}+.001){vec3 d=p-uCl;vec4 e=projectionMatrix*modelViewMatrix*vec4(uCl+d*((${ZH}+.0003-uCl.z)/d.z),1.);q.z=e.z/e.w*q.w;}return q;}`,
+ IMF=`uniform float uOr,uPc,uPk;uniform vec3 uCl,uSg;uniform vec4 uSc;float Tw=0.;vec3 tin(vec3 c){return sqrt(c*c*exp(-uSg*Tw)+uSc.rgb*uSc.rgb*(1.-exp(-Tw*uSc.w)));}float alt(vec3 p){return p.y+${YB.toFixed(4)}-uPc-uPk*p.x*p.x;}
+vec2 fran(vec2 p,out float k){k=1.;if(uOr>.5||uCl.z<${ZH}+.001)return p;vec3 P=vec3(p*.001,0.),D=normalize(P-uCl);float m=${ZH}/max(-D.z,1e-3);vec3 E=P-D*m;float a=alt(E),b=alt(P),t=m*a/(a-b);if(a*b>=0.){if(a<0.)Tw=${ZH}/sqrt(1.-(1.-D.z*D.z)*.5628);return p;}
+ for(int i=0;i<2;i++){vec3 q=E+D*t;float g=D.y-2.*uPk*q.x*D.x;if(abs(g)>1e-3)t=clamp(t-alt(q)/g,0.,m);}
+ P=E+D*t;vec3 n=normalize(vec3(-2.*uPk*P.x,1.,0.));if(dot(n,D)>0.)n=-n;float c=1.+dot(n,D);vec3 G=refract(D,n,a>0.?.7502:1.333);bool r=dot(G,G)<.01;if(r)G=reflect(D,n);if(G.z>-.05){k=0.;return p;}
+ if(a<0.)Tw=t;t=P.z/-G.z;P+=G*t;if(r||a>0.)Tw+=t;k=alt(P)*(r?a:b)<0.?0.:r?.9:1.-c*c*c*c*c;return P.xy*1000.;}
+`;
 const TINTA={uK:{value:V3(.020,.020,.024)},uR:{value:V3(.52,.022,.030)}};
-const IMM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,uniforms:{tX:{value:IMC},...TINTA},vertexShader:'attribute float aC;varying vec2 vU;varying float vC;void main(){vU=uv;vC=aC;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D tX;uniform vec3 uK,uR;varying vec2 vU;varying float vC;void main(){float a=texture2D(tX,vU).a;a=clamp(a*(1.5-.5*a),0.,1.);if(a<.004)discard;gl_FragColor=vec4(mix(uK,uR,vC),a*.95);}'});
-const SHM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,uniforms:TINTA,vertexShader:'varying vec2 vP;void main(){vP=position.xy*1000.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:`uniform vec3 uK,uR;varying vec2 vP;
+const IMM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,uniforms:{tX:{value:IMC},...TINTA,...IMG},vertexShader:IMV+'attribute float aC;attribute vec4 aT;varying vec2 vU,vP;varying float vC;varying vec4 vT;void main(){vU=uv;vC=aC;vT=aT;vP=position.xy*1000.;gl_Position=sit(position);}',
+ fragmentShader:IMF+`uniform sampler2D tX;uniform vec3 uK,uR;varying vec2 vU,vP;varying float vC;varying vec4 vT;
+#if __VERSION__>=300
+#define TXD(u) textureGrad(tX,u,dFdx(vU),dFdy(vU))
+#else
+#define TXD(u) texture2D(tX,u)
+#endif
+void main(){float k;vec2 m=fran(vP,k)-vP,c=vT.xy+m/vT.zw;float a=TXD(vU+m*(vU.y>.5?15.:20.)/1024.).a;if(min(min(c.x,c.y),min(1.-c.x,1.-c.y))<0.)discard;a=clamp(a*(1.5-.5*a),0.,1.)*k;if(a<.004)discard;gl_FragColor=vec4(tin(mix(uK,uR,vC)),a*.95);}`});
+const SHM=new THREE.ShaderMaterial({transparent:true,depthWrite:false,side:THREE.DoubleSide,toneMapped:false,uniforms:{...TINTA,...IMG},vertexShader:IMV+'varying vec2 vP;void main(){vP=position.xy*1000.;gl_Position=sit(position);}',
+ fragmentShader:IMF+`uniform vec3 uK,uR;varying vec2 vP;
 float ln(float d,float hw,float px){return clamp((hw-d)/px+.5,0.,1.)*min(1.,2.4*hw/px);}
 float tri(vec2 q,float l,float w,float px){return clamp((q.x*w/l*.5-abs(q.y))/px+.5,0.,1.)*clamp((l-q.x)/px+.5,0.,1.)*step(0.,q.x);}
 float marca(vec2 q,float px){return max(ln(abs(length(q)-5.6),.24,px),max(ln(abs(q.x),.20,px),ln(abs(q.y),.20,px))*step(length(q),5.6));}
-void main(){vec2 p=vP,fw=fwidth(p);float px=max(max(fw.x,fw.y),1e-4),K=0.,R=0.,a=69.5,x=abs(p.x);
+void main(){float kF;vec2 p=fran(vP,kF),fw=fwidth(p);float px=max(max(fw.x,fw.y),1e-4),K=0.,R=0.,a=69.5,x=abs(p.x);if(x>a)discard;
  K=ln(abs(p.y-100.),.42,px)*step(x,a);
  for(int i=0;i<3;i++){float k=1.+.5*float(i),C=20.*k*k,y=100.+C*(3.*p.x*p.x/(a*a)-1.),s=6.*C*p.x/(a*a);K=max(K,ln(abs(p.y-y)/sqrt(1.+s*s),.42,px));}
  float L=1e3;for(int i=0;i<3;i++){float c=i==0?20.:i==1?55.:80.;L=min(L,length(p-vec2(0.,c)));}
@@ -61,17 +81,35 @@ void main(){vec2 p=vP,fw=fwidth(p);float px=max(max(fw.x,fw.y),1e-4),K=0.,R=0.,a
  R=max(R,ln(abs(p.y),.32,px)*step(x,1.6));
  R=max(R,tri(vec2(120.-p.y,p.x),5.4,3.6,px));R=max(R,tri(vec2(x-.7,p.y-107.6),4.8,2.8,px));R=max(R,step(abs(x-68.),1.2)*ln(abs(p.y-107.),1.3,px));
  float M=max(marca(p-vec2(30.,6.9),px),marca(p-vec2(-31.3,202.),px));
- float A=max(max(K,R),M);if(A<.004)discard;vec3 c=mix(uR,uK,clamp(K/max(A,1e-3),0.,1.));c=mix(c,mix(uR,uK,.55),step(max(K,R)+1e-3,M));gl_FragColor=vec4(c,A*.95);}`});
-const SHT=new THREE.Mesh(new THREE.PlaneGeometry(2*A0,YT-YB).translate(0,(YT-YB)/2,0),SHM),SHX=new THREE.Mesh(IMT.geo(),IMM);for(const q of[SHT,SHX]){q.position.set(0,YB,-HD-.0004);q.renderOrder=3;q.layers.enable(3);q.frustumCulled=false;ROT.add(q)}
+ float A=max(max(K,R),M)*kF;if(A<.004)discard;vec3 c=mix(uR,uK,clamp(K/max(A,1e-3),0.,1.));c=mix(c,mix(uR,uK,.55),step(max(K,R)+1e-3,M));gl_FragColor=vec4(tin(c),A*.95);}`});
+const SHT=new THREE.Mesh(new THREE.PlaneGeometry(2*A0,YT-YB).translate(0,(YT-YB)/2,0),SHM),SHX=new THREE.Mesh(IMT.geo(),IMM);for(const q of[SHT,SHX]){q.position.set(0,YB,-HD-.0004);q.renderOrder=1.5;q.layers.set(6);q.frustumCulled=false;q.onBeforeRender=()=>q.worldToLocal(IMG.uCl.value.copy(WET.u.uCm.value));ROT.add(q)}
 FONTS.push(()=>{IMT.dib();SHX.geometry.dispose();SHX.geometry=IMT.geo()});
 
 /* ================= el agua, teñida de azul, y el metacrilato ================= */
-// Superficie en equilibrio: y = c + ω²x²/(2g), con el mismo volumen que en reposo. uPc: altura del punto más bajo; uPk: ω²/(2g); uRz: rizado por la vibración
-const LQU={uPc:{value:YL},uPk:{value:0},uRz:{value:new THREE.Vector4()}};
-const LQM=liquidMat({B:[A0,YB,HD,YT+.002],col:'#a9d8ea',per:.026,sc:[.42,.66,.80,3.2],steps:16,ed:.85,uniforms:LQU,head:'uniform float uPc,uPk;uniform vec4 uRz;',h:'float hs(vec2 q){return uPc+uPk*q.x*q.x+uRz.x*sin(q.x*uRz.y+uRz.z)+uRz.w*q.x+MS*(1.-.75*uOr)*(.0009*exp((abs(q.y)-.006)/.0013)+.0007*exp((abs(q.x)-.0695)/.0013));}'});
+// Superficie en equilibrio: y = c + ω²x²/(2g), con el mismo volumen que en reposo
+// Las paredes son de metacrilato (n = 1,49). Una pared de caras paralelas no cambia la dirección del rayo, pero lo corre de lado: nada, si se mira de frente, y más cuanto más de canto y cuanto más gruesa es. Sale directamente de la ley de Snell, sin seguir el rayo paso a paso
+// crr(d, n): lo que corre al rayo de dirección d, en el aire, la pared cuya cara tiene la normal n
+// lee(p, d, w): lo que se ve desde p en la dirección d. El mismo desplazamiento se nota menos cuanto más lejos está lo que se mira, y la distancia la dice la opacidad de la imagen: primero se mira qué hay, y luego se lee donde le toca. Si allí aparece algo más cercano, se mira en el sitio que le corresponde a eso, y si tampoco está, el rayo pasa de largo. w: a qué distancia empieza la celda; lo que quede más cerca no está detrás
+const MET=`vec3 crr(vec3 d,vec3 n){float k=dot(d,n),c=abs(k);return (n*k-d)*(abs(n.z)>.5?${WF.toFixed(4)}:${WL.toFixed(4)})*(1./max(c,.06)-1./sqrt(1.2201+c*c));}
+vec3 lee(vec3 p,vec3 d,float w){if(uDz.y>0.){vec4 a=uVP*vec4(p,1.),b=uVP*vec4(d,0.);float F=2.;if(d.y<-1e-3){float s=p.y/-d.y;if(s<F&&msa(p.xz+d.xz*s))F=s;}
+#define PU(L) ((a.xy+b.xy*(L))/(a.w+b.w*(L))*.5+.5)
+#define ZT(t) (uDz.x+t.a/uDz.y)
+#define LT(t) (t.a<.99&&ZT(t)>w?clamp((ZT(t)-a.w)/b.w,0.,F):F)
+  vec2 g=PU(min(.2,F)),e;vec4 t=textureLod(tBg,g,0.),s;vec2 u=PU(LT(t));s=textureLod(tBg,u,0.);if(s.a<t.a-.014){vec2 v=PU(LT(s));vec4 q=textureLod(tBg,v,0.);if(abs(q.a-s.a)<.014||q.a>t.a+.014){s=q;u=v;}else{s=t;u=g;}}
+  e=min(u,1.-u);if(min(e.x,e.y)>.002&&ZT(s)>w-.004)return dec(s.rgb);}
+ wR=w;dR=d;vec3 r=bgAt(p,d,.30);wR=-1.;return r;}`;
+const LQM=liquidMat({B:[A0,YB,HD,YT+.002],col:'#a9d8ea',per:.026,sc:[.42,.66,.80,3.2],steps:16,ed:.85,uniforms:LQU,head:'uniform float uPc,uPk;uniform vec4 uRz;'+(CORTO?MET:''),h:'float hs(vec2 q){return uPc+uPk*q.x*q.x+uRz.x*sin(q.x*uRz.y+uRz.z)+uRz.w*q.x+MS*(1.-.75*uOr)*(.0009*exp((abs(q.y)-.006)/.0013)+.0007*exp((abs(q.x)-.0695)/.0013));}'});
+if(CORTO)for(const [a,b] of[['vec3 pw=(uMM*vec4(q,1.)).xyz,','q+=crr(normalize(mat3(uIM)*rw),wn)+crr(d,n);vec3 pw=(uMM*vec4(q,1.)).xyz,'],['vec3 b=bgAt(po,dp,Lp);','vec3 b=uOr>.5||dot(dp,rw)<.98?bgAt(po,dp,Lp):lee(po,dp,(uVP*vec4(vW,1.)).w);']]){if(LQM.fragmentShader.split(a).length!==2)throw Error('agua: '+a);LQM.fragmentShader=LQM.fragmentShader.replace(a,b)}
+IMG.uSg.value.copy(LQM.uniforms.uSg.value);IMG.uSc.value.copy(LQM.uniforms.uSc.value);
 const LIQ=liquidMesh(ROT,new THREE.BoxGeometry(2*A0,YT-YB,2*HD).translate(0,(YT+YB)/2,0),LQM);LIQ.layers.enable(7);
 {const g=glassMat({a:.02,e:.75,p:3.2,k:.7}),gb=glassMat({a:.01,e:.45,side:THREE.BackSide,p:3.2,k:.7}),gs=glassMat({solid:true,col:'#dadedc'}),em=edgeMat(),W2=A0+WL,D2=HD+WF,y0=YC,yt=YT+.007,H=yt-y0;
  const f=q=>{q.layers.enable(7);return q},add=(q,m,o)=>f(wetMesh(ROT,q,m,o)),out=rbox(2*W2,H,2*D2,.0009,.05).translate(0,y0+H/2,0);
+ // lo que se ve a través de las dos paredes por encima del agua, ya corrido; donde hay agua, lo pinta ella. Va debajo de todo lo demás
+ if(CORTO){const u={uMM:{value:new THREE.Matrix4()},uIM:{value:new THREE.Matrix4()},uPc:LQU.uPc,uPk:LQU.uPk},m=wetMat({side:THREE.FrontSide,depthWrite:false,vertexShader:WVS,uniforms:u,fragmentShader:WETG+'varying vec3 vW,vL,vN;uniform mat4 uMM,uIM;uniform float uPc,uPk;'+MET+`
+ float sec(vec3 p){return p.y-uPc-uPk*p.x*p.x+.0015;}
+ void main(){if(uOr>.5)discard;vec3 rw=normalize(vW-uCm),d=normalize(mat3(uIM)*rw);d.z=(d.z<0.?-1.:1.)*max(abs(d.z),.02);float s=1./abs(d.z);if(abs(vL.x)<${A0.toFixed(4)}&&sec(vL+d*s*${WF.toFixed(4)})<0.&&sec(vL+d*s*${(WF+2*HD).toFixed(4)})<0.)discard;
+  gl_FragColor=vec4(enc(lee((uMM*vec4(vL+d*s*${(2*D2).toFixed(4)}+2.*crr(normalize(d),vec3(0.,0.,sign(vL.z))),1.)).xyz,rw,(uVP*vec4(vW,1.)).w)),1.);}`}),
+  v=new THREE.PlaneGeometry(2*A0+.0014,YT-YB+.0010).translate(0,(YT+YB)/2,D2);for(const q of[v,v.clone().rotateY(Math.PI)])add(q,m,-1).onBeforeRender=()=>{u.uMM.value.copy(ROT.matrixWorld);u.uIM.value.copy(ROT.matrixWorld).invert()}}
  add(out,gb,0);add(out,g,3);
  // los cantos macizos: los dos laterales, el fondo y la tapa, con su orificio de llenado
  for(const s of[-1,1])add(rbox(WL-.0002,H-.001,2*D2-.0008,.0006,.05).translate(s*(A0+WL/2),y0+H/2,0),gs,2);
