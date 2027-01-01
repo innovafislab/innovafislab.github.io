@@ -17,8 +17,8 @@ let NOW=solve();
 function mide(){NOW=solve();const a=DA.p(),b=DV.p();let ch=DA.lee(a.id==='DCA10'?baila(NOW.I*LAB.g[0],a):a.fn==='OHM'?null:0);ch=DV.lee(b.fn==='DCV'?baila(NOW.V*LAB.g[1],b):b.fn==='OHM'?null:0)||ch;if(ch)refresca();return ch}
 setInterval(()=>{if(!document.hidden)mide()},650);
 const haceHaz=()=>{const s=solve();TUB.pon({r:s.r,amp:s.amp,foc:s.foc,heat});aroLuz(s)};
-// a oscuras, lo único que alumbra es el haz: un aro con su centro y su radio (o el arco que le dé tiempo a hacer), más fuerte cuanto más vivo y más largo
-function aroLuz(s=solve()){const P=TUB.P,G=TUB.G,a=s.amp;if(!P||a<.02)return SALA.aro(V3(),V3(0,0,1),.04,0);let x=0,y=0,r=0;const n=P.pts.length;for(const p of P.pts){x+=p[0]/n;y+=p[1]/n}for(const p of P.pts)r+=Math.hypot(p[0]-x,p[1]-y)/n;G.updateWorldMatrix(true,false);SALA.aro(V3(x,y,0).applyMatrix4(G.matrixWorld),V3(0,0,1).transformDirection(G.matrixWorld),Math.max(r,.008),.0105*a*Math.min(1.4,P.len/.25))}
+// a oscuras, lo único que alumbra es el haz: un aro con su centro y su radio (o el arco que le dé tiempo a hacer), más fuerte cuanto más vivo y más largo; y se ve reflejado en los bordes de la ampolla
+function aroLuz(s=solve()){const P=TUB.P,G=TUB.G,a=s.amp,L=AMU.uAl.value;L.w=0;if(!P||a<.02)return SALA.aro(V3(),V3(0,0,1),.04,0);let x=0,y=0,r=0;const n=P.pts.length;for(const p of P.pts){x+=p[0]/n;y+=p[1]/n}for(const p of P.pts)r+=Math.hypot(p[0]-x,p[1]-y)/n;G.updateWorldMatrix(true,false);SALA.aro(V3(x,y,0).applyMatrix4(G.matrixWorld),V3(0,0,1).transformDirection(G.matrixWorld),Math.max(r,.008),.0105*a*Math.min(1.4,P.len/.25));if(s.r<.3)L.set(TB.XG-s.r,s.r,P.len/s.r,a*SALA.U.uOs.value)}
 /* ================= mover cosas ================= */
 const sig=()=>{mcSync();invalidate()};
 const luces=()=>{const s=solve();FL.lim(S.L.on&&S.L.u[1]<S.L.u[0]/RCOIL-1e-6)};
