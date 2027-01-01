@@ -216,6 +216,8 @@ html body:not(#_) .mctl .msl{flex-wrap:nowrap!important;display:flex!important;a
 <style id="aesp">#pinL.lcds.vfi{align-items:flex-end}#pinL.lcds .rz{width:228px;height:172px;box-sizing:border-box;border:2px solid #fff;border-radius:7px;box-shadow:0 0 0 1px rgba(20,30,45,.35),0 3px 10px rgba(20,30,45,.22)}html.dk #pinL.lcds .rz{border-color:#27313c}
 @media (max-width:820px),(max-height:520px){#pinL.lcds .rz{width:148px;height:112px}}
 @media (max-width:379px){#pinL.lcds .rz{width:126px;height:96px}}
+/* en un móvil estrecho, los botones de arriba algo más juntos: así cabe el de la luz */
+@media (max-width:380px){html body .ctls .ctl{gap:4px}html body .ctls .ctl.apre>.fbtn:not(#_){padding-left:6px!important;padding-right:6px!important}html body #ayuBtn.fbtn.tog.mini{min-width:0;padding:4px 6px!important}}
 /* móvil en vertical de poca altura: solo la franja de los travesaños, para no tapar el rótulo del amperímetro */
 @media (max-width:820px) and (orientation:portrait) and (max-height:800px){#pinL.lcds .rz{width:160px;height:74px}}
 @media (max-width:379px) and (orientation:portrait) and (max-height:800px){#pinL.lcds .rz{width:140px;height:66px}}
@@ -246,7 +248,7 @@ html body:not(#_) .mctl .msl{flex-wrap:nowrap!important;display:flex!important;a
 <p>Al abrir, el haz ya describe una circunferencia dentro de la ampolla, y el recuadro la muestra ampliada. Los cuatro travesaños de la ampolla sirven para conocer el radio de la circunferencia, <i>R</i>. Cuando el haz da en uno, <i>R</i> vale 2, 3, 4 o 5&nbsp;cm, del más cercano al cañón al más lejano.</p>
 <p><b>1. Elige un travesaño.</b> Se usa el mismo en toda la práctica, para que <i>R</i> no cambie.</p>
 <p><b>2. Pon la tensión.</b> Con «<i>V</i> aceleración», pon <i>V</i>&nbsp;=&nbsp;120&nbsp;V en el voltímetro. Es la tensión que acelera los electrones.</p>
-<p><b>3. Lleva el haz al travesaño.</b> Con «<i>I</i> bobinas» cambia el campo magnético y, con él, el radio de la circunferencia. Ajústalo hasta que el haz caiga en el centro del travesaño, que es cuando más brilla, y anota <i>V</i> e <i>I</i>.</p>
+<p><b>3. Lleva el haz al travesaño.</b> Con «<i>I</i> bobinas» cambia el campo magnético y, con él, el radio de la circunferencia. Ajústalo hasta que el haz caiga en el centro del travesaño, que es cuando más brilla, y anota <i>V</i> e <i>I</i>. Se ve mejor con «Apagar la luz», arriba.</p>
 <p><b>4. Repite con otras tensiones,</b> hasta 190&nbsp;V, de 10 en 10&nbsp;V.</p>
 <p><b>5. Calcula <i>q</i>/<i>m</i>.</b> Representa <i>V</i> frente a <i>I</i>²<i>R</i>², ajusta una recta y obtén <i>q</i>/<i>m</i> con su error.</p>
 <h2>Tabla <small class="rw">(rellenar en Word)</small></h2>
@@ -274,7 +276,7 @@ html body:not(#_) .mctl .msl{flex-wrap:nowrap!important;display:flex!important;a
 <p>On opening, the beam already describes a circle inside the bulb, and the inset shows it enlarged. The four rungs in the bulb serve to know the radius of the circle, <i>R</i>. When the beam hits one of them, <i>R</i> is 2, 3, 4 or 5&nbsp;cm, from the closest to the gun to the farthest.</p>
 <p><b>1. Choose a rung.</b> The same one is used throughout the experiment, so that <i>R</i> does not change.</p>
 <p><b>2. Set the voltage.</b> With “<i>V</i> acceleration”, set <i>V</i>&nbsp;=&nbsp;120&nbsp;V on the voltmeter. It is the voltage that accelerates the electrons.</p>
-<p><b>3. Take the beam to the rung.</b> “<i>I</i> coils” changes the magnetic field and, with it, the radius of the circle. Adjust it until the beam falls on the centre of the rung, which is when it shines most, and write down <i>V</i> and <i>I</i>.</p>
+<p><b>3. Take the beam to the rung.</b> “<i>I</i> coils” changes the magnetic field and, with it, the radius of the circle. Adjust it until the beam falls on the centre of the rung, which is when it shines most, and write down <i>V</i> and <i>I</i>. It is easier to see with “Turn the light off”, above.</p>
 <p><b>4. Repeat with other voltages,</b> up to 190&nbsp;V, in steps of 10&nbsp;V.</p>
 <p><b>5. Work out <i>q</i>/<i>m</i>.</b> Plot <i>V</i> against <i>I</i>²<i>R</i>², fit a straight line and obtain <i>q</i>/<i>m</i> with its error.</p>
 <h2>Table <small class="rw">(fill in using Word)</small></h2>
@@ -2174,7 +2176,7 @@ const TBP=(()=>{const {R}=TB,xs=.0745,rs=Math.sqrt(R*R-xs*xs),rn=.0268,A=[],a0=M
  const c=[xs+(rs-rn)/(xs/R)*(rs/R),rn],e=[.0850,rn],Q=[];for(let i=1;i<=9;i++){const t=i/9,u=1-t,x=u*u*xs+2*u*t*c[0]+t*t*e[0],r=u*u*rs+2*u*t*c[1]+t*t*e[1],dx=2*u*(c[0]-xs)+2*t*(e[0]-c[0]),dr=2*u*(c[1]-rs)+2*t*(e[1]-c[1]),l=Math.hypot(dx,dr);Q.push([x,r,-dr/l,dx/l])}return [...Q.slice().reverse().map(q=>[-q[0],q[1],-q[2],q[3]]),...A,...Q]})();
 const G_AMP=(()=>{const n=84,m=TBP.length,P=[],N=[],I=[];for(let i=0;i<=n;i++){const t=i/n*2*Math.PI,c=Math.cos(t),s=Math.sin(t);for(const [x,r,nx,nr] of TBP){P.push(x,r*c,r*s);N.push(nx,nr*c,nr*s)}}for(let i=0;i<n;i++)for(let j=0;j<m-1;j++){const a=i*m+j,b=a+m;I.push(a,b,a+1,a+1,b,b+1)}return geo(P,N,I)})();
 // Se dibuja en dos veces. Primero, las caras de atrás: lo que hay al otro lado, desviado por las dos paredes (poco en el centro y mucho en el borde), y el reflejo de la pared del fondo, que es cóncava y lo da invertido. Encima, las caras de delante, con sus dos reflejos, el de la cara de fuera y el de la de dentro. En todos ellos se ven, además de la sala, los aros de las bobinas y los cuellos del tubo, calculados con sus medidas
-const AMU={uIL:{value:new THREE.Matrix4()},uML:{value:new THREE.Matrix4()},uAr:{value:V3()},uAz:{value:V3()},uAy:{value:.006}};
+const AMU={uAl:{value:new THREE.Vector4()},uIL:{value:new THREE.Matrix4()},uML:{value:new THREE.Matrix4()},uAr:{value:V3()},uAz:{value:V3()},uAy:{value:.006}};
 {const w=E0V.map(v=>v/Math.PI),a=lin('#5e1f1b').toArray(),b=lin('#23274f').toArray();AMU.uAr.value.set(...w.map((v,i)=>v*(a[i]*1.1+.008)));AMU.uAz.value.set(...w.map((v,i)=>v*(b[i]*1.0+.012)))}
 const AMG=`varying vec3 vW,vL,vN;uniform mat4 uIL,uML;uniform vec3 uAr,uAz;uniform float uAy;float gT;
 const float RI=${HB.Ri.toFixed(5)},RO=${HB.Ro.toFixed(5)},ZE=${HB.e.toFixed(5)},HW=${(HB.w/2).toFixed(5)},KR=${(TB.R/(TB.R-TB.t)).toFixed(5)};
@@ -2195,14 +2197,17 @@ vec3 fondo(vec3 p,vec3 d){vec3 a=(uIL*vec4(p,1.)).xyz,e=normalize(mat3(uIL)*d);v
  if(h)t=gT;else{if(d.y<-1e-4){float s=p.y/-d.y;vec2 w=p.xz+d.xz*s;if(w.x>uTb.x&&w.x<uTb.z&&w.y>uTb.y&&w.y<uTb.w)t=s;}if(t>1.59&&d.z<-.05)t=clamp((uTb.y-.11-p.z)/d.z,.05,1.6);}
  vec3 q=p+d*t;if(uOr<.5){vec3 ojo=(uIL*vec4(uCm,1.)).xyz,l=(uIL*vec4(q,1.)).xyz;l=libre(ojo,h?mix(ojo,l,.97):l);if(tp){if(h)return tm(o.rgb);q=(uML*vec4(l,1.)).xyz;}}return bgAt(q,d,1e-4);}
 `;
-const ampAt=()=>wetMat({side:THREE.BackSide,depthWrite:false,vertexShader:WVC,uniforms:Object.assign({},AMU),fragmentShader:WETG+PINTA(AMG,`
+// el haz, reflejado en la pared de detrás de la ampolla, que es cóncava. uAl: el centro de su circunferencia (x), su radio, el ángulo hasta el que llega y cuánto luce. Solo se distingue a oscuras (amp_sala.js)
+const ARR=`uniform vec4 uAl;vec3 aroR(vec3 P,vec3 d){if(uAl.w<=0.)return vec3(0.);vec3 a=(uIL*vec4(P,1.)).xyz,e=normalize(mat3(uIL)*d);float s=-a.z/(abs(e.z)<1e-3?1e-3:e.z);vec2 X=a.xy+e.xy*s-vec2(uAl.x,0.);float l=length(X),q=abs(l-uAl.y),w=fwidth(l)+.0007,f=atan(X.y,X.x);if(f<-.02)f+=6.2832;return s>0.&&s<.17?vec3(1.,.15,.01)*(uAl.w*(1.-smoothstep(-.06,.06,f-uAl.z))*(1.6*exp(-q*q/(w*w))+.30*exp(-q/(w*5.)))):vec3(0.);}
+`;
+const ampAt=()=>wetMat({side:THREE.BackSide,depthWrite:false,vertexShader:WVC,uniforms:Object.assign({},AMU),fragmentShader:WETG+PINTA(AMG+ARR,`
 vec3 V=uOr>.5?uVd:normalize(vW-uCm),N=normalize(vN);float c=dot(V,N);if(c<0.){N=-N;c=-c;}c=clamp(c,.002,1.);float s=sqrt(1.-c*c);
 // desviación al cruzar las dos paredes; más allá del borde de la superficie de dentro, el rayo se refleja en ella
 float t1=asin(s),g1=asin(s*.66667),g2=asin(min(s*KR*.66667,1.)),D=s*KR<1.?2.*(asin(s*KR)-g2-t1+g1):3.14159-2.*g2-2.*(t1-g1);
 vec3 d=normalize(V*cos(D)+(N-V*c)/s*sin(D));float F=fres(c,.043),F2=2.*F/(1.+F),T=1.-F2;
 vec3 b=fondo(vW,d),R=reflect(V,N),E=vW+R*(2.*${TB.R.toFixed(5)}*c);vec3 r=tm(sua(refl(E,R,max(1.,lR),.004+.02*lR)));
 float bo=.25*smoothstep(.86,.95,s)+.75*smoothstep(.935,.966,s)*(1.-smoothstep(.970,.983,s))+.70*smoothstep(.988,1.,s);b*=mix(vec3(.985,.99,.985),vec3(.60,.61,.60),min(bo,1.));
-return vec4(enc(b*T*T+r*F2*T*(1.-.12*smoothstep(.85,1.,s))),1.);`)});
+return vec4(enc(b*T*T+r*F2*T*(1.-.12*smoothstep(.85,1.,s))+aroR(vW,R)*F2),1.);`)});
 const ampDe=()=>wetMat({side:THREE.FrontSide,depthWrite:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,vertexShader:WVC,uniforms:Object.assign({tN:{value:NOISE}},AMU),fragmentShader:WETG+PINTA('uniform sampler2D tN;'+AMG,`
 vec3 V=uOr>.5?uVd:normalize(vW-uCm),N=normalize(vN);float c=-dot(V,N);if(c<0.){N=-N;c=-c;}c=clamp(c,.002,1.);float s=sqrt(1.-c*c),F=fres(c,.043),G=F*(1.-F)*(1.-F);
 // la cara de dentro da un segundo reflejo, algo corrido
@@ -3302,11 +3307,53 @@ $('#dlgYes').onclick=()=>{$('#dlg').hidden=true;if(WIN)WIN.hide();if(MDAQ)MDAQ.h
 let AUGON=false;function setAug(on){AUGON=!!on;const b=$('#augBtn');if(b){b.classList.toggle('on',AUGON);b.setAttribute('aria-pressed',AUGON)}augSync(AUGON);mcSync();invalidate()}
 if($('#augBtn'))$('#augBtn').onclick=()=>setAug(!AUGON);
 try{document.querySelectorAll('.eq[data-tex]').forEach(e=>katex.render(e.dataset.tex,e,{displayMode:true,throwOnError:false}))}catch(e){}
+/* ================= la luz del laboratorio, que se apaga y se enciende (motor nuevo) ================= */
+// Lo mismo que la SALA de Cuántica (cua_sala.js), para las prácticas del motor nuevo. SALA(q): q, de 0 (apagada) a 1. A oscuras no quedan ventanas ni focos que reflejar: solo una penumbra pareja (PEN), la justa para leer los aparatos, y la luz que dé la propia práctica
+// SALA.engancha(): la prepara, con todas las piezas ya hechas y antes del primer dibujo. SALA.mas: lo que cada práctica quiera cambiar además, funciones de q
+// SALA.aro(c, n, r, k): la luz de un aro luminoso (un haz de electrones): su centro y su normal, en la sala; su radio (m) y su fuerza. Alumbra las piezas, la mesa y la pared por la cara que mira hacia él, y deja un destello donde se refleja. Con la luz encendida no se nota, y no se calcula
+// Necesita LNGU el botón (luz_btn.js): aquí, los idiomas de la página, si los tiene
+const LNGU=typeof LNG==='undefined'?{en:()=>false,t:a=>a,d:q=>q,mas(){},ya(){},ini(){},guias:[],cambio:[]}:LNG;
+const PEN=.070,SALA=(()=>{const E=(E0V[0]+E0V[1]+E0V[2])/3,U={uOs:{value:0},uPn:{value:V3(.94*E*PEN,1.*E*PEN,1.10*E*PEN)},uHp:{value:V3()},uHn:{value:V3(0,0,1)},uHr:{value:.04},uHc:{value:V3()}},F0=uEN.uFb.value,C0=V3(1.,.30,.065),
+ T=q=>{T.q=q;const s=q*q*(3-2*q);U.uOs.value=1-s;uL.uRoom.value=PEN+(1-PEN)*s;uEN.uFb.value=F0*(PEN*.55+(1-PEN*.55)*s);if(typeof LAB3!=='undefined')LAB3.u.uFo.value=PEN+(1-PEN)*q;for(const f of T.mas)f(q)};
+ // hazE: la luz del aro que llega a P, de cara a N, desde su punto más cercano y desde el opuesto
+ const G=`uniform float uOs,uHr;uniform vec3 uPn,uHp,uHn,uHc;
+vec3 hazE(vec3 P,vec3 N){vec3 q=P-uHp,p=q-uHn*dot(q,uHn);p*=uHr/max(length(p),.3*uHr+1e-5);vec3 A=p-q,B=-p-q;float a=dot(A,A)+3e-4,b=dot(B,B)+3e-4;return uHc*min(.5*(max(dot(N,A),0.)/(a*sqrt(a))+max(dot(N,B),0.)/(b*sqrt(b))),140.);}
+// hacia qué punto del aro va el reflejo R de lo que se ve en P
+vec3 hazD(vec3 P,vec3 R){vec3 q=P-uHp;float n=dot(R,uHn),t=-dot(q,uHn)/(abs(n)<1e-3?1e-3:n);vec3 X=q+R*(t>0.?t:.3);X-=uHn*dot(X,uHn);return X*(uHr/max(length(X),1e-4))-q;}
+`,
+ // en las piezas: la penumbra en vez de la luz de las ventanas, y la del aro. o: lo que ve del cielo cada punto
+ A=b=>`if(uOs>0.){float aO=clamp(IR.a,0.,1.);vec3 Nw=alMundo(normal),Y=hazD(vWP,reflect(-alMundo(V),Nw));radiance=mix(radiance,uPn*(so*.3183),uOs);IR.rgb=mix(IR.rgb,uPn*(.25+.75*aO)/uRoom,uOs)+hazE(vWP,Nw)*(uOs*(.4+.6*aO)/uRoom);
+${b?`{float d=dot(Y,Y)+3e-4,a=r*r,h;vec3 L=Y/sqrt(d);h=clamp(dot(Nw,normalize(L+alMundo(V))),0.,1.);h=h*h*(a*a-1.)+1.;radiance+=uHc*(uOs*.25*(.3+.7*so)*smoothstep(0.,.12,dot(Nw,L))*a*a/(3.1416*h*h*d)*a/(a+2.*uHr/sqrt(d)));}`:''}}`;
+ T.q=1;T.mas=[];T.U=U;
+ T.aro=(c,n,r,k)=>{U.uHp.value.copy(c);U.uHn.value.copy(n);U.uHr.value=r;U.uHc.value.copy(C0).multiplyScalar(k)};
+ T.engancha=()=>{if(!CORTO)return;
+  for(const m of MATS){const o=m.userData.o,u=m.userData.u;if(!o||!u||u.uOs)continue;Object.assign(u,U);o.head=G+(o.head||'');let a=o.after||'';
+   // el hilo de cobre lleva dibujados los destellos de la ventana y de los tubos del techo: a oscuras se cambian por el del aro
+   const t='totalEmissiveRadiance+=',hi=a.includes('HLU(');if(hi){const i=a.lastIndexOf('}');a=a.slice(0,i).replace(t,t+'(1.-uOs)*')+`
+if(uOs*uHc.r>0.){vec3 Y=hazD(vWP,reflect(-alMundo(V),alMundo(hN)));float d=dot(Y,Y)+3e-4;q=vec2(0.);HLU(Y/sqrt(d),.30,.10,1.)q*=smoothstep(0.,.25,dot(L,hN));totalEmissiveRadiance+=uHc*(uOs*hG/d)*(F0*vec3(1.,1.2,1.1)*q.x*.42+q.y*.30);}`+a.slice(i)}
+   o.after=a+A(!hi)}
+  // la pared de detrás
+  {const m=FON.material,a='w=tonS(azulejo(P,d,t)*(uRoom*uFb));';if(m.fragmentShader.includes(a)){Object.assign(m.uniforms,U);m.fragmentShader=m.fragmentShader.replace('varying vec3 vD;','varying vec3 vD;'+G).replace(a,'{vec3 z=azulejo(P,d,t),e=vec3(uRoom*uFb);if(uOs>0.)e+=hazE(P,vec3(0.,0.,1.))*(uOs*'+(1/E).toFixed(4)+');w=tonS(z*e);}');m.needsUpdate=true}}
+  // los vidrios toman lo que reflejan de la vista de la sala, que no cambia
+  SC.traverse(q=>{const m=q.isMesh&&q.material;if(!m||!m.uniforms||!m.uniforms.tSk||m.uniforms.uOs)return;m.uniforms.uOs=U.uOs;m.uniforms.uPn=U.uPn;let s=m.fragmentShader;for(const [a,b] of[['vec3 salaE(','uniform float uOs;uniform vec3 uPn;vec3 salaE('],['textureLod(tSk,d,l>0.?l+1.:0.).rgb;','textureLod(tSk,d,l>0.?l+1.:0.).rgb;c=mix(c,uPn*.3183,uOs);'],['c=mix(c,uBn,smoothstep(-.02,.06,min(e.x,e.y)));}return c;','c=mix(c,mix(uBn,uPn*.10,uOs),smoothstep(-.02,.06,min(e.x,e.y)));}return c;'],['return tm(m?uBn:','return tm(m?mix(uBn,uPn*.10,uOs):'],['vec3(.80,.82,.82)*v+','vec3(.80,.82,.82)*(v*(1.-.85*uOs))+']])s=s.replace(a,b);m.fragmentShader=s;m.needsUpdate=true})};
+ return T})();
+/* ================= el botón de la luz del laboratorio, siempre en el mismo sitio ================= */
+// El botón de apagar la luz va en el mismo sitio en todas las prácticas que lo llevan, para encontrarlo a la primera (encargo del 28 dic 2026).
+// Arriba, con los demás botones del laboratorio. En el ordenador, detrás de «Mostrar ayuda» y con su nombre; en el móvil, solo la bombilla, delante de la ayuda, siempre a la misma distancia del borde derecho. Con la vista de medir abierta (ventana, en core.js), al lado de «Cerrar». La lleva también la página del borrador cuántico (cua-bor/luz.py).
+// luzBtn(lz, pon): lz(), si la luz está encendida; pon(v), la enciende (1) o la apaga (0). Se llama después de mcActs y antes de ayu.js; lo que explica «Mostrar ayuda» va en AYU.pan, con el rótulo «Apagar la luz»
+function luzBtn(lz,pon){const B=[],hace=c=>{const b=document.createElement('button');b.type='button';b.className=c;b.innerHTML='<svg width="13" height="16" viewBox="0 0 13 16" aria-hidden="true"><path d="M4.3 11.3 C4.3 9.5 1.7 8.6 1.7 5.7 A4.8 4.8 0 0 1 11.3 5.7 C11.3 8.6 8.7 9.5 8.7 11.3 Z M4.7 13.3 H8.3 M5.5 15 H7.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lzt"><span></span><span></span></span>';b.onclick=()=>pon(lz()?0:1);B.push(b);return b},
+  b=hace('fbtn lzb');b.id='luzBtn';for(const w of document.querySelectorAll('.calov.zmw .ch .x'))w.parentNode.insertBefore(hace('lzb lzw'),w);
+ {const s=document.createElement('style');s.textContent='.lzb svg{flex:none}.lzt{display:inline-grid;font-size:.84em;line-height:1.14;text-align:left;white-space:nowrap}.lzt>span{grid-area:1/1}.lzb.corta .lzt{display:none}#luzBtn.corta{padding-left:7px;padding-right:7px;justify-content:center;min-width:29px}@media(max-width:380px){#luzBtn.corta{min-width:27px;padding-left:6px;padding-right:6px}}html body .fbtn#luzBtn.on.on.on.on{background:linear-gradient(var(--fk-p1),var(--fk-p2))!important;color:var(--fk-pi)!important;border-color:var(--fk-p2)!important}#luzBtn.aym{outline:2.8px solid #f5821f;outline-offset:1px}.lzw{font:inherit;font-size:.9em;font-weight:600;display:inline-flex;align-items:center;gap:7px;border:1px solid #9fb0c2;background:var(--bg);color:var(--navy);border-radius:8px;padding:.3em .8em;cursor:pointer}.lzw .lzt{font-size:1em}.lzw br{display:none}.lzw.on{background:linear-gradient(var(--fk-p1),var(--fk-p2));color:var(--fk-pi);border-color:var(--fk-p2)}';document.head.append(s)}
+ // los dos rótulos van uno encima de otro, y se ve el que toca: el botón mide siempre lo mismo
+ const pinta=()=>{const L=!!lz(),T=LNGU.en()?['Turn the <br>light off','Turn the <br>light on']:['Apagar <br>la luz','Encender <br>la luz'],t=T[L?0:1].replace('<br>','');for(const q of B){[...q.querySelectorAll('.lzt>span')].forEach((e,i)=>{if(e._t!==T[i]){e._t=T[i];e.innerHTML=T[i]}e.style.visibility=(i===0)===L?'':'hidden'});q.classList.toggle('on',!L);q.setAttribute('aria-pressed',String(!L));q.setAttribute('aria-label',t);q.title=t}},
+  sitio=()=>{const m=PM(),a=$('#ayuBtn'),r=$('#rstBtn');if(m){const q=a&&a.nextElementSibling===r?a:r;if(q.previousElementSibling!==b)q.parentNode.insertBefore(b,q)}else{const q=a||$('#augBtn')||$('#vwBtn');if(q.nextElementSibling!==b)q.parentNode.insertBefore(b,q.nextSibling)}for(const q of B)q.classList.toggle('corta',m);if(m||!b.offsetParent)return;
+   const Y=[...b.parentNode.children].filter(e=>e.offsetParent).map(e=>e.getBoundingClientRect()),y0=Math.min(...Y.map(q=>q.top));b.classList.toggle('corta',Y.some(q=>q.top>y0+q.height*.7))};
+ sitio();pinta();MC.push(pinta);LNGU.cambio.push(()=>setTimeout(pinta,0));fitV0=(f=>()=>{sitio();return f()})(fitV0);addEventListener('resize',()=>{sitio();setTimeout(sitio,0)});queueMicrotask(()=>{sitio();pinta()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sitio);return pinta}
 /* ================= estado ================= */
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: g, calibración del amperímetro, del voltímetro y del campo de las bobinas
 const newLab=()=>({g:[1+(rnd()-.5)*.008,1+(rnd()-.5)*.006,1+(rnd()-.5)*.016]});let LAB=newLab();const SESV=2;
-// L: fuente de las bobinas, con sus mandos de 0…18 V y 0…5 A; R: fuente del tubo, con los de 0…12, 0…50 y 0…300 V; m: polímetros de las bobinas y de la tensión de aceleración
-const initState=()=>({L:{on:true,u:[18,1.12],t:0},R:{on:true,u:[0,50,100]},m:[{on:true,d:'DCA10'},{on:true,d:'DCV200'}]});let S=initState(),heat=1; // al abrir, todo encendido y midiendo; heat: lo caliente que está el cátodo
+// lz: la luz del laboratorio; luzA, por dónde va al encenderse o apagarse. L: fuente de las bobinas, con sus mandos de 0…18 V y 0…5 A; R: fuente del tubo, con los de 0…12, 0…50 y 0…300 V; m: polímetros de las bobinas y de la tensión de aceleración
+const initState=()=>({L:{on:true,u:[18,1.12],t:0},R:{on:true,u:[0,50,100]},m:[{on:true,d:'DCA10'},{on:true,d:'DCV200'}],lz:1});let S=initState(),heat=1,luzA=1; // al abrir, todo encendido y midiendo; heat: lo caliente que está el cátodo
 const POL=[DA,DV];
 /* ================= física ================= */
 const MU0=4e-7*Math.PI,NESP=154,RBOB=.2,KB=Math.pow(.8,1.5)*MU0*NESP/RBOB,EM=1.75882e11,RCOIL=4.3; // T/A; C/kg; resistencia de las dos bobinas en serie
@@ -3320,13 +3367,16 @@ let NOW=solve();
 // el cable del amperímetro está en el borne de 10 A: los alcances de mA no reciben corriente
 function mide(){NOW=solve();const a=DA.p(),b=DV.p();let ch=DA.lee(a.id==='DCA10'?baila(NOW.I*LAB.g[0],a):a.fn==='OHM'?null:0);ch=DV.lee(b.fn==='DCV'?baila(NOW.V*LAB.g[1],b):b.fn==='OHM'?null:0)||ch;if(ch)refresca();return ch}
 setInterval(()=>{if(!document.hidden)mide()},650);
-const haceHaz=()=>{const s=solve();TUB.pon({r:s.r,amp:s.amp,foc:s.foc,heat})};
+const haceHaz=()=>{const s=solve();TUB.pon({r:s.r,amp:s.amp,foc:s.foc,heat});aroLuz(s)};
+// a oscuras, lo único que alumbra es el haz: un aro con su centro y su radio (o el arco que le dé tiempo a hacer), más fuerte cuanto más vivo y más largo; y se ve reflejado en la ampolla
+function aroLuz(s=solve()){const P=TUB.P,G=TUB.G,a=s.amp,L=AMU.uAl.value;L.w=0;if(!P||a<.02)return SALA.aro(V3(),V3(0,0,1),.04,0);let x=0,y=0,r=0;const n=P.pts.length;for(const p of P.pts){x+=p[0]/n;y+=p[1]/n}for(const p of P.pts)r+=Math.hypot(p[0]-x,p[1]-y)/n;G.updateWorldMatrix(true,false);SALA.aro(V3(x,y,0).applyMatrix4(G.matrixWorld),V3(0,0,1).transformDirection(G.matrixWorld),Math.max(r,.008),.0105*a*Math.min(1.4,P.len/.25));if(s.r<.3)L.set(TB.XG-s.r,s.r,P.len/s.r,a*SALA.U.uOs.value)}
 /* ================= mover cosas ================= */
 const sig=()=>{mcSync();invalidate()};
 const luces=()=>{const s=solve();FL.lim(S.L.on&&S.L.u[1]<S.L.u[0]/RCOIL-1e-6)};
 function setL(i,v){const K=[FL.V,FL.A][i];v=cl(v,0,K.v1);if(v===S.L.u[i])return;SON.gira(FL.cen(),(v-S.L.u[i])/K.v1);S.L.u[i]=v;K.pon(v);luces();haceHaz();if(AUGON)augSync();mide();sig()}
 function setR(i,v){const K=FR.V[i];v=cl(v,0,K.v1);if(v===S.R.u[i])return;SON.gira(FR.cen(),(v-S.R.u[i])/K.v1);S.R.u[i]=v;K.pon(v);haceHaz();mide();sig()}
 function enchufa(k){const F=k==='L'?FL:FR,s=S[k];s.on=!s.on;F.pon(s.on);SON.palanca(F.cen(),.8);luces();haceHaz();if(AUGON)augSync();mide();sig()}
+function setLz(v){v=v?1:0;if(v===S.lz)return;S.lz=v;SON.palanca(null,.8);sig()}
 function setDial(i,id){if(S.m[i].d===id)return;const dc=POL[i].p().i===podP(POL[i].mod,id).i;S.m[i].d=id;POL[i].set(id);if(dc)SON.tecla(POL[i].g.position,1.2);else SON.muesca(POL[i].g.position,.7,1.4);mide();sig()}
 function enciende(i){S.m[i].on=!S.m[i].on;POL[i].enc(S.m[i].on);SON.boton(POL[i].g.position,.8);mide();sig()}
 /* ================= disposición y cables ================= */
@@ -3354,18 +3404,18 @@ const VIA={S:{c1:{v:[[-.499,.028],[-.496,.088],[-.446,.158],[-.360,.204],[-.280,
 function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};HZ.set(k,a,b,v.f?v.f():v.v,{sobre:CAB.slice(0,CAB.indexOf(k)).map(q=>[HZ,q])})}
 const RTP={da:[.030,.084],dv:[0,.100]},RTT={da:[0,.100],dv:[0,.100]};
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['bob',BOB],['fl',FL],['fr',FR],['da',DA],['dv',DV]])o.sit(...L[k]);for(const k of CAB)cable(k);HR.set('RL',...redA(FL.red(),L.rl[0],L.rl[1]));HR.set('RR',...redA(FR.red(),L.rr[0],L.rr[1]));
- for(const [k,o] of[['da',DA],['dv',DV]]){const q=(LK==='T'?RTT:RTP)[k],p=hacia(o.W,q[0],0,q[1]);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}}
+ for(const [k,o] of[['da',DA],['dv',DV]]){const q=(LK==='T'?RTT:RTP)[k],p=hacia(o.W,q[0],0,q[1]);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}aroLuz()}
 // en el móvil en vertical, los rótulos cuentan para el encuadre: el recuadro del haz no los tapa
 DESK.more=()=>TALL?[RT.da,RT.dv].flatMap(q=>{q.updateMatrixWorld();return [-.080,.080].map(x=>V3(x,0,.026).applyMatrix4(q.matrixWorld))}):[];
 /* ================= vistas y piezas que se manejan ================= */
-const VW={get S(){return [0,box.clientWidth>1.45*box.clientHeight?.38:.47]} /* en una ventana ancha, más bajo: el montaje sale más grande */,T:[0,.62],P:[0,.40]};
-function applyState(){[FL.V,FL.A].forEach((v,i)=>v.pon(S.L.u[i]));FL.T.pon(S.L.t);FR.V.forEach((v,i)=>v.pon(S.R.u[i]));FL.pon(S.L.on);FR.pon(S.R.on);heat=S.R.on?1:0;luces();POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});haceHaz();if(AUGON)augSync();mide();invalidate()}
+const VW={get S(){return [0,box.clientWidth>1.45*box.clientHeight?.35:.47]} /* en una ventana ancha, más bajo: el montaje sale más grande */,T:[0,.62],P:[0,.40]};
+function applyState(){[FL.V,FL.A].forEach((v,i)=>v.pon(S.L.u[i]));FL.T.pon(S.L.t);FR.V.forEach((v,i)=>v.pon(S.R.u[i]));FL.pon(S.L.on);FR.pon(S.R.on);heat=S.R.on?1:0;SALA(luzA=S.lz);luces();POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});haceHaz();if(AUGON)augSync();mide();invalidate()}
 // el cátodo tarda un par de segundos en calentarse y en enfriarse; con la vista añadida, avanza la corriente
-function paso(dt){const h=S.R.on?1:0;let r=false;if(heat!==h){heat=h>heat?Math.min(1,heat+dt/2.2):Math.max(0,heat-dt/1.2);haceHaz();r=true}if(AUGON){const a=COR.anda(true,dt),b=CBO.anda(dt);if(a||b)r=true}return r}
+function paso(dt){const h=S.R.on?1:0;let r=false;if(luzA!==S.lz){luzA+=(S.lz-luzA)*(1-Math.exp(-dt/.11));if(Math.abs(S.lz-luzA)<.002)luzA=S.lz;SALA(luzA);r=true}if(heat!==h){heat=h>heat?Math.min(1,heat+dt/2.2):Math.max(0,heat-dt/1.2);haceHaz();r=true}if(AUGON){const a=COR.anda(true,dt),b=CBO.anda(dt);if(a||b)r=true}return r}
 const COR=corrientes(HZ,['c1','c2','c3','c4']),CBO=campoBob(BOB);HZ.on=()=>{if(AUGON)COR.pon()};
 function augSync(){const k=AUGON?solve().I/2.5:0,v=k>.008;if(AUGON)COR.pon();for(const n of['c1','c2','c3','c4'])COR.set(n,k);if(!v)COR.anda(false,0);CBO.ver(v);if(v)CBO.pon(k);invalidate()}
 function reinicio(){S=initState();heat=1;applyState();mcSync()}
-function sesLoad(s,x,f){const ok=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(isFinite);if(!ok(x.g,3))return;LAB={g:x.g.map(Number)};const i=initState(),u=(k,V)=>{const q=(s[k]||{}).u;return i[k].u.map((d,j)=>ok(q,i[k].u.length)?cl(+q[j],0,V[j].v1):d)};S={L:{on:(s.L||{}).on!==false,u:u('L',[FL.V,FL.A]),t:cl(Math.round(+(s.L||{}).t||0),0,6)},R:{on:(s.R||{}).on!==false,u:u('R',FR.V)},m:[0,1].map(k=>{const q=(s.m||[])[k]||{};return {on:q.on!==false,d:podP(POL[k].mod,q.d)?q.d:i.m[k].d}})}}
+function sesLoad(s,x,f){const ok=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(isFinite);if(!ok(x.g,3))return;LAB={g:x.g.map(Number)};const i=initState(),u=(k,V)=>{const q=(s[k]||{}).u;return i[k].u.map((d,j)=>ok(q,i[k].u.length)?cl(+q[j],0,V[j].v1):d)};S={L:{on:(s.L||{}).on!==false,u:u('L',[FL.V,FL.A]),t:cl(Math.round(+(s.L||{}).t||0),0,6)},R:{on:(s.R||{}).on!==false,u:u('R',FR.V)},m:[0,1].map(k=>{const q=(s.m||[])[k]||{};return {on:q.on!==false,d:podP(POL[k].mod,q.d)?q.d:i.m[k].d}}),lz:s.lz===0?0:1}}
 const KEYS={bob:{dbl:()=>[BOB.cen(),.62,BOB.g.rotation.y+.42,.26]},tub:{dbl:()=>TUB.vista()},fl:{dbl:()=>FL.vista()},fls:{tap:()=>enchufa('L'),dbl:()=>FL.detras(),des:1},fr:{dbl:()=>FR.vista()},frs:{tap:()=>enchufa('R'),dbl:()=>FR.detras(),des:1}};
 tag(BOB.B,'bob');tag(TUB.B,'tub');tag(FL.B,'fl');tag(FL.SW,'fls');tag(FR.B,'fr');tag(FR.SW,'frs');
 {const pk=(g,m,r,k)=>{const e=new THREE.Mesh(new THREE.PlaneGeometry(...r),new THREE.MeshBasicMaterial({visible:false}));e.applyMatrix4(m);e.userData={pick:true,k,noFit:true,noFis:true};g.add(e)};for(const [F,D,k] of[[FL,FF.D,'fls'],[FR,FT.D,'frs']])pk(F.g,mul(F.F,MX(0,0,-D,0,Math.PI),MX(F.SW.sit[0],F.SW.sit[1],.0060)),[.0280,.0200],k)}
@@ -3377,12 +3427,15 @@ const HLG={la:[FL.A.B],r3:[FR.V[2].B]};
 /* ================= lectura: el haz visto de frente, a oscuras ================= */
 // En una ventana ancha y baja, el recuadro es una franja (f) con los cuatro travesaños: el haz entero ya se ve en el tubo
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},RZ=document.createElement('div');RZ.className='rz';RZ.setAttribute('role','img');RZ.setAttribute('aria-label','El haz de electrones y los cuatro travesaños de la escalerilla, vistos de frente');
-const NOCHE=new THREE.Color(0x0b0d11),IOJ=[Math.sin(15*DEG),Math.cos(15*DEG)],PIN=mkPin('pinL','','El haz visto de frente',{cls:'lect fix lcds',draw(br){const M=TUB.G.matrixWorld,l=uL.uRoom.value;for(const q of TUB.A)q.visible=false;uL.uRoom.value=.60;const q=rectIn(RZ,br,2),f=q.w>2*q.h;drawOrtho(q,hacia(M,f?.012:.005,.004,0),rumbo(M,0,-IOJ[0],-IOJ[1]),rumbo(M,0,IOJ[1],-IOJ[0]),f?.131:.146,{near:.09,far:.09,bg:NOCHE,mk:0});uL.uRoom.value=l;for(const q of TUB.A)q.visible=true}});
+const NOCHE=new THREE.Color(0x0b0d11),IOJ=[Math.sin(15*DEG),Math.cos(15*DEG)],PIN=mkPin('pinL','','El haz visto de frente',{cls:'lect fix lcds',draw(br){const M=TUB.G.matrixWorld,l=uL.uRoom.value,os=SALA.U.uOs.value;for(const q of TUB.A)q.visible=false;uL.uRoom.value=.60;SALA.U.uOs.value=0;const q=rectIn(RZ,br,2),f=q.w>2*q.h;drawOrtho(q,hacia(M,f?.012:.005,.004,0),rumbo(M,0,-IOJ[0],-IOJ[1]),rumbo(M,0,IOJ[1],-IOJ[0]),f?.131:.146,{near:.09,far:.09,bg:NOCHE,mk:0});uL.uRoom.value=l;SALA.U.uOs.value=os;for(const q of TUB.A)q.visible=true}});
 PIN.el.append(fig('Haz y travesaños',RZ));ventanitas(PIN,{port:['vfi','viz'],movil:['vfi']});
 /* ================= panel ================= */
 mcSl(()=>({l:()=>'<i>I</i><span class="lg"> bobinas</span>',n:'Intensidad de las bobinas',a:0,b:5,s:.01,f:.01,g:()=>S.L.u[1],w:v=>setL(1,v),hl:'la'}));
 mcSl(()=>({l:()=>'<i>V</i><span class="lg"> aceleración</span>',n:'Tensión de aceleración',a:0,b:300,s:.5,f:.5,g:()=>S.R.u[2],w:v=>setR(2,v),hl:'r3'}));
 polB([['Polím. <i>I</i>',DA,'<i>I</i>'],['Polím. <i>V</i>',DV,'<i>V</i>']]);
+// los aros y los cuellos que se reflejan en la ampolla, con la luz que quede
+{const a=AMU.uAr.value.clone(),b=AMU.uAz.value.clone();SALA.mas.push(()=>{const e=uL.uRoom.value;AMU.uAr.value.copy(a).multiplyScalar(e);AMU.uAz.value.copy(b).multiplyScalar(e);aroLuz()})}
+SALA.engancha();luzBtn(()=>S.lz,setLz);
 /* ================= la ayuda: qué papel tiene cada cosa en la práctica ================= */
 {const {XG,TR}=TB,G=TUB.G,I='<i>I</i>',V='<i>V</i>',R_='<i>R</i>',bo=j=>zCil('z',-.0004,TUB.cl[j]?.0345:.0034,.0090,TBJ[j][0],TBJ[j][1],G,TUB.F),
  // el haz, tal como está en cada momento
@@ -3417,8 +3470,9 @@ AYU.pan([
 ["Intensidad de las bobinas","Intensidad de las bobinas","Cambia la corriente <i>I</i> de las bobinas y, con ella, el campo magnético. Cuanto mayor es, más se curva el haz y menor es el radio de la circunferencia. Se ajusta hasta que el haz cae en el centro del travesaño elegido.","Current of the coils","It changes the current <i>I</i> of the coils and, with it, the magnetic field. The larger it is, the more the beam bends and the smaller the radius of the circle. It is adjusted until the beam falls on the centre of the chosen rung.",{ref:"fl_ma"}],
 ["Tensión de aceleración","Tensión de aceleración","Cambia la tensión <i>V</i> que acelera los electrones en el cañón. Cuanto mayor es, más rápido sale el haz y mayor es el radio de la circunferencia. Se mide con ocho tensiones, de 120 a 190 V.","Accelerating voltage","It changes the voltage <i>V</i> that accelerates the electrons in the gun. The higher it is, the faster the beam leaves and the larger the radius of the circle. Eight voltages are used, from 120 to 190 V.",{ref:"fr_m3"}],
 [["Polím. I", "Multim. I"],"Polímetro de <i>I</i>","Acerca la vista al polímetro amarillo, que mide la corriente de las bobinas, <i>I</i>. Se lee cuando el haz cae en el centro del travesaño. Su selector se deja en 10 A de continua.","Multimeter of <i>I</i>","It brings the view closer to the yellow multimeter, which measures the current of the coils, <i>I</i>. It is read when the beam falls on the centre of the rung. Its selector is left at 10 A DC.",{ref:"da"}],
-[["Polím. V", "Multim. V"],"Polímetro de <i>V</i>","Acerca la vista al polímetro azul, que mide la tensión que acelera los electrones, <i>V</i>. Su selector se deja en 200 V de continua.","Multimeter of <i>V</i>","It brings the view closer to the blue multimeter, which measures the voltage that accelerates the electrons, <i>V</i>. Its selector is left at 200 V DC.",{ref:"dv"}]]);
-const API={AYU,K,CBO,BOB,TUB,FL,FR,DA,DV,HZ,solve,mide,setL,setR,setDial,enciende,enchufa,layout,LAY,VIA,cable,enA,COR,setHeat:h=>{heat=h;haceHaz();invalidate()},NOW:()=>NOW};
+[["Polím. V", "Multim. V"],"Polímetro de <i>V</i>","Acerca la vista al polímetro azul, que mide la tensión que acelera los electrones, <i>V</i>. Su selector se deja en 200 V de continua.","Multimeter of <i>V</i>","It brings the view closer to the blue multimeter, which measures the voltage that accelerates the electrons, <i>V</i>. Its selector is left at 200 V DC.",{ref:"dv"}],
+[["Apagar la luz", "Encender la luz", "Turn the light"],"Luz del laboratorio","Deja el laboratorio a oscuras para ver mejor el haz, que da poca luz, y apreciar cuándo cae en el centro del travesaño. El radio de la circunferencia no cambia.","Light of the laboratory","It leaves the laboratory in the dark so that the beam, which is faint, is easier to see, and so is the moment when it falls on the centre of the rung. The radius of the circle does not change.",{sel:"#luzBtn"}]]);
+const API={AYU,K,CBO,BOB,TUB,FL,FR,DA,DV,HZ,solve,mide,setL,setR,setDial,setLz,SALA,enciende,enchufa,layout,LAY,VIA,cable,enA,COR,setHeat:h=>{heat=h;haceHaz();invalidate()},NOW:()=>NOW};
 
 /* ================= los programas de la tarjeta, todos a la vez ================= */
 // La primera vez que se abre una práctica, la tarjeta gráfica tiene que traducir varias decenas de programas, uno por material. Pedidos uno detrás de otro, según van haciendo falta, son de uno a dos segundos con la página parada. Aquí se piden juntos los que hacen falta para la primera imagen y se espera sin bloquear nada; los demás (piezas que aún no se ven, ventanas de medida), después, poco a poco, para que tampoco se note la primera vez que salen. En las visitas siguientes el navegador ya los tiene guardados
@@ -3452,14 +3506,17 @@ const DBOT=(s,f)=>{s.querySelectorAll('.dibp').forEach(e=>e.remove());const B=do
 // DIBY.v: 1 en cuanto la página va fluida; hasta entonces, el dibujo espera quieto en su primera imagen. Mientras se carga el montaje iría a tirones (29 dic 2026). Hace falta que el montaje se vea ya (la clase lista, que ponen los dos motores) y quince fotogramas seguidos sin retrasos; lo que se admite crece poco a poco, para que arranque también en un ordenador lento. No carga nada ni retrasa el montaje
 const DIBY={v:0};{let t=0,n=0,w=0,l=0;const m=now=>{const d=t?now-t:1e3;t=now;w+=Math.min(d,100);l=l||w>4e3||document.querySelector('.lista');n=l&&d<34+w/80?n+1:0;if(n>14||w>9e3)DIBY.v=1;else requestAnimationFrame(m)};requestAnimationFrame(m)}
 const DIBV=[];
-function DIBG(sel,hace){let A=[];const H=[],f=()=>{for(const P of A){cancelAnimationFrame(P.r);P.o.disconnect();DIBV.splice(DIBV.indexOf(P),1)}
+// DPAR(s, P, f, g): el dibujo se para donde se quiera, al pulsar en cualquier punto de él, y sigue al volver a pulsar; si ya ha acabado, empieza otra vez (f). g lo pone en marcha. El botón de arriba hace lo mismo y enseña lo que va a hacer: dos rayas, mientras se mueve; la flechita, parado. De momento, solo con DIBG(clase, hace, {para: 1})
+const DPAR=(s,P,f,g)=>{const b=DBOT(s,()=>P.toca()),i=b.b.querySelector('path'),p=i.getAttribute('d'),L=document.documentElement.lang==='en'?['Pause','Continue','Play again']:['Parar','Seguir','Ver otra vez'],d=s.querySelector('svg');P.b=b.b;
+ P.bt=()=>{const m=P.fin?2:P.pa?1:0;i.setAttribute('d',m?p:'M9.5 8.6V15.4M14.5 8.6V15.4');i.setAttribute('stroke-width',m?1.6:2.3);b.b.title=L[m];b.b.setAttribute('aria-label',L[m]);b.v(m?1:.7)};P.toca=()=>{if(P.fin)return f();P.pa=P.pa?0:1;P.bt();if(!P.pa)g()};d.style.cursor='pointer';d.style.touchAction='manipulation';d.onclick=P.toca;P.bt()};
+function DIBG(sel,hace,op={}){let A=[];const H=[],f=()=>{for(const P of A){cancelAnimationFrame(P.r);P.o.disconnect();DIBV.splice(DIBV.indexOf(P),1)}
  A=[...document.querySelectorAll('#side '+sel)].map((s,j)=>{const P={s,k:0,q:0,r:0,t:0,n:0,fin:0,ve:false,F:[...s.querySelectorAll('.fra>span')],e:k=>s.querySelector('.'+k),l:k=>[...s.querySelectorAll('.'+k)]};Object.assign(P,hace(s,P));const [k0,q0]=P.ini||[0,0],kf=P.T?P.T.length-1:0;
   P.caso=(k,q=0,dt=0)=>{P.k=k;P.q=q;if(P.T)P.F.forEach((e,i)=>e.style.borderLeftColor=i===k?'#5583c4':'transparent');P.pinta(k,q,dt)};
   // la vuelta n: 0, la primera; 1, la segunda, la última. kf, el último caso
-  const va=now=>{if(!P.ve||P.fin)return;P.r=requestAnimationFrame(va);if(!DIBY.v){P.t=0;return}const dt=P.t?Math.min(.05,(now-P.t)/1000):0;P.t=now;if(!dt)return;P.q+=dt;if(!P.T||P.q<P.T[P.k])return P.pinta(P.k,P.q,dt);if(P.n&&P.k===kf){P.fin=H[j]=1;P.bt(1);P.q=P.T[kf]-.001;return P.pinta(kf,P.q,dt)}const k=(P.k+1)%P.T.length;if(!k)P.n++;P.caso(k,0,dt)},anda=()=>{cancelAnimationFrame(P.r);P.t=0;P.r=requestAnimationFrame(va)};
+  const va=now=>{if(!P.ve||P.fin||P.pa)return;P.r=requestAnimationFrame(va);if(!DIBY.v){P.t=0;return}const dt=P.t?Math.min(.05,(now-P.t)/1000):0;P.t=now;if(!dt)return;P.q+=dt;if(!P.T||P.q<P.T[P.k])return P.pinta(P.k,P.q,dt);if(P.n&&P.k===kf){P.fin=H[j]=1;P.bt(1);P.q=P.T[kf]-.001;return P.pinta(kf,P.q,dt)}const k=(P.k+1)%P.T.length;if(!k)P.n++;P.caso(k,0,dt)},anda=()=>{cancelAnimationFrame(P.r);P.t=0;P.r=requestAnimationFrame(va)};
   if(P.T&&H[j]){P.fin=P.n=1;P.caso(kf,0);for(let q=.05;q<P.T[kf];q+=.05)P.pinta(kf,q,.05)}else P.caso(k0,q0);
   // la flechita: sale al pararse, arriba a la derecha, a la altura del título, y da otra vuelta. Discreta, para que no parezca un vídeo
-  P.va=(k,q=0)=>{P.fin=H[j]=0;P.n=1;P.bt(0);P.caso(k,q);anda()};if(P.T){const b=DBOT(s,()=>P.va(k0,q0));P.b=b.b;P.bt=b.v;P.bt(P.fin?1:0)}
+  P.va=(k,q=0)=>{P.fin=H[j]=P.pa=0;P.n=1;P.bt(0);P.caso(k,q);anda()};if(op.para)DPAR(s,P,()=>P.va(k0,q0),anda);else if(P.T){const b=DBOT(s,()=>P.va(k0,q0));P.b=b.b;P.bt=b.v;P.bt(P.fin?1:0)}
   P.o=new IntersectionObserver(l=>{const v=l[l.length-1].isIntersecting;if(v===P.ve)return;P.ve=v;v?anda():cancelAnimationFrame(P.r)});P.o.observe(s);DIBV.push(P);return P})};
  const L=typeof LNGU!=='undefined'?LNGU:typeof LNG!=='undefined'?LNG:null;if(L)L.guias.push(f);f()}
 // Lo que usan casi todos. DF: un número con un decimal; DCL: entre a y b; DSU: de 0 a 1 suave; DTR: de 0 a 1 entre dos momentos; DMZ: de a a b
@@ -3493,7 +3550,7 @@ DIBG('.esp',(s,P)=>{const E=DE(P),X=150,YB=146,el=[...E.el.children],BB=[1,1,1.5
  const w=k===0?DCL((q-.2)*1.35,0,2*Math.PI):2*Math.PI,pt=a=>[X-r*Math.sin(a),cy+r*Math.cos(a)],[mx,my]=pt(w),fin=w>6.28;E.ha.setAttribute('d',fin?`M${X} ${YB}A${DF(r)} ${DF(r)} 0 1 1 ${X+.1} ${YB}`:w>.02?`M${X} ${YB}A${DF(r)} ${DF(r)} 0 ${w>Math.PI?1:0} 1 ${DF(mx)} ${DF(my)}`:'');
  el.forEach((e,i)=>{const a=(h+i*2*Math.PI/9)%(2*Math.PI);DX(e,...pt(a));DV(e,k&&a<w?1:0)});
  const a=k?Math.PI/2:Math.min(w,2*Math.PI),[ax,ay]=pt(a),c=Math.cos(a),n=Math.sin(a),lv=26*v,lf=20*v*b,o=k===0?DTR(q,.3,.6)*(1-DTR(w,4.9,5.3)):DTR(q,0,.4)||(k>1?1:0);DFL(E.ve,ax,ay,ax-lv*c,ay-lv*n);DFL(E.fu,ax,ay,ax+lf*n,ay-lf*c);DX(E.tv,ax-(lv+9)*c,ay-(lv+9)*n+4);DX(E.tf,k?ax+lf*.55:ax+(lf+10)*n,k?ay+17:ay-(lf+12)*c+5);for(const e of[E.ve,E.fu,E.tv,E.tf])DV(e,o);
- const u=k?DTR(q,.2,.6)||(k>1?1:0):0;DFL(E.ra,X,cy,X+r*.72,cy-r*.7,7);DX(E.tr,X+r*.36+9,cy-r*.35+9);DV(E.ra,u);DV(E.tr,u);DX(E.th,X,cy-r-7);DV(E.th,k?1:DTR(q,4.4,4.9));DA(E.ca,{opacity:.55*b});DA(E.bb,{y:120-48*b,height:48*b});DA(E.bv,{y:120-48*v,height:48*v})}}});
+ const u=k?DTR(q,.2,.6)||(k>1?1:0):0;DFL(E.ra,X,cy,X+r*.72,cy-r*.7,7);DX(E.tr,X+r*.36+9,cy-r*.35+9);DV(E.ra,u);DV(E.tr,u);DX(E.th,X,cy-r-7);DV(E.th,k?1:DTR(q,4.4,4.9));DA(E.ca,{opacity:.55*b});DA(E.bb,{y:120-48*b,height:48*b});DA(E.bv,{y:120-48*v,height:48*v})}}},{para:1});
 }/*dib-fin*/
 LNG.ini();
 window.__app=Object.assign({CHR,AFI,fitDesk,columna,cabeCol,pisa,uFT,inv:invalidate,draw:()=>AFI.vista(),R3,SC,CAM,BAKE,BODIES,HL,DESK,PINS,KEYS,WET,uL,HQ,VW,S:()=>S,LAB:()=>LAB,WIN:()=>WIN,TALL:()=>TALL,NV:()=>NV,setAug,camState:()=>({az,el,dist,TG}),view:(a,e,d,x,y,z)=>{fly=null;az=a;el=e;dist=d;TG.set(x,y,z);touched=true;invalidate(true)},V0,paso,
