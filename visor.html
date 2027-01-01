@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://urjc.sharepoint.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src https://urjc.sharepoint.com data:; media-src https://urjc.sharepoint.com; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <title>Fotos · INNOVA-FIS-LAB</title>
-<!-- El visor de las fotos de la sección «Profesores». Aquí no hay ninguna foto ni lista de ellas: están en el equipo de Teams del grupo, y solo las ve quien ha entrado con una cuenta de la URJC que tenga permiso.
+<!-- El visor de las fotos y los vídeos de la sección «Profesores». Aquí no hay ninguno ni lista de ellos: están en el equipo de Teams del grupo, y solo los ve quien ha entrado con una cuenta de la URJC que tenga permiso.
      La página de SharePoint lo abre en otra pestaña y le dice, detrás de la «#», cuáles pedir. Está aquí porque SharePoint no admite programas en sus páginas, y sin ellos no se puede ampliar con la rueda ni mover la foto con la mano. -->
 <style>
 *{box-sizing:border-box}
@@ -17,6 +17,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #8fbde8;outline-offset:2px}
 #foto{position:relative;flex:1;min-width:0;touch-action:none;user-select:none;-webkit-user-select:none}
 canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+video{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain}
 .mano canvas{cursor:grab}
 .coge canvas{cursor:grabbing}
 .f{position:absolute;top:50%;width:56px;height:56px;margin-top:-28px;padding:0;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.45);background:rgba(15,22,29,.6)}
@@ -25,9 +26,10 @@ canvas{position:absolute;left:0;top:0;width:100%;height:100%}
 #ant{left:16px}
 #sig{right:16px}
 #num{position:absolute;left:16px;bottom:14px;padding:4px 12px;border-radius:14px;background:rgba(15,22,29,.6);font-size:15px;font-weight:600;pointer-events:none}
-#mal{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;padding:24px;text-align:center;font-size:18px}
-#mal p{max-width:32rem;margin:0 0 14px}
-#mal a{color:#9cc8f0}
+.vid #num{top:14px;bottom:auto}
+#mal,#mal2{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;padding:24px;text-align:center;font-size:18px}
+#mal p,#mal2 p{max-width:32rem;margin:0 0 14px}
+#mal a,#mal2 a{color:#9cc8f0}
 [hidden]{display:none!important}
 aside{flex:none;width:clamp(180px,12.6vw,236px);display:flex;flex-direction:column;padding:14px;background:#25303b}
 #cerrar{align-self:flex-end;display:flex;align-items:center;gap:8px;padding:8px 16px 8px 13px;border:0;border-radius:999px;background:#fff;color:#17324d;font-weight:700}
@@ -38,6 +40,7 @@ h1{margin:14px 0 12px;font-size:17px;line-height:1.25}
 #tira button{position:relative;padding:0;border:0;border-radius:8px;overflow:hidden;background:#1b232b}
 #tira img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
 #tira button::after{content:"";position:absolute;inset:0;border-radius:8px;border:3px solid transparent}
+#tira .vi::before{content:"";position:absolute;z-index:1;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(15,22,29,.72) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cpath d='M13.5 10.5v13l10.5-6.5z' fill='%23fff'/%3E%3C/svg%3E")}
 #tira button:hover::after{border-color:rgba(255,255,255,.55)}
 #tira [aria-current=true]::after{border-color:#8fbde8}
 #como{margin:auto 0 0;padding-top:12px;font-size:15px;color:#c3cfdb}
@@ -53,25 +56,26 @@ h1{order:-1;flex:1;margin:0 10px 0 0;font-size:16px}
 </style>
 </head>
 <body>
-<div id="foto"><canvas role="img" aria-label="Foto"></canvas>
-<button class="f" id="ant" title="Anterior" aria-label="Foto anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
-<button class="f" id="sig" title="Siguiente" aria-label="Foto siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+<div id="foto"><canvas role="img" aria-label="Foto"></canvas><video controls playsinline hidden></video>
+<button class="f" id="ant" title="Anterior" aria-label="Anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+<button class="f" id="sig" title="Siguiente" aria-label="Siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
 <div id="num"></div>
 <div id="mal" hidden><p>No se puede ver la foto. Entra en <a id="entra">Profesores</a> con tu cuenta de la URJC y vuelve a pulsarla.</p><p>Si ya habías entrado, el navegador está bloqueando las cookies de otros sitios: <a id="sola">abrir la foto en SharePoint</a>.</p></div>
+<div id="mal2" hidden><p>El navegador no puede reproducir este vídeo. <a id="baja">Descárgalo</a> para verlo.</p></div>
 </div>
 <aside><button id="cerrar" title="Cerrar y volver a Profesores"><svg viewBox="0 0 16 16"><path d="M2 2l12 12M14 2L2 14"/></svg>Cerrar</button><h1></h1><div id="tira"></div><p id="como">Con la rueda se amplía. Arrastra la foto para moverla.</p></aside>
 <script>
 (()=>{
-// visor.html#lista/foto/foto.foto.foto/nombre: la lista de SharePoint, la foto que se ha pulsado, todas las de la práctica y el nombre de la práctica
+// visor.html#lista/foto/foto.foto.foto/nombre: la lista de SharePoint, la foto que se ha pulsado, todas las de la práctica y el nombre de la práctica. Cada foto es su número (Id); un vídeo lleva una v delante
 const S='https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab',PR=S+'/SitePages/Profesores.aspx?env=WebView',$=q=>document.querySelector(q),de=s=>{try{return decodeURIComponent(s)}catch(e){return s}};
-const Q=location.hash.slice(1).split('/'),L=Q[0],es=v=>/^\d{1,9}$/.test(v),ids=[...new Set((Q[2]||'').split('.').filter(es))],nombre=de(Q.slice(3).join('/')).slice(0,200);
+const Q=location.hash.slice(1).split('/'),L=Q[0],es=v=>/^v?\d{1,9}$/.test(v),ids=[...new Set((Q[2]||'').split('.').filter(es))],nombre=de(Q.slice(3).join('/')).slice(0,200);
 if(es(Q[1])&&!ids.includes(Q[1]))ids.push(Q[1]);
 if(!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(L)||!ids.length){location.replace('profesores.html');return}
 const U=(id,t)=>S+'/_api/v2.1/sites/root/lists/'+L+'/items/'+id+'/driveItem/'+(t?'thumbnails/0/'+t+'/content?prefer=noRedirect,extendCacheMaxAge,closestavailablesize':'content');
 const baja=u=>new Promise((si,no)=>{const i=new Image;i.onload=()=>i.decode().then(()=>si(i),()=>si(i));i.onerror=no;i.src=u});
 // cada foto llega en tres tamaños: la miniatura, que se ve al momento; la que llena la ventana; y, al ampliar, la original
-let F=ids.map(id=>({id})),k=Math.max(0,ids.indexOf(Q[1]));
-const caja=$('#foto'),cv=$('canvas'),c=cv.getContext('2d'),tira=$('#tira');
+let F=ids.map(c=>({c,id:c.replace('v',''),v:c[0]==='v'})),k=Math.max(0,ids.indexOf(Q[1]));
+const caja=$('#foto'),cv=$('canvas'),vd=$('video'),c=cv.getContext('2d'),tira=$('#tira');
 document.title=(nombre||'Fotos')+' · fotos';$('h1').textContent=nombre;$('#entra').href=PR;
 
 /* ---- lo que se ve: escala (1, la foto entera) y esquina de la foto. v, ahora mismo; d, a donde va: así la rueda no da saltos ---- */
@@ -87,19 +91,22 @@ const amplia=(x,y,z)=>{const s=Math.max(1,Math.min(tope(F[k]),d.s*z)),r=s/d.s;d.
 const entera=()=>{d.s=1;sujeta(d);anda()};
 new ResizeObserver(()=>{const r=caja.getBoundingClientRect(),x=(W/2-d.x)/d.s,y=(H/2-d.y)/d.s,a=mide(F[k])[0];W=r.width;H=r.height;D=devicePixelRatio||1;cv.width=Math.round(W*D);cv.height=Math.round(H*D);const z=mide(F[k])[0]/a;d.x=W/2-x*z*d.s;d.y=H/2-y*z*d.s;Object.assign(v,sujeta(d));pinta()}).observe(caja);
 
+/* ---- los vídeos ---- */ // empieza solo; si el navegador no lo deja empezar con sonido, empieza sin él. Uno corto se repite
+const quita=()=>{vd.pause();vd.removeAttribute('src');vd.load();vd.hidden=true},pone=f=>{vd.poster=U(f.id,'c1600x1200');vd.hidden=false;vd.muted=false;vd.src=U(f.id);vd.play().catch(()=>{vd.muted=true;vd.play().catch(()=>{})})};
+vd.addEventListener('loadedmetadata',()=>{vd.loop=vd.duration<30});vd.addEventListener('error',()=>{const f=F[k];if(!f.v||!vd.getAttribute('src'))return;if(f.p){vd.hidden=true;$('#mal2').hidden=false;$('#baja').href=U(f.id)}else falla(f)}); // con miniatura y sin vídeo, es que el navegador no lo entiende; sin ninguno de los dos, es que no se ha entrado con la cuenta o ya no está
 /* ---- las fotos ---- */
-const trae=async f=>{if(!f.p&&!f.va)f.va=baja(U(f.id,'c400x300')).then(i=>{f.p=i;if(f.b)f.b.replaceChildren(i);if(F[k]===f&&!f.m){sujeta(d);Object.assign(v,d);pinta()}});await f.va;if(!f.m&&!f.vm)f.vm=baja(U(f.id,'c1600x1200')).then(i=>{f.m=i;if(F[k]===f){Object.assign(v,sujeta(d));anda()}},()=>{});return f.vm};
-const cuenta=()=>{const n=F.length;$('#num').textContent=k+1+' de '+n;$('#num').hidden=$('#ant').hidden=$('#sig').hidden=n<2;F.forEach((f,i)=>f.b.setAttribute('aria-current',i===k));cv.setAttribute('aria-label','Foto '+(k+1)+' de '+n+(nombre?', '+nombre:''))};
-const va=n=>{const a=F[k];if(a.o){a.o=null;a.pide=0}k=(n+F.length)%F.length;const f=F[k];Object.assign(d,{s:1,x:0,y:0});Object.assign(v,sujeta(d));$('#mal').hidden=true;cuenta();pinta();f.b.scrollIntoView({block:'nearest',inline:'nearest'});$('#sola').href=U(f.id,'c2400x2400');history.replaceState(null,'','#'+[L,f.id,ids.join('.'),encodeURIComponent(nombre)].join('/'));
- trae(f).then(()=>{anda();if(F.length>1){trae(F[(k+1)%F.length]).catch(()=>{});trae(F[(k-1+F.length)%F.length]).catch(()=>{})}},()=>falla(f))};
+const trae=async f=>{if(!f.p&&!f.va)f.va=baja(U(f.id,'c400x300')).then(i=>{f.p=i;if(f.b)f.b.replaceChildren(i);if(f.v)return;if(F[k]===f&&!f.m){sujeta(d);Object.assign(v,d);pinta()}});await(f.v?f.va.catch(()=>{}):f.va);if(f.v)return;if(!f.m&&!f.vm)f.vm=baja(U(f.id,'c1600x1200')).then(i=>{f.m=i;if(F[k]===f){Object.assign(v,sujeta(d));anda()}},()=>{});return f.vm};
+const cuenta=()=>{const n=F.length;$('#num').textContent=k+1+' de '+n;$('#num').hidden=$('#ant').hidden=$('#sig').hidden=n<2;F.forEach((f,i)=>f.b.setAttribute('aria-current',i===k));(F[k].v?vd:cv).setAttribute('aria-label',(F[k].v?'Vídeo ':'Foto ')+(k+1)+' de '+n+(nombre?', '+nombre:''))};
+const va=n=>{const a=F[k];if(a.o){a.o=null;a.pide=0}k=(n+F.length)%F.length;const f=F[k];Object.assign(d,{s:1,x:0,y:0});Object.assign(v,sujeta(d));$('#mal').hidden=$('#mal2').hidden=true;quita();cv.hidden=f.v;caja.classList.toggle('vid',f.v);$('#como').style.visibility=f.v?'hidden':'';cuenta();if(f.v)pone(f);else pinta();f.b.scrollIntoView({block:'nearest',inline:'nearest'});$('#sola').href=f.v?U(f.id):U(f.id,'c2400x2400');history.replaceState(null,'','#'+[L,f.c,ids.join('.'),encodeURIComponent(nombre)].join('/'));
+ trae(f).then(()=>{if(!f.v)anda();if(F.length>1){trae(F[(k+1)%F.length]).catch(()=>{});trae(F[(k-1+F.length)%F.length]).catch(()=>{})}},()=>falla(f))};
 // una foto que ya no está se quita de la tira; si no llega ninguna, es que no se ha entrado con la cuenta
-const falla=f=>{const i=F.indexOf(f);if(i<0)return;if(F.length>1){const q=F[k];f.b.remove();F.splice(i,1);if(q===f)va(Math.min(i,F.length-1));else{k=F.indexOf(q);cuenta()}}else{$('#mal').hidden=false;$('#num').hidden=tira.hidden=$('#como').hidden=true}};
-for(const f of F){f.b=document.createElement('button');f.b.setAttribute('aria-label','Ver esta foto');f.b.onclick=()=>va(F.indexOf(f));tira.append(f.b)}
-tira.hidden=F.length<2;va(k);for(const f of [...F])if(f!==F[k])f.va=baja(U(f.id,'c400x300')).then(i=>{f.p=i;f.b.replaceChildren(i)}),f.va.catch(()=>falla(f));
+const falla=f=>{const i=F.indexOf(f);if(i<0)return;if(F.length>1){const q=F[k];f.b.remove();F.splice(i,1);if(q===f)va(Math.min(i,F.length-1));else{k=F.indexOf(q);cuenta()}}else{quita();$('#mal').hidden=false;$('#num').hidden=tira.hidden=$('#como').hidden=true}};
+for(const f of F){f.b=document.createElement('button');f.b.setAttribute('aria-label',f.v?'Ver este vídeo':'Ver esta foto');if(f.v)f.b.className='vi';f.b.onclick=()=>va(F.indexOf(f));tira.append(f.b)}
+tira.hidden=F.length<2;va(k);for(const f of [...F])if(f!==F[k])f.va=baja(U(f.id,'c400x300')).then(i=>{f.p=i;f.b.replaceChildren(i)}),f.va.catch(()=>{if(!f.v)falla(f)});
 
 /* ---- rueda, mano, dedos y teclado ---- */ // con la pantalla al 150 %, Windows cuenta cada paso de la rueda un tercio más corto: se compensa con D, para que amplíe lo mismo en todas
 const en=e=>{const r=caja.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]},T=new Map;let ini=null;
-caja.addEventListener('wheel',e=>{e.preventDefault();const y=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:D),pellizco=e.ctrlKey&&Math.abs(y)<50;amplia(...en(e),Math.exp(-Math.max(-240,Math.min(240,y))*(pellizco?.01:.0022)))},{passive:false});
+caja.addEventListener('wheel',e=>{e.preventDefault();if(F[k].v)return;const y=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?400:D),pellizco=e.ctrlKey&&Math.abs(y)<50;amplia(...en(e),Math.exp(-Math.max(-240,Math.min(240,y))*(pellizco?.01:.0022)))},{passive:false});
 addEventListener('wheel',e=>{if(e.ctrlKey)e.preventDefault()},{passive:false});
 cv.addEventListener('pointerdown',e=>{if(e.button)return;cv.setPointerCapture(e.pointerId);const a=en(e);T.set(e.pointerId,a);ini=T.size===1?a:null;caja.classList.toggle('coge',d.s>1.001)});
 cv.addEventListener('pointermove',e=>{const a=T.get(e.pointerId);if(!a)return;const b=en(e);let z=1,g=b,x=b[0]-a[0],y=b[1]-a[1];
@@ -112,7 +119,7 @@ cv.addEventListener('dblclick',e=>{if(d.s>1.001)entera();else amplia(...en(e),2.
 $('#ant').onclick=()=>va(k-1);$('#sig').onclick=()=>va(k+1);
 const cierra=()=>{window.close();setTimeout(()=>{if(history.length>1)history.back();else location.replace(PR)},300)}; // se abre en su propia pestaña: al cerrarla se vuelve a la página tal como estaba. Si el navegador no la deja cerrar, se vuelve atrás
 $('#cerrar').onclick=cierra;
-addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey)return;const q={ArrowLeft:()=>va(k-1),ArrowRight:()=>va(k+1),Escape:cierra,'+':()=>amplia(W/2,H/2,1.4),'-':()=>amplia(W/2,H/2,1/1.4),'0':entera}[e.key];if(q){e.preventDefault();q()}});
+addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||e.target===vd&&e.key!=='Escape')return;const q=F[k].v?{ArrowLeft:()=>va(k-1),ArrowRight:()=>va(k+1),Escape:cierra,' ':()=>vd.paused?vd.play():vd.pause()}[e.key]:{ArrowLeft:()=>va(k-1),ArrowRight:()=>va(k+1),Escape:cierra,'+':()=>amplia(W/2,H/2,1.4),'-':()=>amplia(W/2,H/2,1/1.4),'0':entera}[e.key];if(q){e.preventDefault();q()}});
 })();
 </script>
 </body>
