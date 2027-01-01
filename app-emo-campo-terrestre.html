@@ -272,7 +272,7 @@ html body:not(#_) .mctl .mrow.acts .msel:first-child{flex:0 0 112px!important}ht
 <p class="pp pp2"><b>2. Enciende la fuente.</b> Pulsa «Encender fuente». El campo de las bobinas es al principio mucho mayor que el terrestre, y la aguja se desvía casi 90°.</p>
 <p class="pp pp2"><b>3. Baja la corriente.</b> Con «Tensión» y «Ajuste fino», bájala muy despacio hasta que <i>α</i>&nbsp;=&nbsp;80° y anota <i>I</i>. Sigue hasta 10°, de 10 en 10°. Por debajo de 0,2&nbsp;A, pulsa «Borne mA», con el que el amperímetro da más cifras. Por ese borne no pueden pasar más de 200&nbsp;mA.</p>
 <p class="pp pp2"><b>4. Calcula <sup>h</sup><i>B</i><sub>E</sub>.</b> Representa <i>K I</i> frente a tg&nbsp;<i>α</i>, ajusta una recta y obtén <sup>h</sup><i>B</i><sub>E</sub> con su error.</p>
-<p class="pp pp3">Al abrir esta parte, la fuente está apagada, y el círculo de la brújula está vertical. La aguja se inclina hacia el suelo.</p>
+<p class="pp pp3">Al abrir esta parte, la fuente está apagada, y tiene que seguir así: sin corriente en las bobinas, la aguja solo nota el campo de la Tierra. El círculo de la brújula está vertical, y la aguja se inclina hacia el suelo.</p>
 <p class="pp pp3"><b>1. Comprueba la orientación.</b> La aguja tiene que girar en el plano que va de norte a sur. Es el que quedó al poner la aguja en el cero en la parte 2, así que no cambies «Brújula».</p>
 <p class="pp pp3"><b>2. Lee el ángulo.</b> Espera a que la aguja se pare y lee <i>θ</i>, que se cuenta desde el cero del círculo.</p>
 <p class="pp pp3"><b>3. Calcula el campo terrestre.</b> Con <i>θ</i> y <sup>h</sup><i>B</i><sub>E</sub>, obtén <sup>v</sup><i>B</i><sub>E</sub> y el campo total, <i>B</i><sub>E</sub>. Compáralos con los valores esperados en Madrid.</p>
@@ -330,7 +330,7 @@ html body:not(#_) .mctl .mrow.acts .msel:first-child{flex:0 0 112px!important}ht
 <p class="pp pp2"><b>2. Switch on the source.</b> Press “Switch on source”. The field of the coils is at first much greater than the Earth’s, and the needle deviates almost 90°.</p>
 <p class="pp pp2"><b>3. Lower the current.</b> With “Voltage” and “Fine tuning”, lower it very slowly until <i>α</i>&nbsp;=&nbsp;80° and write down <i>I</i>. Carry on to 10°, in steps of 10°. Below 0.2&nbsp;A, press “mA socket”, with which the ammeter gives more digits. No more than 200&nbsp;mA can flow through that socket.</p>
 <p class="pp pp2"><b>4. Work out <sup>h</sup><i>B</i><sub>E</sub>.</b> Plot <i>K I</i> against tan&nbsp;<i>α</i>, fit a straight line and obtain <sup>h</sup><i>B</i><sub>E</sub> with its error.</p>
-<p class="pp pp3">On opening this part, the source is off, and the circle of the compass is vertical. The needle tilts towards the floor.</p>
+<p class="pp pp3">On opening this part, the source is off, and it must stay off: with no current in the coils, the needle only feels the Earth’s field. The circle of the compass is vertical, and the needle tilts towards the floor.</p>
 <p class="pp pp3"><b>1. Check the orientation.</b> The needle has to turn in the plane that runs from north to south. It is the one that was left when the needle was set to zero in part 2, so do not change “Compass”.</p>
 <p class="pp pp3"><b>2. Read the angle.</b> Wait until the needle stops and read <i>θ</i>, which is counted from the zero of the circle.</p>
 <p class="pp pp3"><b>3. Work out the Earth’s field.</b> With <i>θ</i> and <sup>h</sup><i>B</i><sub>E</sub>, obtain <sup>v</sup><i>B</i><sub>E</sub> and the total field, <i>B</i><sub>E</sub>. Compare them with the values expected in Madrid.</p>
@@ -2105,8 +2105,8 @@ function helmholtz(k,o={}){const O=apa(k),B=new Cuerpo(O.g),{R,w,t,y,e,b0,b1,bh,
 // Marco propio: el centro del círculo está sobre el origen, a y de la mesa; −z, hacia el disco. O.incl(t) lleva el círculo de horizontal (0) a vertical (π/2, con la cara graduada hacia −x); O.aguja(p): ángulo de la aguja desde el cero del lado del disco, hacia el 90 de +x. BR.pz: distancia del centro del círculo al eje del pie
 const BR={lb:.0955,ri:.0462,ro:.0620,ag:.0425,rd:.0600,ed:.0075,rk:.0305,ek:.0210,ya:.0095,pz:.1060};
 const brNeg=mat('#121315',.40,.05,{grain:.000022,gs:.018,cloud:.22,scr:.30,id:'brn'}),brBar=mat('#1b1a19',.42,.30,{grain:.000016,gs:.014,cloud:.25,scr:.30,wear:.5,wcol:'#8a8378',id:'brb'}),brVar=mat('#b9bab6',.40,.72,{brush:1,grain:.000008,gs:.012,cloud:.14,scr:.20,id:'brv'}),brPie=mat('#a3aaa4',.50,0,{grain:.000034,gs:.020,cloud:.20,scr:.30,wear:.12,wcol:'#d3d6d0',id:'brp'}),brCob=mat('#b9532c',.42,.25,{cloud:.2,id:'brc'});
-// acero pavonado: azul oscuro, casi negro, con el brillo del metal
-const brAzu=mat('#20325e',.20,.90,{id:'bra',frag:'{vec4 a=tri(vOP*60.,normalize(vON));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.030,.016,.060),smoothstep(.35,.75,a.g)*.55);roughnessFactor=clamp(roughnessFactor+(a.r-.5)*.12,.1,.5);}'}),brAce=mat('#23262c',.24,.88,{cloud:.3,scr:.3,id:'bre'});
+// la aguja: azul la mitad del norte y gris la del sur, como la de las fotos. Las dos, más claras que las barras negras, para que se vea dónde está también cuando queda entre ellas
+const brAzu=mat('#2453d6',.36,.20,{cloud:.10,scr:.12,id:'bra'}),brAce=mat('#8b9095',.36,.40,{cloud:.12,scr:.16,id:'bre'});
 function magnetometro(k,y=.2280){const O=apa(k),B=new Cuerpo(O.g),{lb,ri,ro,ag,rd,ed,rk,ek,ya,pz}=BR,zd=-lb,zk=zd+ek,zp=-pz;O.y=y;
  // pie de dos pisos, con la ranura de la varilla, una muesca abajo y su llave de apriete
  B.add(lathe([[.0250,.0012],[.0374,.0012],[.0385,.0026],[.0385,.0372],[.0376,.0382],[.0282,.0382],[.0276,.0390],[.0276,.0440],[.0200,.0440]],.0007,72,{cell:.011}),brPie,MX(0,0,zp));{const s=new THREE.Shape(),h=new THREE.Path();for(let i=0;i<56;i++){const a=i/56*2*Math.PI;s[i?'lineTo':'moveTo'](.0276*Math.cos(a),.0276*Math.sin(a))}s.closePath();rrS(h,-.0215,-.0066,.0215,.0066,.0010);s.holes.push(h);B.add(plancha(s,.0085,.0008,.008),brPie,mul(MX(0,.0435,zp),MX(0,0,0,-Math.PI/2)))}
@@ -2129,7 +2129,7 @@ function magnetometro(k,y=.2280){const O=apa(k),B=new Cuerpo(O.g),{lb,ri,ro,ag,r
  // eje, con sus dos centros de latón en las barras
  C.add(cyl(.00045,-.0042,.0042,.0001,10),M.nik);for(const q of[-1,1])C.add(lathe([[0,.0036],[.0004,.0036],[.0016,.0056],[.0016,.0121],[.0024,.0121],[.0024,.0132],[0,.0132]],.0002,18),M.bra,q>0?MX():MX(0,0,0,Math.PI));
  C.done();O.C=C;O.gir=G;
- // aguja: rombo de acero pavonado; la mitad del norte, azulada
+ // aguja: un rombo de acero
  const N=new THREE.Group();G.add(N);const A=new Cuerpo(N,{quieto:true}),me=(q,mt)=>{const f=new THREE.Shape();f.moveTo(-.0042,0);f.lineTo(0,ag);f.lineTo(.0042,0);f.closePath();const b=.00012;A.add(crease(new THREE.ExtrudeGeometry(f,{depth:.0006-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:1}).translate(0,0,b-.0003),30).rotateX(-Math.PI/2),mt,MX(0,0,0,0,q?Math.PI:0))};me(0,brAzu);me(1,brAce);
  A.add(lathe([[0,-.0014],[.0026,-.0014],[.0026,.0010],[.0016,.0022],[0,.0022]],.0003,22),M.bra);A.done();O.A=A;O.agu=N;
  O.incl=t=>{G.rotation.z=t};O.aguja=p=>{N.rotation.y=-p};
@@ -3180,7 +3180,8 @@ for(const b of[MAG.B,MAG.C,MAG.A])tag(b,'mag');KEYS.mag.grab=h=>{if(!S.part||ex!
 const HLG={u:[SRC.V.B],f:[SRC.Vf.B],l:[SRC.A.B],z:[TES.Z.B],mag:[MAG.B]};
 /* ================= lecturas: el amperímetro y, según la parte, el teslámetro o el círculo de la brújula visto de frente ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},RZ=document.createElement('div');RZ.className='rz';RZ.setAttribute('role','img');RZ.setAttribute('aria-label','El círculo graduado de la brújula, visto de frente');
-const OB={near:.0095,far:.0095,bg:new THREE.Color(dk()?'#a9afb4':'#dfe1e0')},UP=V3(),DI=V3(),RI=V3();
+// se ve solo lo que hay a la altura del círculo, la escala y la aguja: las dos barras negras quedan fuera y no tapan la lectura, tampoco cerca del cero
+const OB={near:.0045,far:.0024,bg:new THREE.Color(dk()?'#c3c8cb':'#e6e8e7')},UP=V3(),DI=V3(),RI=V3();
 const PIN=mkPin('pinL','','Lecturas de los aparatos',{cls:'lect fix lcds'}),PIC=mkPin('pinC','','El círculo graduado de la brújula, de frente',{cls:'lect fix',draw(br){if(!S.part)return;DI.set(0,-1,0).applyQuaternion(MAG.gir.getWorldQuaternion(new THREE.Quaternion()));UP.set(0,0,-1).applyQuaternion(MAG.gir.getWorldQuaternion(new THREE.Quaternion()));if(rolX>0){RI.copy(DI).cross(UP);const a=rolX*Math.PI/2;UP.multiplyScalar(Math.cos(a)).addScaledVector(RI,Math.sin(a)).normalize()}const v=AUG.visible;AUG.visible=false;drawOrtho(rectIn(RZ,br,2),MAG.cen(),DI,UP,.1310,OB);AUG.visible=v}});
 // en el móvil, el círculo ocupa el sitio del teslámetro, que en las partes 2 y 3 no se usa; en el portátil caben los dos
 const FT=repite(fig('Teslámetro, en mT',TES.L.dom('led')),TES.L),FR=fig('Círculo de la brújula',RZ);let JU=null;PIN.el.append(repite(fig('Amperímetro',A1.L.dom()),A1.L));PIC.el.append(FR);
