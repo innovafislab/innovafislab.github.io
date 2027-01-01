@@ -2475,19 +2475,23 @@ const HRR=.00029,HPS=.00060,UMA=.11; // radio del hilo y distancia entre dos vue
 function hiloT(o={}){const r=HRR,u={uPxH:{value:.001},uLg:{value:1}},m=new THREE.MeshStandardMaterial({color:lin(o.c||'#7b756c'),roughness:.68,metalness:.04,envMapIntensity:.92,transparent:!o.vuelta});m.onBeforeCompile=s=>{Object.assign(s.uniforms,u);
   s.vertexShader='uniform float uPxH,uLg;varying float vAl;varying vec2 vTw;\n'+s.vertexShader.replace('#include <project_vertex>','vTw=vec2(uv.x,uv.y*uLg);vec4 mvPosition=modelViewMatrix*vec4(transformed,1.);vAl=1.;'+(o.vuelta?'':'{float R='+r.toFixed(6)+',q=projectionMatrix[3][3]>.5?R:max(R,uPxH*-mvPosition.z);vAl=min(1.,R/q*1.15);mvPosition.xyz+=normalize(normalMatrix*normal)*(q-R);}')+'gl_Position=projectionMatrix*mvPosition;');
   s.fragmentShader='varying float vAl;varying vec2 vTw;\n'+s.fragmentShader.replace('#include <normal_fragment_maps>','{float px=max(fwidth(vTw.y),1e-7),w=clamp((.00042/px-.8)/1.4,0.,1.),q=fract(vTw.x*3.-vTw.y/.00200)*2.-1.,h=sqrt(max(0.,1.-q*q*.94));diffuseColor.rgb*=mix(1.,.40+.82*h,w);'+(o.vuelta?'float a=.5+.5*cos(6.28318*vTw.x);diffuseColor.rgb*=.26+.74*a*a;':'')+'}').replace('#include <dithering_fragment>','gl_FragColor.a*=vAl;')};m.userData.u=u;m.onBeforeRender=()=>{};HILOS.push(u);return m}
-// las vueltas del eje: una hélice de verdad que empieza en un punto fijo del eje, del lado de la rueda, y crece hacia fuera. lado: −1 o 1; x0: dónde empieza (m); n: vueltas que caben. pon(v, s): vueltas que hay enrolladas y hacia qué lado (1 o −1). Origen de los ángulos: hacia +z
-function vueltasM(par,r,lado,x0,n,mt){const q=18,k=5,m=Math.ceil(n*q)+1,R=r+HRR,P=new Float32Array(3*m*(k+1)),N=new Float32Array(3*m*(k+1)),U=new Float32Array(2*m*(k+1)),I=[],J=[],K=[],t=HPS/(2*Math.PI),l=Math.hypot(t,R);
+// las vueltas del eje: una hélice de verdad que empieza donde va atado el hilo, cerca de la punta del eje, y crece hacia la rueda. lado: −1 o 1; x0: dónde está atado (m); n: vueltas que caben. pon(v, s): vueltas que hay enrolladas y hacia qué lado (1 o −1). Origen de los ángulos: hacia +z
+function vueltasM(par,r,lado,x0,n,mt){const q=18,k=5,m=Math.ceil(n*q)+1,R=r+HRR,P=new Float32Array(3*m*(k+1)),N=new Float32Array(3*m*(k+1)),U=new Float32Array(2*m*(k+1)),I=[],J=[],K=[],t=-HPS/(2*Math.PI),l=Math.hypot(t,R);
  for(let i=0;i<m;i++){const a=i/q*2*Math.PI,s=Math.sin(a),c=Math.cos(a),x=lado*(x0+t*a),T=[lado*t/l,R*c/l,-R*s/l],n0=[0,s,c],b=[T[1]*n0[2]-T[2]*n0[1],T[2]*n0[0]-T[0]*n0[2],T[0]*n0[1]-T[1]*n0[0]];for(let j=0;j<=k;j++){const f=j/k*2*Math.PI,C=Math.cos(f),D=Math.sin(f),o=i*(k+1)+j;for(let e=0;e<3;e++){const w=C*n0[e]+D*b[e];N[3*o+e]=w;P[3*o+e]=[x,R*s,R*c][e]+HRR*w}U[2*o]=j/k;U[2*o+1]=a*l}}
  for(let i=0;i<m-1;i++)for(let j=0;j<k;j++){const a=i*(k+1)+j,b=a+1,c=a+k+1,d=c+1;I.push(a,b,c,b,d,c)}
  // de lejos: la mitad de anillos y tres lados; de muy lejos, un manguito liso, por el lado de fuera del hilo, con el color medio de las vueltas (uv.x = UMA). Sus caras miran hacia fuera a los dos lados de la rueda: hasta el 27 dic 2026 las de un lado miraban hacia dentro, y el hilo enrollado desaparecía al alejarse
  for(let i=0;i+2<m;i+=2)for(const [j0,j1] of[[0,1],[1,k-1],[k-1,k]]){const a=i*(k+1)+j0,b=i*(k+1)+j1,c=(i+2)*(k+1)+j0,d=(i+2)*(k+1)+j1;J.push(a,b,c,b,d,c)}
  const M0=m*(k+1),W=A=>{const z=A.length/M0,o=new Float32Array(A.length+z*m);o.set(A);for(let i=0;i<m;i++)for(let e=0;e<z;e++)o[A.length+z*i+e]=A[z*i*(k+1)+e];return o},P2=W(P),N2=W(N),U2=W(U);for(let i=0;i<m;i++)U2[2*(M0+i)]=UMA;
- for(let i=0;i+q+1<m;i++){const a=M0+i,b=a+1,c=a+q,d=c+1;if(lado>0)K.push(a,c,b,b,c,d);else K.push(a,b,c,b,d,c)}
+ for(let i=0;i+q+1<m;i++){const a=M0+i,b=a+1,c=a+q,d=c+1;if(lado<0)K.push(a,c,b,b,c,d);else K.push(a,b,c,b,d,c)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P2,3));g.setAttribute('normal',new THREE.BufferAttribute(N2,3));g.setAttribute('uv',new THREE.BufferAttribute(U2,2));g.setIndex(new THREE.BufferAttribute(new Uint32Array([...I,...J,...K]),1));g.computeBoundingSphere();
  const L=[[0,I.length,6*k*q],[I.length,J.length,9*q],[I.length+J.length,K.length,6*q]],me=new THREE.Mesh(g,mt),w=V3();let v=n;par.add(me);
  // cuántas vueltas se dibujan y con cuánto detalle, según lo que mide un píxel en cada vista
  me.onBeforeRender=(R_,s,cam)=>{let p=LODV.o;if(!cam.isOrthographicCamera)p=w.setFromMatrixPosition(me.matrixWorld).distanceTo(cam.position)*LODV.a;const e=L[p<.00022?0:p<.00042?1:2];let c=Math.round(v*e[2]/3)*3;if(e===L[2])c=Math.round((v-1)*e[2]/6)*6;g.setDrawRange(e[0],Math.max(0,Math.min(e[1],c)))};
  return {m:me,pon(x,s=1){v=Math.max(0,x);me.visible=v>.02;me.scale.y=s}}}
+
+// donde va atado: el hilo cruza el eje por un agujero y asoma por el otro lado, con un nudo que no lo deja salir. par: lo que gira con las vueltas
+function ataM(par,r,lado,x0){const a=new THREE.Mesh(new THREE.CylinderGeometry(.00052,.00052,.0008,14).rotateX(Math.PI/2),ataM.a??=new THREE.MeshBasicMaterial({color:lin('#15110d')})),n=new THREE.Mesh(nudoG(.00050,.00026),ataM.n??=new THREE.MeshStandardMaterial({color:lin('#756f66'),roughness:.7,envMapIntensity:.9}));
+ a.position.set(lado*x0,0,r-.00037);n.position.set(lado*(x0+.0002),0,-r-.00036);par.add(a,n)}
 
 /* ----- base en A con seis agujeros, tres pies de goma y sus palomillas ----- */
 // Medida en la foto. Origen: el punto medio entre las dos varillas de delante, en la mesa; z, hacia delante. BA: distancia entre las dos varillas de delante, de ahí a la de atrás, los agujeros intermedios (uno en cada pata y otro en el travesaño) y la altura de la cara de arriba
@@ -3115,24 +3119,24 @@ abierto({az:90,mu:'.498,.463,.398',tab:[.0785,.1435,.2360],ve:.75});acero('#a6a7
 mesaSuave();
 /* ================= dónde va cada cosa ================= */
 // MO: todo el montaje, algo girado sobre la mesa: la rueda se ve entre las dos varillas, casi de canto, con el eje a lo ancho, sus dos topes y los dos hilos a la vista. En él, la barra y el eje de la rueda van según x, la rueda baja en z = 0 y lo de atrás queda en z < 0
-const BET=.20,MOX=.010,MOZ=.108,MO=new THREE.Group();MO.position.set(MOX,0,MOZ);MO.rotation.y=BET;SC.add(MO);
-const r=HP.r,YS=.8600,TOP=.9850,LMAX=.6600,ZT=r+HRR,ZB=.0028,ZV=ZB-NLZ,XR=.1621,XL=XR-2*BA.l,XM=(XL+XR)/2; // YS: altura del eje arriba del todo; TOP: altura de la barra; LMAX: hilo que se enrolla; ZT: del eje a su hilo; ZB, ZV: la barra y las varillas
+const BET=.20,MOX=.0311,MOZ=.1037,MO=new THREE.Group();MO.position.set(MOX,0,MOZ);MO.rotation.y=BET;SC.add(MO);
+const r=HP.r,YS=.8600,TOP=.9850,LMAX=.6600,ZT=r+HRR,ZB=.0028,ZV=ZB-NLZ,XR=.1406,XL=XR-2*BA.l,XM=(XL+XR)/2,XA=.0605,XN=.0395; // YS: altura del eje arriba del todo; TOP: altura de la barra; LMAX: hilo que se enrolla; ZT: del eje a su hilo; ZB, ZV: la barra y las varillas; XA, XN: dónde va atado cada hilo, en el eje, a 5,5 mm de la punta, y en la barra, algo más juntos, para que se enrolle hacia la rueda
 /* ================= soporte: base en A, dos varillas y la barra con sus nueces ================= */
 const SOP=new Body(MO);baseA(SOP,MX(XM,0,ZV));varilla(SOP,XL,ZV,.0290,1.0050,.0060);varilla(SOP,XR,ZV,.0290,1.0050,.0060);SOP.done();
 const BAR=new Body(MO);BAR.add(lathe([[0,XL-.0420],[.0050,XL-.0420],[.0050,XR+.0400],[0,XR+.0400]],.0009,30,{cell:.02}),MP.cro,MX(0,TOP,ZB,0,0,-Math.PI/2));
-nuezL(BAR,MX(XL,TOP,ZV),{a:.45,b:.35,c:2.7,d:.9});nuezL(BAR,MX(XR,TOP,ZV),{a:-.5,b:.45,c:.5,d:-1.0});AYZ.pon('ten');tensorM(BAR,MX(.0450,TOP,ZB));AYZ.pon('');
-const HIV=hiloT({vuelta:1}),HI1=hiloT(),HI2=hiloT();lazoM(BAR,MX(-.0450,TOP,ZB),.0050,MF.hir);BAR.done();
+nuezL(BAR,MX(XL,TOP,ZV),{a:.45,b:.35,c:2.7,d:.9});nuezL(BAR,MX(XR,TOP,ZV),{a:-.5,b:.45,c:.5,d:-1.0});AYZ.pon('ten');tensorM(BAR,MX(XN,TOP,ZB));AYZ.pon('');
+const HIV=hiloT({vuelta:1}),HI1=hiloT(),HI2=hiloT();lazoM(BAR,MX(-XN,TOP,ZB),.0050,MF.hir);BAR.done();
 /* ================= la regla y sus dos cursores ================= */
 // El cero, a 10 mm de la base: el eje, arriba, queda a la altura de los 800 mm. El cursor de abajo baja con la puerta
-const RX=.1195,RZ=-.1360,YR0=.0600,REA=reglaA(MO,RX,YR0,RZ),REG=new Body(MO);pieRegla(REG,MX(RX,YR0,RZ),BA.h-YR0,XM+BA.mx-RX,ZV-BA.mz-RZ);cursorA(REG,MX(RX,YS,RZ));REG.done();
+const RX=.0980,RZ=-.1360,YR0=.0600,REA=reglaA(MO,RX,YR0,RZ),REG=new Body(MO);pieRegla(REG,MX(RX,YR0,RZ),BA.h-YR0,XM+BA.mx-RX,ZV-BA.mz-RZ);cursorA(REG,MX(RX,YS,RZ));REG.done();
 const CU2=new THREE.Group();MO.add(CU2);const CUB=new Body(CU2);cursorA(CUB,MX(RX,0,RZ),true);CUB.done();
 /* ================= la rueda y su hilo ================= */
 // W baja con el eje; WR gira con la rueda; WH, las vueltas de hilo, que giran con el eje
 const W=new THREE.Group(),WR=new THREE.Group(),WH=new THREE.Group();MO.add(W);W.add(WR);W.add(WH);const RUB=luzRueda(somRueda(ruedaM(WR,r),r));
-const NVT=LMAX/(2*Math.PI*r),NVE=Math.ceil(NVT),XIN=.0450-NVE*HPS,VUE=[-1,1].map(s=>vueltasM(WH,r,s,XIN,NVE,HIV)),HL1=hiloL(MO,HI1,HRR),HL2=hiloL(MO,HI2,HRR);
+const NVT=LMAX/(2*Math.PI*r),NVE=Math.ceil(NVT),VUE=[-1,1].map(s=>{ataM(WH,r,s,XA);return vueltasM(WH,r,s,XA,NVE,HIV)}),HL1=hiloL(MO,HI1,HRR),HL2=hiloL(MO,HI2,HRR);
 /* ================= la puerta fotoeléctrica, tumbada, con su varilla y su nuez ================= */
-// PUE se corre por la varilla de la derecha. El haz va según z y cruza el eje entre el hilo y el tope. La cara de la pantalla mira hacia arriba
-const XH=.0560,PUE=new THREE.Group();MO.add(PUE);const SX=XH+.0856,SZ=ZV+Math.sqrt(NLP*NLP-(XR-SX)**2),ZP=SZ+.0030,LED=ledDisp(),PB=new Body(PUE),MP_=mul(MX(XH,0,ZP),new THREE.Matrix4().makeBasis(V3(0,0,-1),V3(-1,0,0),V3(0,1,0)));
+// PUE se corre por la varilla de la derecha. El haz va según z y cruza el eje entre la rueda y el hilo, que arriba del todo llega a 35 mm del centro. La cara de la pantalla mira hacia arriba
+const XH=.0345,PUE=new THREE.Group();MO.add(PUE);const SX=XH+.0856,SZ=ZV+Math.sqrt(NLP*NLP-(XR-SX)**2),ZP=SZ+.0030,LED=ledDisp(),PB=new Body(PUE),MP_=mul(MX(XH,0,ZP),new THREE.Matrix4().makeBasis(V3(0,0,-1),V3(-1,0,0),V3(0,1,0)));
 const PVG=puertaV(PUE,PB,LED,MP_,{k:'pue'});PVG.modo(1);PB.push(MP_);clavR(PB,pfSock(PFS.mas),M.red);clavR(PB,pfSock(PFS.men),M.pla);PB.pop();
 varilla(PB,SX,SZ,.0121,.0760,.0050);PB.add(ring(.0051,.0072,.0124,.0130,.0002,34),M.blk2,MX(SX,0,SZ));nuezLP(PB,[XR,ZV],[SX,SZ],.0480,{a:.5,b:.4,c:.35,d:.8});PB.done();
 /* ================= el cronómetro y el calibre, en la mesa ================= */
@@ -3146,7 +3150,7 @@ const PMA=MANO_MAX,MIZ=mano(MO,PMA,1),MDE=mano(MO,PMA);aparta([MIZ,true],[MDE]);
 // lo que se mueve: su luz y su sombra se calculan en cada fotograma
 movil(PUE,CU2,WR,CAL,MIZ.g,MDE.g,...CRO.t.map(q=>q.g),...ALI.todo);
 // la rueda y las manos se mueven juntas, por esta zona: así su luz está preparada desde antes de empezar y no hay que rehacer nada a mitad de camino (fis_luz.js)
-BAKE.grupo=new Set([RUB,MIZ.B,MDE.B]);MIZ.B.turno=0;MDE.B.turno=1;BAKE.zona={c:V3(-.04,.50,.25),r:.69}; // la esfera que las contiene en todo momento, con los antebrazos
+BAKE.grupo=new Set([RUB,MIZ.B,MDE.B]);MIZ.B.turno=0;MDE.B.turno=1;BAKE.zona={c:V3(-.02,.50,.246),r:.69}; // la esfera que las contiene en todo momento, con los antebrazos
 
 /* ================= cámara ================= */
 const PM=()=>matchMedia('(max-width:820px),(max-height:520px)').matches;
@@ -3563,8 +3567,8 @@ const GR=9.80,ACE=GR/(1+HP.Iz/(HP.m*r*r)),FI=2*r,SMIN=.10,SMAX=.55,LAB={c:COD.c|
 const DELAB=new URLSearchParams(location.search).get('lab'),MEC=DELAB==='mecanica',TRES=MEC||DELAB==='faioi';
 // p: parte (0, tiempo; 1, velocidad); s: distancia del deslizador (m); r: 1, suelta; pa: parada; l: cámara lenta
 const initState=()=>({p:MEC?1:0,s:.40,r:0,pa:0,l:0,m:0});let S=initState();
-// f: 0, las dos manos la sujetan arriba; 1, suelta; 2, las manos la enrollan; 3, van a cogerla. s: por dónde va la puerta (sigue al deslizador); d, v: lo que ha bajado el eje y su velocidad; t: tiempo; nb: rebotes; ld: por qué lado del eje estaba enrollado el hilo al soltarla (0, por delante; 1, por detrás); rot: giro; ta: ángulo de la media vuelta de abajo (−1, no está en ella), con su velocidad, la de llegada y dónde acaba; pr: 1, aún no ha llegado abajo; tc: lo que marca el cronómetro; ma: si está en marcha; dt: lo que marca la puerta; re: se han tocado los mandos de la puerta; co: el eje corta el haz; mv, mk, mq, mt: las manos: cuánto se ven, cuánto cierran los dedos, a qué distancia están de los topes (m) y por qué vuelta van los dedos; kg: qué parte del giro de verdad se ve mientras la enrollan
-const D={f:0,s:.40,d:0,v:0,t:0,nb:0,ld:0,rot:0,ta:-1,tw:0,tv:0,te:0,pr:1,tc:0,ec:0,ma:0,med:0,dt:0,u:0,d0:0,r0:0,a0:-1,vs:0,h:0,re:0,co:false,mv:1,mk:1,mq:0,mt:0,kg:1},LENTO=.2;
+// f: 0, las dos manos la sujetan arriba; 1, suelta; 2, las manos la enrollan; 3, van a cogerla. s: por dónde va la puerta (sigue al deslizador); d, v: lo que ha bajado el eje y su velocidad; t: tiempo; nb: rebotes; ld: por qué lado del eje estaba enrollado el hilo al soltarla (0, por delante; 1, por detrás); rot: giro; ta: ángulo de la media vuelta de abajo (−1, no está en ella), con su velocidad, la de llegada y dónde acaba; pr: 1, aún no ha llegado abajo; tc: lo que marca el cronómetro; ma: si está en marcha; dt: lo que marca la puerta; re: se han tocado los mandos de la puerta; co: el eje corta el haz; mv, mk, mq, mt: las manos: cuánto se ven, cuánto cierran los dedos, a qué distancia están de los topes (m) y por qué vuelta van los dedos; kg: qué parte del giro de verdad se ve mientras la enrollan; oy, oz: el vaivén: lo que gira el eje en horizontal (rad) y lo que se va hacia delante (m), con sus velocidades, py y pz
+const D={f:0,s:.40,d:0,v:0,t:0,nb:0,ld:0,rot:0,ta:-1,tw:0,tv:0,te:0,pr:1,tc:0,ec:0,ma:0,med:0,dt:0,u:0,d0:0,r0:0,a0:-1,vs:0,h:0,re:0,co:false,mv:1,mk:1,mq:0,mt:0,kg:1,oy:0,oz:0,py:0,pz:0},LENTO=.2;
 // Los mandos de la puerta y del cronómetro. Sin tocarlos, marcan lo que mide la práctica (D.ec: el adelanto o el retraso con el que se pone en marcha y se para el cronómetro en esta caída); al tocarlos, la puerta mide lo que pase a partir de entonces, en el modo que tenga su conmutador, y el cronómetro lo lleva quien lo pulsa. Al volver a empezar, todo vuelve a estar como lo pide la práctica
 const GA=contador('pf',1),CR=cronoV(CRO,'cr',()=>[D.ma?Math.max(0,D.tc+D.ec):D.tc,!!D.ma]),libres=()=>{GA.nuevo();CR.libre();D.re=0};
 function aCero(){TEC.toca(PVG.t);SNM.tecla();D.re=1;GA.cero();sig()}
@@ -3572,12 +3576,19 @@ function modoP(i=(GA.e.m+1)%PVG.n){SNM.tecla();D.re=1;GA.modo(i);sig()}
 const quieto=()=>D.f===0&&D.s===S.s;
 // por qué lado del eje se enrolla ahora el hilo: 1, por delante; −1, por detrás. Cambia cada vez que la rueda llega abajo, porque sigue girando en el mismo sentido
 const LADO=()=>(D.nb+D.ld)%2?-1:1;
+// El vaivén. Por bien montada que esté, los dos topes no se sueltan a la vez, y la rueda baja meciéndose un poco: el eje gira en horizontal, atrás y adelante, colgado de sus dos hilos, y toda ella va y viene unas décimas. Cuanto más largos son los hilos, más despacio; se va apagando, y el tirón de abajo lo aviva. Es solo lo que se ve: los tiempos y las velocidades no cambian
+// mece(k): un empujón; VBI: lo que vuelve el eje a su sitio, por metro de hilo (1/s²), g por las distancias entre los hilos, arriba y abajo, y entre el cuadrado del radio de giro
+const VBI=GR*XN*.0505/(.5*HP.Iz/HP.m+.00012),LHI=()=>TOP-YS+D.d,mece=k=>{const q=a=>(Math.random()<.5?-1:1)*a*(.7+.5*Math.random())*k,L=LHI();D.py=cl(D.py+q(.026)*Math.sqrt(VBI/L),-.045*Math.sqrt(VBI/L),.045*Math.sqrt(VBI/L));D.pz=cl(D.pz+q(.0011)*Math.sqrt(GR/L),-.002*Math.sqrt(GR/L),.002*Math.sqrt(GR/L))};
+function vaiven(dt){if(D.f!==1&&D.f!==3){if(!D.oy&&!D.oz)return false;const k=Math.exp(-dt/.03);D.oy*=k;D.oz*=k;D.py=D.pz=0;if(Math.abs(D.oy)<1e-4&&Math.abs(D.oz)<1e-5)D.oy=D.oz=0;return true}
+ // las manos, al cogerla, lo paran
+ const L=LHI(),c=.16+(D.f===3?60*D.mk:0),n=Math.max(1,Math.ceil(dt/.008)),h=dt/n;for(let i=0;i<n;i++){D.py-=(VBI/L*D.oy+c*D.py)*h;D.oy+=D.py*h;D.pz-=(GR/L*D.oz+c*D.pz)*h;D.oz+=D.pz*h}
+ if(D.ta>=0&&D.ta>=D.te&&Math.abs(D.oy)+Math.abs(D.py)/5<.0012&&Math.abs(D.oz)+Math.abs(D.pz)/4<.00008){D.oy=D.oz=D.py=D.pz=0;return false}return true}
 function cae(dt){const n=10,h=dt/n;if(D.ma)D.tc+=dt;for(let i=0;i<n;i++){
   if(D.ta>=0){D.t+=h;if(D.ta<D.te){const g=LADO(),da=Math.min(D.tw*h,D.te-D.ta);D.ta+=da;D.rot-=g*da;D.d=LMAX+r*Math.sin(D.ta);if(D.ta>=D.te&&D.te>=Math.PI){D.ta=-1;D.nb++;D.d=LMAX;D.v=-.9*D.tv}}continue}
   D.v+=ACE*h;const a=D.d,g=LADO();D.d+=D.v*h;D.t+=h;
   // el eje corta el haz: se para el cronómetro y la puerta mide lo que tarda en cruzarlo
   if(D.pr&&!D.med&&D.d>=S.s){const T=Math.sqrt(2*S.s/ACE);D.med=1;D.dt=Math.round((FI/(ACE*T)+gauss(.0002))*1000)/1000;D.ma=0;D.tc=Math.round(Math.max(0,T+D.ec)*100)/100}
-  if(D.d>=LMAX&&D.v>0){D.rot-=g*(LMAX-a)/r;D.d=LMAX;D.pr=0;D.ta=0;D.tw=D.v/r;D.tv=D.v;D.te=D.v<.012?Math.PI/2:Math.PI;D.v=0;continue}
+  if(D.d>=LMAX&&D.v>0){D.rot-=g*(LMAX-a)/r;D.d=LMAX;D.pr=0;D.ta=0;D.tw=D.v/r;D.tv=D.v;D.te=D.v<.012?Math.PI/2:Math.PI;mece(.8*D.v/Math.sqrt(2*ACE*LMAX));D.v=0;continue}
   if(!D.pr&&D.v>0&&D.d<.02){D.d=.02;D.v=0}D.rot-=g*(D.d-a)/r;
   if(D.re){const c=Math.abs(D.d-S.s)<r;if(c!==D.co){D.co=c;if(c)GA.corta();else{GA.abre();if(GA.e.m===1&&GA.e.f&&Math.abs(D.v)>.01)GA.fin(Math.round((FI/Math.abs(D.v)+gauss(.0002))*1000)/1000)}}GA.paso(h)}}}
 const TVU=[.70,1.50]; // lo que se tarda en volver a enrollar el hilo (s): algo fijo y, además, según lo que haya bajado
@@ -3593,19 +3604,22 @@ function paso(dt){if(dt<=0)return true;let mv=false;D.vs=0;
  if(D.s!==S.s){const d=S.s-D.s,q=Math.sign(d)*Math.min(Math.abs(d),Math.max(.0006,Math.min(1.4*dt,Math.abs(d)*(1-Math.exp(-16*dt)))));D.s=Math.abs(d)<=.0006?S.s:D.s+q;D.vs=q/dt;mv=true}
  if(manos(dt))mv=true;
  // las manos la alcanzan mientras aún se mueve, y la enrollan
- if(D.f===3){cae(dt);mv=true;if(D.mk>=1&&D.mq<=0)enrolla()}
+ if(D.f===3){cae(dt);vaiven(dt);mv=true;if(D.mk>=1&&D.mq<=0)enrolla()}
  else if(D.f===2){D.u=Math.min(1,D.u+dt/(TVU[0]+TVU[1]*D.d0/LMAX));D.mt+=dt*2.5*Math.min(1,.25+D.u/RAM,.25+(1-D.u)/RAM);const e=eT(D.u);D.d=D.d0*(1-e);D.rot=-LADO()*D.kg*D.d/r+D.r0*(1-e);mv=true;if(D.u>=1){D.f=0;D.d=0;D.rot=0;D.r0=0;D.a0=-1}}
  // suelta: espera a que la puerta esté en su sitio y a que los dedos se abran
- else if(D.f===0&&S.r&&D.s===S.s){mv=true;if(D.mk<.35||D.mv<.05){D.f=1;D.d=D.v=D.t=D.rot=D.nb=0;D.ta=-1;D.pr=1;D.med=0;D.tc=0;D.ec=gauss(.012);D.ma=1;D.dt=0}}
+ else if(D.f===0&&S.r&&D.s===S.s){mv=true;if(D.mk<.35||D.mv<.05){D.f=1;D.d=D.v=D.t=D.rot=D.nb=0;D.ta=-1;D.pr=1;D.med=0;D.tc=0;D.ec=gauss(.012);D.ma=1;D.dt=0;D.oy=D.oz=D.py=D.pz=0;mece(1)}}
  if(TEC.paso(dt))mv=true;if(!S.pa&&CR.paso(dt*(S.l&&D.f===1?LENTO:1)))mv=true;
- if(D.f===1&&!S.pa){const h=dt*(S.l?LENTO:1);cae(h);if(!(D.ta>=0&&D.ta>=D.te))mv=true}
+ if(D.f===1&&!S.pa){const h=dt*(S.l?LENTO:1);cae(h);if(vaiven(h)||!(D.ta>=0&&D.ta>=D.te))mv=true}else if(D.f!==1&&D.f!==3&&vaiven(dt))mv=true;
  if(CM.paso(dt))mv=true;
  wSync();return mv}
 /* ================= todo en su sitio ================= */
 const P1=V3(),P2=V3();
-function wSync(){const y=YS-D.d,ne=Math.min(NVT,Math.max(0,LMAX-D.d)/(2*Math.PI*r)),lado=LADO(),a1=lado>0?0:Math.PI,a=D.ta>=0?(lado>0?D.ta:Math.PI-D.ta):D.f===2&&D.a0>=0?a1+(D.a0-a1)*(1-Math.min(1,D.u*9)):a1,xb=XIN+ne*HPS;HILOS.pon();
- W.position.y=y;WR.rotation.x=D.rot;WH.rotation.x=lado>0?2*Math.PI*ne:-Math.PI-2*Math.PI*ne;for(const v of VUE)v.pon(ne,lado);
- P2.set(-xb,y+ZT*Math.sin(a),ZT*Math.cos(a));HL1.pon(P1.set(-.0450,TOP-.0061,ZB),P2);HI1.userData.u.uLg.value=P1.distanceTo(P2);P2.x=xb;HL2.pon(P1.set(.0450,TOP-TNS,ZB),P2);HI2.userData.u.uLg.value=P1.distanceTo(P2);
+// un punto de la rueda, en el montaje: x, a lo largo del eje; y, z, desde él
+const deW=(v,x,y,z)=>{const c=Math.cos(D.oy),s=Math.sin(D.oy);return v.set(x*c+z*s,W.position.y+y,D.oz+z*c-x*s)};
+function wSync(){const y=YS-D.d,ne=Math.min(NVT,Math.max(0,LMAX-D.d)/(2*Math.PI*r)),lado=LADO(),a1=lado>0?0:Math.PI,a=D.ta>=0?(lado>0?D.ta:Math.PI-D.ta):D.f===2&&D.a0>=0?a1+(D.a0-a1)*(1-Math.min(1,D.u*9)):a1,xb=XA-ne*HPS,ys=ZT*Math.sin(a),zs=ZT*Math.cos(a);HILOS.pon();
+ // las vueltas giran con el eje, y la última queda justo donde el hilo lo deja, en el ángulo a
+ W.position.set(0,y,D.oz);W.rotation.y=D.oy;WR.rotation.x=D.rot;WH.rotation.x=lado*2*Math.PI*ne-a;for(const v of VUE)v.pon(ne,lado);
+ HL1.pon(P1.set(-XN,TOP-.0061,ZB),deW(P2,-xb,ys,zs));HI1.userData.u.uLg.value=P1.distanceTo(P2);HL2.pon(P1.set(XN,TOP-TNS,ZB),deW(P2,xb,ys,zs));HI2.userData.u.uLg.value=P1.distanceTo(P2);
  VUE.ne=ne;VUE.z=ZT*Math.cos(a);
  const yp=YS-D.s;if(PUE._y!==yp||PUE._t!==TALL){PUE._y=yp;PUE._t=TALL;PUE.position.y=yp;CU2.position.y=yp;MO.updateMatrixWorld(true);ALI.pon(mul(PUE.matrixWorld,MP_))}
  ponManos();PVG.modo(GA.e.m);LED.set(D.re?GA.txt:D.dt.toFixed(3));CHR.set(CR.txt);haz();if(AUGON)augStep()}
@@ -3626,7 +3640,7 @@ function medir(){if(S.r)sube();S.m=S.m?0:1;if(S.m)USO.ev('regla');sig()}
 function pausa(){if(!S.r)return;S.pa=S.pa?0:1;sig()}
 function lenta(){S.l=S.l?0:1;USO.ev('lenta');sig()}
 function setP(i){if(i===S.p)return;S.p=i;sube();USO.ev('parte-'+(i+1));sig()}
-function applyState(){Object.assign(D,{f:0,s:S.s,d:0,v:0,t:0,nb:0,ld:0,rot:0,ta:-1,pr:1,tc:0,ec:0,ma:0,med:0,dt:0,u:0,d0:0,r0:0,a0:-1,mv:1,mk:1,mq:0,mt:0,kg:1});libres();S.r=0;S.pa=0;PUE._y=null;wSync();invalidate()}
+function applyState(){Object.assign(D,{f:0,s:S.s,d:0,v:0,t:0,nb:0,ld:0,rot:0,ta:-1,pr:1,tc:0,ec:0,ma:0,med:0,dt:0,u:0,d0:0,r0:0,a0:-1,mv:1,mk:1,mq:0,mt:0,kg:1,oy:0,oz:0,py:0,pz:0});libres();S.r=0;S.pa=0;PUE._y=null;wSync();invalidate()}
 function reinicio(){const p=S.p;S=initState();S.p=p;applyState();mcSync()}
 // los enlaces de la lista de prácticas abren cada parte: #parte1 y #parte2
 const parteH=()=>{const m=/^#parte([12])$/.exec(location.hash);return m?+m[1]-1:-1};
@@ -3639,26 +3653,26 @@ const VW={S:[.80,.29],T:[.80,.29],P:[.80,.29]},CRA=.66; // CRA: hacia dónde mir
 function layout(){const t=TALL;CRG.position.set(t?.296:.342,0,t?-.126:-.050);CRG.rotation.y=CRA;CAL_T.rotation.set(-Math.PI/2,0,0);CAL_T.rotation.z=t?.06:-.16;CAL_T.position.set(t?.005:-.330,.0004,t?.128:.075);box.classList.toggle('alto',t);{const p=PINS.find(p=>p.el.id==='pinN');if(p){p.zone=t?false:undefined;if(t)p.el.classList.remove('col','dos')}}PUE._y=null;CM.sync();wSync()}
 // de cerca, el aparato queda en medio del hueco que dejan los recuadros, que van en una columna a la derecha. v: [punto al que se mira, distancia, giro, elevación]
 const alLado=v=>{const b=box.getBoundingClientRect(),p=PIN.el.getBoundingClientRect(),x=p.left-b.left;if(p.width<20||x<b.width*.5||p.height<b.height*.4)return v;const s=(b.width-x)*v[1]*Math.tan(CAM.fov*Math.PI/360)/b.height;v[0].x+=Math.cos(v[2])*s;v[0].z-=Math.sin(v[2])*s;return v};
-const KEYS={pue:{mar:1,grab:porGesto({v(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.s;return {move(){const q=planePt(n,h.point);if(q)setS(l0-(q.y-y0))}}}}),dbl:()=>alLado([PUE.localToWorld(V3(.090,.010,-.002)),.46,.62,.50])},rue:{tap:soltar,des:1,dbl:()=>alLado([W.getWorldPosition(V3()),.36,.74,.20])},sop:{dbl:()=>alLado([MO.localToWorld(V3(XM,TOP-.01,ZB)),.44,.62,.10])},chr:{dbl:()=>alLado([CRG.position.clone().add(V3(0,.010,0)),.24,CRA,1.0])}};
+const KEYS={pue:{mar:1,grab:porGesto({v(h){const n=V3(Math.sin(az),0,Math.cos(az)),p=planePt(n,h.point);if(!p)return null;const y0=p.y,l0=S.s;return {move(){const q=planePt(n,h.point);if(q)setS(l0-(q.y-y0))}}}}),dbl:()=>alLado([PUE.localToWorld(V3(XH+.034,.010,-.002)),.46,.62,.50])},rue:{tap:soltar,des:1,dbl:()=>alLado([W.getWorldPosition(V3()),.36,.74,.20])},sop:{dbl:()=>alLado([MO.localToWorld(V3(XM,TOP-.01,ZB)),.44,.62,.10])},chr:{dbl:()=>alLado([CRG.position.clone().add(V3(0,.010,0)),.24,CRA,1.0])}};
 for(const k of['pfr','pfm']){teclaV(k,k==='pfr'?aCero:modoP,'pue');KEYS[k].grab=KEYS.pue.grab}Object.assign(KEYS.pfm,puertaK(PVG,PUE,MP_,()=>GA.e.m,modoP,KEYS.pue.grab));for(let i=0;i<3;i++)teclaV('cr'+i,()=>CR.toca(i),'chr');
 tag(PB,'pue');tag(CUB,'pue');tag(RUB,'rue');tag(BAR,'sop');
 const HLG={pue:[PB,CUB],rue:[RUB]};
 // el encuadre es el mismo con cualquier distancia: cuenta con la puerta en los dos extremos, con los brazos de quien la sujeta y, salvo en el móvil en vertical, con el cronómetro y el calibre: ahí quedan debajo de los recuadros, y contar con ellos achicaba el montaje
 for(const g of[PUE,CU2,W,CAL_T,CRG])g.userData.noFit=true;
-DESK.more=()=>{const o=[],q=(x,y,z)=>o.push(MO.localToWorld(V3(x,y,z)));for(const s of[-.087,.083])for(const x of[.044,.152])q(x,YS-SMIN,s),q(x,YS-SMAX,s);q(-.0755,YS,0);q(.0755,YS,0);for(const z of[-.066,.066])q(0,YS,z);for(const s of[-1,1])q(s*.200,.655,.165),q(s*.165,.625,.190);if(!TALL){const p=CRG.position,t=CAL_T.position;for(const x of[-.045,.070])for(const z of[-.045,.060])o.push(V3(p.x+x*Math.cos(CRA)+z*Math.sin(CRA),.012,p.z-x*Math.sin(CRA)+z*Math.cos(CRA)));for(const x of[-.055,.055])o.push(V3(t.x+x,.006,t.z))}return o};
+DESK.more=()=>{const o=[],q=(x,y,z)=>o.push(MO.localToWorld(V3(x,y,z)));for(const s of[-.087,.083])for(const x of[XH-.012,XH+.096])q(x,YS-SMIN,s),q(x,YS-SMAX,s);q(-.0755,YS,0);q(.0755,YS,0);for(const z of[-.066,.066])q(0,YS,z);for(const s of[-1,1])q(s*.200,.655,.165),q(s*.165,.625,.190);if(!TALL){const p=CRG.position,t=CAL_T.position;for(const x of[-.045,.070])for(const z of[-.045,.060])o.push(V3(p.x+x*Math.cos(CRA)+z*Math.sin(CRA),.012,p.z-x*Math.sin(CRA)+z*Math.cos(CRA)));for(const x of[-.055,.055])o.push(V3(t.x+x,.006,t.z))}return o};
 
 // lo que se dibuja encima sin ser una pieza: ni da sombra ni se refleja en la mesa
 const capa=(par,g,m,o)=>{const q=new THREE.Mesh(g,m);q.renderOrder=o;q.frustumCulled=false;q.raycast=()=>{};par.add(q);return q};
 /* ================= el haz de la puerta (vista añadida: en el laboratorio no se ve) ================= */
 // Cuando el eje de la rueda lo corta, no llega al otro brazo
 const HAZ=new THREE.Group();HAZ.visible=false;HAZ.userData.noFit=true;PUE.add(HAZ);const HZ=(()=>{const g=new THREE.CylinderGeometry(1,1,1,10,1,true).translate(0,.5,0).rotateX(-Math.PI/2),k=(c,o,n)=>capa(HAZ,g,new THREE.MeshBasicMaterial({color:lin(c),toneMapped:false,transparent:true,opacity:o,depthWrite:false}),n),a=k('#ff3a24',.95,10),b=k('#ff5a3c',.22,9);for(const q of[a,b])q.position.set(XH,0,ZP+.0338);return [a,b]})();
-function haz(){const y=W.position.y-PUE.position.y,q=r*r-y*y,x=q>0?ZP+.0338-Math.sqrt(q):.0676;HZ[0].scale.set(.00042,.00042,x);HZ[1].scale.set(.0013,.0013,x)}
+function haz(){const y=W.position.y-PUE.position.y,q=r*r-y*y,x=q>0?ZP+.0338-Math.sqrt(q)-D.oz+XH*Math.sin(D.oy):.0676;HZ[0].scale.set(.00042,.00042,x);HZ[1].scale.set(.0013,.0013,x)}
 
 /* ================= las fuerzas (vista añadida: en el laboratorio no se ven) ================= */
 // En rojo, el peso de la rueda; en naranja, las tensiones de los dos hilos, que juntas valen m(g − a): casi el peso mientras baja o sube, y más al dar la vuelta abajo
 const AG=new THREE.Group();AG.visible=false;AG.userData.noFit=true;MO.add(AG);RF.hide.push(AG,HAZ);
 const A_W=flecha(AG,'peso'),A_1=flecha(AG,'hilo'),A_2=flecha(AG,'hilo');
-function augStep(){const k=.110,T=D.f===1?(D.ta>=0?1+(D.ta<D.te?r*D.tw*D.tw*Math.sin(D.ta)/GR:0):1-ACE/GR):1,y=W.position.y,x=XIN+VUE.ne*HPS;A_W.pon(V3(0,y,0),V3(0,-k,0),.0021);for(const [o,s] of[[A_1,-1],[A_2,1]])o.pon(V3(s*x,y+.0010,VUE.z),V3(0,k*T/2,0),.0021)}
+function augStep(){const k=.110,T=D.f===1?(D.ta>=0?1+(D.ta<D.te?r*D.tw*D.tw*Math.sin(D.ta)/GR:0):1-ACE/GR):1,x=XA-VUE.ne*HPS;A_W.pon(deW(V3(),0,0,0),V3(0,-k,0),.0021);for(const [o,s] of[[A_1,-1],[A_2,1]])o.pon(deW(V3(),s*x,.0010,VUE.z),V3(0,k*T/2,0),.0021)}
 function augSync(on){AG.visible=HAZ.visible=on;if(on)augStep()}
 
 /* ================= la puerta de cerca, el cronómetro y el contador, a la derecha, bajo el panel ================= */
@@ -3673,8 +3687,8 @@ function regla(br){const o=MO.localToWorld(V3()),z=MO.localToWorld(V3(0,0,-1)).s
 {const c=$('.left .card');MC.push(()=>{if(MED._m===S.m)return;MED._m=S.m;c.classList.toggle('meds',!!S.m);invalidate()})}
 
 /* ================= medir el diámetro del eje, con el calibre ================= */
-// El calibre abraza el eje por la izquierda, entre el hilo y el tope, con la cara rotulada hacia quien mira. Con la rueda arriba: si está bajando, antes se vuelve a enrollar
-const FIL=Math.round(FI*1e3/.05)*.05,YJ=33,XK=.0520,EJM=new THREE.Matrix4().makeBasis(V3(0,0,1),V3(0,1,0),V3(-1,0,0)),EN_=(x,y,z)=>MO.localToWorld(V3(x,y,z)),CM=calFis({lo:()=>FIL,sal:V3(0,.036,0),
+// El calibre abraza el eje por la izquierda, entre la rueda y el hilo, con la cara rotulada hacia quien mira. Con la rueda arriba: si está bajando, antes se vuelve a enrollar
+const FIL=Math.round(FI*1e3/.05)*.05,YJ=33,XK=.0205,EJM=new THREE.Matrix4().makeBasis(V3(0,0,1),V3(0,1,0),V3(-1,0,0)),EN_=(x,y,z)=>MO.localToWorld(V3(x,y,z)),CM=calFis({lo:()=>FIL,sal:V3(0,.036,0),
  m:()=>mul(MO.matrixWorld,MX(-XK,YS+mm(YJ),-mm(FIL/2)),EJM),via:()=>[EN_(-.030,.42,.44),EN_(-XK-.002,YS+.050,.26)],listo:()=>D.f===0,
  v(){const K=2*Math.tan(CAM.fov*Math.PI/360)*CAM.aspect;return CAM.aspect>1?[EN_(-XK-.012,YS+.019,.023),Math.max(.25,.20/K),-.52,.24]:[EN_(-XK,YS-.008,.020),.135/K,-.52,.24]},
  open(){if(S.r)sube();S.m=0;USO.ev('calibre');sig()},close(){sig()}});
@@ -3696,7 +3710,7 @@ ayF({rue:['Rueda de Maxwell','Maxwell wheel'],sop:['Suspensión','Suspension'],r
  rue:{todo:1,p:[RUB],i:()=>MEC?1:0,d:[['Es el cuerpo cuyo momento de inercia <i>I<sub>z</sub></i> se quiere medir. Al bajar, los hilos la obligan a girar, y cuanto mayor es <i>I<sub>z</sub></i>, menor es la aceleración con la que cae. Casi toda su masa está en el aro, lejos del eje, para que <i>I<sub>z</sub></i> sea grande.','This is the body whose moment of inertia <i>I<sub>z</sub></i> is to be measured. As it goes down, the threads make it rotate, and the larger <i>I<sub>z</sub></i> is, the smaller the acceleration with which it falls. Almost all its mass is in the rim, far from the axle, so that <i>I<sub>z</sub></i> is large.'],['Es el cuerpo cuyo momento de inercia <i>I<sub>z</sub></i> se quiere medir. Al bajar pierde energía potencial y gana energía cinética, de traslación y de rotación. Casi toda su masa está en el aro, lejos del eje, y por eso la mayor parte es de rotación.','This is the body whose moment of inertia <i>I<sub>z</sub></i> is to be measured. As it goes down it loses potential energy and gains kinetic energy, of translation and of rotation. Almost all its mass is in the rim, far from the axle, which is why most of it is of rotation.']]},
  eje:{a:'rue',m:['eje'],t:['Eje','Axle'],d:['En él se enrollan los dos hilos. Su radio <i>r</i>, que interviene en la fórmula, relaciona lo que baja la rueda con lo que gira. Por eso la práctica empieza midiendo su diámetro φ con el calibre.','The two threads are wound around it. Its radius <i>r</i>, which appears in the formula, relates how far the wheel goes down to how much it turns. That is why the experiment begins by measuring its diameter φ with the caliper.']},
  top:{a:'rue',m:['top'],t:['Topes del eje','Knobs of the axle'],d:['Por ellos se coge la rueda para enrollar los hilos, con las dos manos a la vez. Así se enrollan por igual y el eje queda horizontal. Si sale inclinado, la rueda se ladea al caer y la medida no vale.','The wheel is held by them to wind up the threads, with both hands at once. That way they wind equally and the axle stays horizontal. If it starts tilted, the wheel leans over as it falls and the measurement is not valid.']},
- hil:{a:'rue',n:aNF,p:()=>[HL1.m,HL2.m,...VUE.map(v=>v.m)],s:[ayHil(HL1),ayHil(HL2)],t:['Hilos','Threads'],d:['Sostienen la rueda y, al desenrollarse del eje, la obligan a girar mientras baja. En el punto más bajo la rueda sigue girando por inercia, los hilos se enrollan por el otro lado del eje y la rueda vuelve a subir.','They hold the wheel and, as they unwind from the axle, make it rotate while it goes down. At the lowest point the wheel keeps rotating by inertia, the threads wind around the other side of the axle and the wheel climbs again.']},
+ hil:{a:'rue',n:aNF,p:()=>[HL1.m,HL2.m,...VUE.map(v=>v.m)],s:[ayHil(HL1),ayHil(HL2)],t:['Hilos','Threads'],d:['Sostienen la rueda y, al desenrollarse del eje, la obligan a girar mientras baja. Cada uno va atado cerca de una punta del eje y se enrolla hacia la rueda. En el punto más bajo la rueda sigue girando por inercia, los hilos se enrollan por el otro lado del eje y la rueda vuelve a subir.','They hold the wheel and, as they unwind from the axle, make it rotate while it goes down. Each one is tied near one end of the axle and winds towards the wheel. At the lowest point the wheel keeps rotating by inertia, the threads wind around the other side of the axle and the wheel climbs again.']},
  ten:{a:'sop',m:['ten'],t:['Tensor','Tensioner'],d:['Ajusta la longitud de uno de los hilos para que el eje cuelgue horizontal. Se hace una sola vez, antes de empezar a medir.','It adjusts the length of one of the threads so that the axle hangs horizontal. This is done only once, before starting to measure.']},
  reg:{todo:1,p:[REA,REG,CUB],d:['Con ella se mide la distancia <i>s</i> que baja el eje. Los dos cursores rojos señalan de dónde sale el eje y a qué altura está la puerta fotoeléctrica, y <i>s</i> es la diferencia entre sus lecturas. Con «Medir <i>s</i>» se ven ampliadas. Sus divisiones son de 1 mm.','It is used to measure the distance <i>s</i> the axle goes down. The two red sliders show where the axle starts and how high the gate is, and <i>s</i> is the difference between their readings. “Measure <i>s</i>” shows them enlarged. Its divisions are 1 mm.']},
  pue:{todo:1,p:[PUE],i:P,d:[['Señala el final del recorrido. Cuando el eje corta su haz, la rueda ha bajado la distancia <i>s</i> y termina la medida de <i>t</i>. Se coloca a cinco alturas, para medir el tiempo de caída con cinco distancias.','It marks the end of the path. When the axle cuts its beam, the wheel has gone down the distance <i>s</i> and the measurement of <i>t</i> ends. It is placed at five heights, to measure the falling time for five distances.'],['Mide el tiempo Δ<i>t</i> que tarda el eje en cruzar su haz. Con él y con el diámetro φ del eje se obtiene la velocidad de la rueda en ese punto, <i>v</i> = φ/Δ<i>t</i>.','It measures the time Δ<i>t</i> the axle takes to cross its beam. With it and the diameter φ of the axle one obtains the velocity of the wheel at that point, <i>v</i> = φ/Δ<i>t</i>.']]},
