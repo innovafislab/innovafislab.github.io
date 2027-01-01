@@ -99,7 +99,8 @@ for(const b of[MAG.B,MAG.C,MAG.A])tag(b,'mag');KEYS.mag.grab=h=>{if(!S.part||ex!
 const HLG={u:[SRC.V.B],f:[SRC.Vf.B],l:[SRC.A.B],z:[TES.Z.B],mag:[MAG.B]};
 /* ================= lecturas: el amperímetro y, según la parte, el teslámetro o el círculo de la brújula visto de frente ================= */
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},RZ=document.createElement('div');RZ.className='rz';RZ.setAttribute('role','img');RZ.setAttribute('aria-label','El círculo graduado de la brújula, visto de frente');
-const OB={near:.0095,far:.0095,bg:new THREE.Color(dk()?'#a9afb4':'#dfe1e0')},UP=V3(),DI=V3(),RI=V3();
+// se ve solo lo que hay a la altura del círculo, la escala y la aguja: las dos barras negras quedan fuera y no tapan la lectura, tampoco cerca del cero
+const OB={near:.0045,far:.0024,bg:new THREE.Color(dk()?'#c3c8cb':'#e6e8e7')},UP=V3(),DI=V3(),RI=V3();
 const PIN=mkPin('pinL','','Lecturas de los aparatos',{cls:'lect fix lcds'}),PIC=mkPin('pinC','','El círculo graduado de la brújula, de frente',{cls:'lect fix',draw(br){if(!S.part)return;DI.set(0,-1,0).applyQuaternion(MAG.gir.getWorldQuaternion(new THREE.Quaternion()));UP.set(0,0,-1).applyQuaternion(MAG.gir.getWorldQuaternion(new THREE.Quaternion()));if(rolX>0){RI.copy(DI).cross(UP);const a=rolX*Math.PI/2;UP.multiplyScalar(Math.cos(a)).addScaledVector(RI,Math.sin(a)).normalize()}const v=AUG.visible;AUG.visible=false;drawOrtho(rectIn(RZ,br,2),MAG.cen(),DI,UP,.1310,OB);AUG.visible=v}});
 // en el móvil, el círculo ocupa el sitio del teslámetro, que en las partes 2 y 3 no se usa; en el portátil caben los dos
 const FT=repite(fig('Teslámetro, en mT',TES.L.dom('led')),TES.L),FR=fig('Círculo de la brújula',RZ);let JU=null;PIN.el.append(repite(fig('Amperímetro',A1.L.dom()),A1.L));PIC.el.append(FR);

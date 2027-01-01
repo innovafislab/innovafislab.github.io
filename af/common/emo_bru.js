@@ -3,8 +3,8 @@
 // Marco propio: el centro del círculo está sobre el origen, a y de la mesa; −z, hacia el disco. O.incl(t) lleva el círculo de horizontal (0) a vertical (π/2, con la cara graduada hacia −x); O.aguja(p): ángulo de la aguja desde el cero del lado del disco, hacia el 90 de +x. BR.pz: distancia del centro del círculo al eje del pie
 const BR={lb:.0955,ri:.0462,ro:.0620,ag:.0425,rd:.0600,ed:.0075,rk:.0305,ek:.0210,ya:.0095,pz:.1060};
 const brNeg=mat('#121315',.40,.05,{grain:.000022,gs:.018,cloud:.22,scr:.30,id:'brn'}),brBar=mat('#1b1a19',.42,.30,{grain:.000016,gs:.014,cloud:.25,scr:.30,wear:.5,wcol:'#8a8378',id:'brb'}),brVar=mat('#b9bab6',.40,.72,{brush:1,grain:.000008,gs:.012,cloud:.14,scr:.20,id:'brv'}),brPie=mat('#a3aaa4',.50,0,{grain:.000034,gs:.020,cloud:.20,scr:.30,wear:.12,wcol:'#d3d6d0',id:'brp'}),brCob=mat('#b9532c',.42,.25,{cloud:.2,id:'brc'});
-// acero pavonado: azul oscuro, casi negro, con el brillo del metal
-const brAzu=mat('#20325e',.20,.90,{id:'bra',frag:'{vec4 a=tri(vOP*60.,normalize(vON));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.030,.016,.060),smoothstep(.35,.75,a.g)*.55);roughnessFactor=clamp(roughnessFactor+(a.r-.5)*.12,.1,.5);}'}),brAce=mat('#23262c',.24,.88,{cloud:.3,scr:.3,id:'bre'});
+// la aguja: azul la mitad del norte y gris la del sur, como la de las fotos. Las dos, más claras que las barras negras, para que se vea dónde está también cuando queda entre ellas
+const brAzu=mat('#2453d6',.36,.20,{cloud:.10,scr:.12,id:'bra'}),brAce=mat('#8b9095',.36,.40,{cloud:.12,scr:.16,id:'bre'});
 function magnetometro(k,y=.2280){const O=apa(k),B=new Cuerpo(O.g),{lb,ri,ro,ag,rd,ed,rk,ek,ya,pz}=BR,zd=-lb,zk=zd+ek,zp=-pz;O.y=y;
  // pie de dos pisos, con la ranura de la varilla, una muesca abajo y su llave de apriete
  B.add(lathe([[.0250,.0012],[.0374,.0012],[.0385,.0026],[.0385,.0372],[.0376,.0382],[.0282,.0382],[.0276,.0390],[.0276,.0440],[.0200,.0440]],.0007,72,{cell:.011}),brPie,MX(0,0,zp));{const s=new THREE.Shape(),h=new THREE.Path();for(let i=0;i<56;i++){const a=i/56*2*Math.PI;s[i?'lineTo':'moveTo'](.0276*Math.cos(a),.0276*Math.sin(a))}s.closePath();rrS(h,-.0215,-.0066,.0215,.0066,.0010);s.holes.push(h);B.add(plancha(s,.0085,.0008,.008),brPie,mul(MX(0,.0435,zp),MX(0,0,0,-Math.PI/2)))}
@@ -27,7 +27,7 @@ function magnetometro(k,y=.2280){const O=apa(k),B=new Cuerpo(O.g),{lb,ri,ro,ag,r
  // eje, con sus dos centros de latón en las barras
  C.add(cyl(.00045,-.0042,.0042,.0001,10),M.nik);for(const q of[-1,1])C.add(lathe([[0,.0036],[.0004,.0036],[.0016,.0056],[.0016,.0121],[.0024,.0121],[.0024,.0132],[0,.0132]],.0002,18),M.bra,q>0?MX():MX(0,0,0,Math.PI));
  C.done();O.C=C;O.gir=G;
- // aguja: rombo de acero pavonado; la mitad del norte, azulada
+ // aguja: un rombo de acero
  const N=new THREE.Group();G.add(N);const A=new Cuerpo(N,{quieto:true}),me=(q,mt)=>{const f=new THREE.Shape();f.moveTo(-.0042,0);f.lineTo(0,ag);f.lineTo(.0042,0);f.closePath();const b=.00012;A.add(crease(new THREE.ExtrudeGeometry(f,{depth:.0006-2*b,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelOffset:-b,bevelSegments:1}).translate(0,0,b-.0003),30).rotateX(-Math.PI/2),mt,MX(0,0,0,0,q?Math.PI:0))};me(0,brAzu);me(1,brAce);
  A.add(lathe([[0,-.0014],[.0026,-.0014],[.0026,.0010],[.0016,.0022],[0,.0022]],.0003,22),M.bra);A.done();O.A=A;O.agu=N;
  O.incl=t=>{G.rotation.z=t};O.aguja=p=>{N.rotation.y=-p};
