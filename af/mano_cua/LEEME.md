@@ -13,6 +13,7 @@ Orden, si hay que rehacerla. Los guiones esperan estar en `/home/claude/w/mano`,
 5. `manga3.c`: la tela de la manga. El resultado está en `manga.npz` (`x/k`, en metros; `exporta.py` lo quiere en `/tmp/manga_f.bin`, como `float32`): `./mg112 /tmp/manga_f.bin 3 .6 1500 1.055 1. 0 .0006 .20 .0045`.
 6. `exporta.py`: junta todo en `cua_manoz_d.js`.
 7. `recoge.py`: cómo sube la mano y cómo se inclina el disco al recogerlo de la mesa, para que nada se hunda (la tabla `POLR` de `pol.js`).
+8. `malla.js` y `recoge2.py`: lo mismo para la mano izquierda, que es la que se usa desde el 1 de enero de 2027: entra por la izquierda y no tapa el monitor. Es la misma malla, vista en un espejo puesto en el plano del disco (matriz `PM` de `pol.js`); por eso el disco descansa en la mesa con la escala hacia abajo.
 
 Para mirarla en la página: `serv.js` deja un navegador abierto; `m.sh`, `cam.sh`, `serie.sh` y `pique.sh` le piden fotos en el instante y desde el sitio que se quiera; `fin.js` comprueba que nunca se ve el final de la manga; `saca.js` y `cruces.py`, que nada se atraviesa.
 
