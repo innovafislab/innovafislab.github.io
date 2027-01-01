@@ -25,9 +25,11 @@ const luces=()=>{const s=solve();FL.lim(S.L.on&&S.L.u[1]<S.L.u[0]/RCOIL-1e-6)};
 function setL(i,v){const K=[FL.V,FL.A][i];v=cl(v,0,K.v1);if(v===S.L.u[i])return;SON.gira(FL.cen(),(v-S.L.u[i])/K.v1);S.L.u[i]=v;K.pon(v);luces();haceHaz();if(AUGON)augSync();mide();sig()}
 function setR(i,v){const K=FR.V[i];v=cl(v,0,K.v1);if(v===S.R.u[i])return;SON.gira(FR.cen(),(v-S.R.u[i])/K.v1);S.R.u[i]=v;K.pon(v);haceHaz();mide();sig()}
 function enchufa(k){const F=k==='L'?FL:FR,s=S[k];s.on=!s.on;F.pon(s.on);SON.palanca(F.cen(),.8);luces();haceHaz();if(AUGON)augSync();mide();sig()}
-function setLz(v){v=v?1:0;if(v===S.lz)return;S.lz=v;SON.palanca(null,.8);sig()}
+// a oscuras, las pantallas de los polímetros encienden su luz, la misma que da su tecla, para que se lean bien; al volver la del laboratorio, se apaga
+const luzPol=()=>{for(const o of POL)if(o.on&&o.luz===!!S.lz)o.alumbra()};
+function setLz(v){v=v?1:0;if(v===S.lz)return;S.lz=v;luzPol();SON.palanca(null,.8);sig()}
 function setDial(i,id){if(S.m[i].d===id)return;const dc=POL[i].p().i===podP(POL[i].mod,id).i;S.m[i].d=id;POL[i].set(id);if(dc)SON.tecla(POL[i].g.position,1.2);else SON.muesca(POL[i].g.position,.7,1.4);mide();sig()}
-function enciende(i){S.m[i].on=!S.m[i].on;POL[i].enc(S.m[i].on);SON.boton(POL[i].g.position,.8);mide();sig()}
+function enciende(i){S.m[i].on=!S.m[i].on;POL[i].enc(S.m[i].on);if(!S.lz)luzPol();SON.boton(POL[i].g.position,.8);mide();sig()}
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; T: móvil en vertical: el tubo y las bobinas, de frente y en el centro; detrás, una fuente a cada lado, y delante, el polímetro de cada una
 const LAY={S:{bob:[-.010,-.150,0],fl:[-.408,-.045,.14],fr:[.440,-.045,-.14],da:[-.165,.165,.08],dv:[.165,.165,-.08],rl:[-.47,[]],rr:[.50,[]]},T:{bob:[0,-.080,0],fl:[-.300,-.500,.10],fr:[.300,-.500,-.10],da:[-.165,.300,.04],dv:[.165,.300,-.04],rl:[-.335,[]],rr:[.335,[]]}};
@@ -58,7 +60,7 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['bob',BOB]
 DESK.more=()=>TALL?[RT.da,RT.dv].flatMap(q=>{q.updateMatrixWorld();return [-.080,.080].map(x=>V3(x,0,.026).applyMatrix4(q.matrixWorld))}):[];
 /* ================= vistas y piezas que se manejan ================= */
 const VW={get S(){return [0,box.clientWidth>1.45*box.clientHeight?.35:.47]} /* en una ventana ancha, más bajo: el montaje sale más grande */,T:[0,.62],P:[0,.40]};
-function applyState(){[FL.V,FL.A].forEach((v,i)=>v.pon(S.L.u[i]));FL.T.pon(S.L.t);FR.V.forEach((v,i)=>v.pon(S.R.u[i]));FL.pon(S.L.on);FR.pon(S.R.on);heat=S.R.on?1:0;SALA(luzA=S.lz);luces();POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});haceHaz();if(AUGON)augSync();mide();invalidate()}
+function applyState(){[FL.V,FL.A].forEach((v,i)=>v.pon(S.L.u[i]));FL.T.pon(S.L.t);FR.V.forEach((v,i)=>v.pon(S.R.u[i]));FL.pon(S.L.on);FR.pon(S.R.on);heat=S.R.on?1:0;SALA(luzA=S.lz);luces();POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});luzPol();haceHaz();if(AUGON)augSync();mide();invalidate()}
 // el cátodo tarda un par de segundos en calentarse y en enfriarse; con la vista añadida, avanza la corriente
 function paso(dt){const h=S.R.on?1:0;let r=false;if(luzA!==S.lz){luzA+=(S.lz-luzA)*(1-Math.exp(-dt/.11));if(Math.abs(S.lz-luzA)<.002)luzA=S.lz;SALA(luzA);r=true}if(heat!==h){heat=h>heat?Math.min(1,heat+dt/2.2):Math.max(0,heat-dt/1.2);haceHaz();r=true}if(AUGON){const a=COR.anda(true,dt),b=CBO.anda(dt);if(a||b)r=true}return r}
 const COR=corrientes(HZ,['c1','c2','c3','c4']),CBO=campoBob(BOB);HZ.on=()=>{if(AUGON)COR.pon()};
