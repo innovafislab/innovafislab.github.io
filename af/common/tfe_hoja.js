@@ -1,5 +1,5 @@
 /* ================= la hoja de la pared, con el esquema de la expansión de Joule-Thomson hecho a mano ================= */
-// Lo pidió el profesor el 27 dic 2026: en el hueco de la pared, junto al manómetro, «una hoja con un esquema de lo que es la expansión de Joule-Thomson, como hecho a mano, pero que quede bonito». Papel A3 pegado al azulejo por detrás, sin celo, que no le gusta: pluma y lápices de colores. Con la notación de la guía, y en el idioma de la página. Usa met_muro.js (azar, grano, sombra en la pared y el sitio en el que se pone)
+// Encargo del 27 dic 2026: en el hueco de la pared, junto al manómetro, una hoja con un esquema de la expansión de Joule-Thomson que parece hecho a mano. Papel A3 pegado al azulejo por detrás, sin celo: pluma y lápices de colores. Con la notación de la guía, y en el idioma de la página. Usa met_muro.js (azar, grano, sombra en la pared y el sitio en el que se pone)
 const HJT={w:420,h:297};
 // El dibujo, en milímetros y con la y hacia abajo; k: puntos por milímetro. Tres capas: el papel; el lápiz, que solo agarra en lo que sobresale del grano; y la tinta, que no cubre igual todo el trazo
 const dibJT=(x,k,en)=>{const {w:W,h:H}=HJT,r=azM(2311),az=(v,d)=>v+d*(2*r()-1),T=LETJ.t[en?'i':'e'],X_=LETJ.t.x,Q=LETJ.q,PI2=Math.PI*2,NA='226,104,34',AZ_='44,112,186',GR='96,98,108',TI='rgb(30,42,78)',

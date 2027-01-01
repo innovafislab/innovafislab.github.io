@@ -44,7 +44,7 @@ MIRA=`vec2 q=(gl_FragCoord.xy-uC)/uF;vec3 v=normalize(uFw+q.x*uR+q.y*uU);float b
 `;
 /* ----- la imagen de satélite ----- */
 // El suelo es un mapa sin nubes; encima van las nubes de esa hora, y el sol alumbra donde toca. Hay hasta tres recuadros, cada uno con más detalle que el anterior: todo el planeta, Europa (o el tifón) y la península
-// Se dibuja en dos pasos. Primero, en un lienzo aparte, cuánto tapan las nubes en cada punto de la pantalla, un recuadro cada vez y el de más detalle encima; después, el globo, que lo lee de ahí las dos veces que le hace falta (para la nube y para su relieve). Todo junto, en una gráfica Intel tardaba 13 s en prepararse y, de cerca, iba a tirones (portátil del profesor, 25 dic 2026)
+// Se dibuja en dos pasos. Primero, en un lienzo aparte, cuánto tapan las nubes en cada punto de la pantalla, un recuadro cada vez y el de más detalle encima; después, el globo, que lo lee de ahí las dos veces que le hace falta (para la nube y para su relieve). Todo junto, en una gráfica Intel tardaba 13 s en prepararse y, de cerca, iba a tirones (medido el 25 dic 2026)
 const PESO_=`// un recuadro no pesa nada en su borde y manda del todo un poco más adentro
 float peso(vec2 m,vec2 e,float k){vec2 z=min(m,1.-m)*e;return k*smoothstep(0.,min(e.x,e.y)*.085,min(z.x,z.y));}
 `,

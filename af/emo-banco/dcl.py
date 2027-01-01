@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""El doble clic, en todas las prácticas (lo pidió el profesor el 25 dic 2026): dos pulsaciones seguidas en un mando son dos pulsaciones y no acercan la vista. El código está en motor/core.js (dclToma, KEYS[k].dcl) y, para Cuántica, en common/core.js.
+"""El doble clic, en todas las prácticas (encargo del 25 dic 2026): dos pulsaciones seguidas en un mando son dos pulsaciones y no acercan la vista. El código está en motor/core.js (dclToma, KEYS[k].dcl) y, para Cuántica, en common/core.js.
 python3 dcl.py fuentes            añade a cada c.js la línea con lo que no sigue la regla general (dclPon), si no la tiene
 python3 dcl.py web [página…]      pone lo mismo en las páginas ya publicadas, sin volver a montarlas; no toca las que ya lo llevan"""
 import re, sys, pathlib

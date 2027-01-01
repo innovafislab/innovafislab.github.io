@@ -1,6 +1,6 @@
 # La ayuda: qué papel tiene cada cosa en la práctica (`tfe_ayu.js`)
 
-Lo que pidió el profesor el 25 de diciembre de 2026, a las 12:16: en cada práctica, un botón a mayores, «Mostrar ayuda», como el de Manejo del equipo básico; pero no solo para los mandos, sino para «cada cosa interesante»: el aparato entero y, dentro de él, cada parte. «Que el alumno pueda con el ratón ir poniendo el ratón encima»; «no solo decir para qué vale, sino dar una frase de contexto o algo así de situación, en los casos que sea necesario». Su ejemplo: en la difracción de electrones, de qué está hecha la pantalla para que se vean, y a dónde van los electrones después de chocar, cómo se cierra el circuito.
+Lo que pidió el profesor el 25 de diciembre de 2026, a las 12:16: en cada práctica, un botón a mayores, «Mostrar ayuda», como el de Manejo del equipo básico; pero no solo para los mandos, sino para cada cosa interesante: el aparato entero y, dentro de él, cada parte. El alumno va poniendo el ratón encima; y lee no solo para qué vale cada cosa, sino también su contexto, cuando hace falta. Su ejemplo: en la difracción de electrones, de qué está hecha la pantalla para que se vean, y a dónde van los electrones después de chocar, cómo se cierra el circuito.
 
 Con el botón encendido, lo que se señala queda rodeado por un aro que sigue su contorno real (también el de un cable, un trípode o una pinza), y un recuadro, siempre del mismo tamaño, dice qué es. En el móvil, el primer toque explica y el segundo, sobre lo mismo, usa la pieza. Vale para los dos motores y para cualquier cosa de la escena. Apagado no cuesta nada.
 
@@ -39,7 +39,7 @@ Dentro de un vidrio también se llega: el rayo atraviesa lo transparente. De tod
 
 ## Los textos
 
-El profesor, el 25 de diciembre de 2026, viendo la balanza de Calor latente y el disco poroso de Joule-Thomson: «¿Cuál es su función en la práctica?… ¿Qué pasa con el gas cuando pasa por el disco poroso? ¿Se comprime, se expande? ¿Qué tipo de proceso es? ¿Como consecuencia de ello se calienta, se enfría?… Luego puedes explicar, el tubo es de cristal para que esté bien aislado». «No ahora vamos a dar física de balanzas. Y a lo mejor se pone esta balanza u otra».
+El profesor, el 25 de diciembre de 2026, viendo la balanza de Calor latente y el disco poroso de Joule-Thomson: hay que decir cuál es su función en la práctica y qué le pasa al gas al cruzar el disco poroso, no de qué está hecho el tubo. Tampoco la física de una balanza, que además en el laboratorio puede ser otra.
 
 - Lo primero, el papel de la cosa en esa práctica: qué se mide o se consigue con ella y para qué se usa ese dato, o qué le pasa ahí al gas, al hielo o al aire, qué proceso es y qué consecuencia tiene.
 - De qué está hecha o cómo es por dentro, al final, y solo si explica algo del experimento (el fieltro que aísla, el vidrio que no deja pasar el calor). De un aparato que podría ser otro (balanza, polímetro, cronómetro, fuente), nunca.

@@ -63,7 +63,7 @@ const rcaC=(B,m,mt=ME_N,do_=1.0)=>{const n=[[0,.0100],[.0048,.0100],[.0050,.0106
  const e=mul(m,at(1));return {p:V3().setFromMatrixPosition(e),d:V3(0,1,0).transformDirection(e)}};
 
 /* ----- tornillo que sujeta la plataforma: de plástico negro, para apretarlo con los dedos; ancho y delgado, con el canto estriado. Atraviesa el plástico azul por el centro del extremo de la derecha, se enrosca en una tuerca metida en él y aprieta contra la ranura de la columna. Lo llevan las dos plataformas -----
-   Lo pidió el profesor el 27 dic 2026: la abrazadera de acero con palomilla, que salía en la foto de 2019, no es la que tenemos. La forma, también de la foto del recambio del fabricante */
+   Desde el 27 dic 2026: la abrazadera de acero con palomilla, que salía en la foto de 2019, no es la que tenemos. La forma, también de la foto del recambio del fabricante */
 function torNe(B){const m=mul(MX(0,.0110,0),MX(0,0,0,0,0,-Math.PI/2)),a=.0322; // a: dónde empieza la cabeza; de ahí al plástico se ve la rosca
  B.add(rosca(.00245,.0030,.0202,a+.0010,.0010,{n:30,q:6}),MF.tor,m);
  B.add(lathe([[0,a],[.0052,a],[.0052,a+.0014],[.0100,a+.0014],[.0112,a+.0022],[.0112,a+.0072],[.0101,a+.0082],[.0086,a+.0082],[.0080,a+.0074],[.0040,a+.0072],[0,a+.0072]],.00045,216,{fs:3,mod:KN(54,.052),r0:.0106}),MF.tor,m);

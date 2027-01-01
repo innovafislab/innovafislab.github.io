@@ -1,5 +1,5 @@
 """mue.py <game-sound-effects> [carpeta] : prepara los sonidos de las prácticas de Electromagnetismo → common/emo_mue.js
-Casi todos se calculan: mandos, teclas, clavijas y piezas que se dejan en la mesa. El profesor oyó primero unas grabaciones «huecas y distantes» (casi toda la energía entre 400 y 1200 Hz y con eco) y otras «súper metálicas, súper agudas» (centradas en 5-9 kHz). De ahí las reglas de estos:
+Casi todos se calculan: mandos, teclas, clavijas y piezas que se dejan en la mesa. Las primeras grabaciones sonaban huecas y distantes (casi toda la energía entre 400 y 1200 Hz y con eco) y otras, muy metálicas y agudas (centradas en 5-9 kHz). De ahí las reglas de estos:
  - nada por encima de 4 kHz y nada que cante: cada pieza vibra en varios tonos y todos se apagan en una a seis milésimas
  - sin eco de sala y bajos: acompañan, no llaman la atención
 Solo el cursor del reóstato sale de grabaciones de dominio público (CC0; Kenney y OpenGameArt, en npm pack game-sound-effects, carpeta package/public/sounds). Con una carpeta detrás, deja allí todo en .wav; se miran con af/oido y con suena.js"""

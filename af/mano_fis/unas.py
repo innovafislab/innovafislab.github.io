@@ -131,7 +131,7 @@ def pinta(u,b,gr,cr):
     for mx,my,a,b_,q in dt['man']:t=q*np.exp(-(((X-mx+.05*n1)/a)**2+((Y-my+.05*n2)/b_)**2)**1.4);U=U*(1-t[...,None])+np.array([.955,.885,.850])*t[...,None]
     # película de la cutícula: blanquecina, de borde roto
     pe=pr*(1-sst(.02,.30,D-.34-.16*n1-.07*n2-.10*np.sin(ang*1.7+u.f)));U=U*(1-.22*pe[...,None])+np.array([.905,.785,.725])*.22*pe[...,None];U*=1-(np.exp(-((D-.36-.16*n1-.07*n2-.10*np.sin(ang*1.7+u.f))/.055)**2)*pr*.10)[...,None]
-    # junto a los pliegues, solo algo más rosada y apenas más oscura: con más sombra parecía una uña con el contorno pintado (el profesor, 27 dic 2026)
+    # junto a los pliegues, solo algo más rosada y apenas más oscura: con más sombra parecía una uña con el contorno pintado (27 dic 2026)
     U*=1-((np.exp(-(np.maximum(D,0)/.30)**1.2)*.105+.055*np.exp(-(np.maximum(D,0)/1.0)**1.3))*(1-sst(u.y1-.6,u.y1+1.,Y)*.75)*(1-.45*pr))[...,None]*np.array([.42,1.00,.96])
     zu=.0060*es+.0018*R(.05,.9)+.007*R(1.1,2.4)+.0055*np.sin(Y*2.3+.5*np.sin(X*.7)+u.f)*(.5+.5*np.sin(Y*.8+1))+.020*pe+.004*R(.09,.09)
     for _ in range(3):                                                                            # rayitas

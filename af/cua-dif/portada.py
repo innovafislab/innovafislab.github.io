@@ -1,4 +1,4 @@
-# La imagen del bloque en la portada: la viñeta de Difracción de electrones con la luz apagada (lo pidió el profesor el 26 dic 2026). Solo hace los dos archivos; la tarjeta de laboratorios.html se queda con la suya, con la luz encendida
+# La imagen del bloque en la portada: la viñeta de Difracción de electrones con la luz apagada (encargo del 26 dic 2026). Solo hace los dos archivos; la tarjeta de laboratorios.html se queda con la suya, con la luz encendida
 # Antes, en vin/af: node cap.js cua-dif-osc (con el servidor de pruebas en el 8790).  python3 portada.py [carpeta de la web]
 import json,sys
 from PIL import Image

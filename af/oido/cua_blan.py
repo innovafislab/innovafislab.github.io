@@ -1,5 +1,5 @@
 """cua_blan.py : los toques blandos de las prácticas de Cuántica → common/cua_mue.js (se pasa una vez, después de cua_mue.py)
-Al profesor, los clics de teclas, selectores, interruptores y topes le suenan metálicos, «como de bolígrafo» (25 dic 2026): los de cua_mue.py tenían casi toda la energía por encima de 4 kHz. Se cambian por los que hizo Ampliación (common/amp_mue.js: golpes sordos, sin nada por encima de 1 o 2 kHz; Kenney, dominio público) y se quitan los roces (roz, zip): lo que se desliza suena con el soplo liso y muy tenue de cua_son.js. Lo que sigue siendo de aquí (vidrio, una pieza que entra en su sitio), sin agudos y más flojo.
+Los clics de teclas, selectores, interruptores y topes sonaban metálicos, como de bolígrafo (25 dic 2026): los de cua_mue.py tenían casi toda la energía por encima de 4 kHz. Se cambian por los que hizo Ampliación (common/amp_mue.js: golpes sordos, sin nada por encima de 1 o 2 kHz; Kenney, dominio público) y se quitan los roces (roz, zip): lo que se desliza suena con el soplo liso y muy tenue de cua_son.js. Lo que sigue siendo de aquí (vidrio, una pieza que entra en su sitio), sin agudos y más flojo.
 Cada nombre queda con la sonoridad que se dice (dB, ponderación K, los 60 ms más fuertes)"""
 import re,os,json,subprocess,base64,numpy as np
 from scipy.signal import butter,sosfilt,lfilter

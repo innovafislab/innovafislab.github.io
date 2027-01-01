@@ -65,7 +65,7 @@ Desde el 23 dic 2026 estas prácticas usan el motor 2 (`af/motor/`, ver su LEEME
 - lento(): si no llega a 43 fps quita primero la mezcla temporal (AFI.sinT) y luego baja resolución.
 - Pruebas: t/sb.sh app nombre 'js' (vista grande afinada; AF= para no esperar), t/anda.js (app en marcha), t/todo.sh (todo de una app), t/fitdbg.js (qué frena el encuadre), t/info.js (triángulos y llamadas). El doble toque de det.js T=1 falla si la máquina está cargada.
 
-# DETALLE DE CADA PIEZA (23 dic 2026; Rubén: «que el alumno casi no sepa si es una foto o una simulación… los detalles finos»)
+# DETALLE DE CADA PIEZA (23 dic 2026; Rubén: que casi no se sepa si es una foto o una simulación, hasta en los detalles finos)
 - common/fino.js: devanado() hilo en su carrete espira a espira; cordMat() cordón trenzado, con hebra de color para que se vea avanzar (la correa de rot); torcido() en cue.js, lo mismo para cuerdas que se deforman; tornC() tornillos de cruz, allen y ranura; rosca() rosca helicoidal; mangT() manguera transparente con agua dentro.
 - mat(): opciones uv, vert, vhead, rad (código de reflexión propio) y bumpG(N,P,hx,hy) (relieve con las diferencias ya medidas, sin escalones).
 - lib_b.js relaja(): ningún cable se dobla en ángulo ni se mete en la mesa (opción s: cuánto se suaviza). Un cable que cae a la mesa y se va hacia atrás se ve en V desde delante: que se tumbe hacia un lado y siga en una curva abierta (cae() en rot/a.js).

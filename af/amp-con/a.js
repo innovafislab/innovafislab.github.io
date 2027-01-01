@@ -22,5 +22,5 @@ SOM.grupo(RGG);SOM.grupo(CAL,.0026);
 /* ================= lo que se mueve ================= */
 mueven(MG,...PLA.map(p=>p.g),MM.gp,RGG,CMV);
 /* ================= en la pared, una pizarra ================= */
-// Lo pidió el profesor el 27 dic 2026: a la derecha, la pared se veía sosa. Por qué una plancha entre las placas aumenta la capacidad (amp_piz.js)
+// Encargo del 27 dic 2026, para vestir la pared de la derecha. Por qué una plancha entre las placas aumenta la capacidad (amp_piz.js)
 const PIZA=pizarraM(muroG(),dibCond);

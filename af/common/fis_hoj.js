@@ -1,5 +1,5 @@
 /* ================= un bloc con un dibujo a mano, encima de la mesa ================= */
-// Lo pidió el profesor el 27 dic 2026 para Plano inclinado y Principio de Arquímedes, que no tienen pared en la que colgar una pizarra: «algún folio con algo […] que no quede tan sosa la práctica». Como en las pizarras (fis_muro.js), lo dibujado es una pregunta que se queda sin contestar, para que el alumno tenga curiosidad y la busque: al profesor le gusta que sea enigmático
+// Encargo del 27 dic 2026 para Plano inclinado y Principio de Arquímedes, que no tienen pared en la que colgar una pizarra: algo sobre la mesa, para que no quede sosa. Como en las pizarras (fis_muro.js), lo dibujado es una pregunta que se queda sin contestar, para que el alumno tenga curiosidad y la busque: al profesor le gusta que sea enigmático
 // PLU(x, semilla): rotulador y lápices de colores en el lienzo x, con las medidas en milímetros. La letra es «Nothing You Could Do», de Kimberly Geswein (SIL Open Font License 1.1), solo con las letras que se usan
 const PLU=(x,sem)=>{let se=sem;const r=()=>(se=se*16807%2147483647)/2147483647,rud=(n=61)=>{const a=Array.from({length:n},()=>r()*2-1);return t=>{const i=Math.floor(t),f=t-i,q=f*f*(3-2*f),u=a[((i%n)+n)%n],v=a[(((i+1)%n)+n)%n];return u+(v-u)*q}},
  // la línea P, cada milímetro

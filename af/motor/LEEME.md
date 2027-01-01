@@ -149,7 +149,7 @@ Volumen: lo que suena todo el rato, entre −36 y −28 LUFS; un chorro, sobre �
 
 ## Medir sobre el propio aparato (`medc.js`, `cinta.js`)
 
-El profesor no quiere ventanas de medida: «no se ve esa sensación de realidad». El calibre, la regla o la cinta salen de la mesa, van hasta la pieza y la cámara se acerca; un recuadro enseña ampliado lo que hay que leer. Al cerrar, todo vuelve a su sitio.
+El profesor no quiere ventanas de medida: les quitan realismo. El calibre, la regla o la cinta salen de la mesa, van hasta la pieza y la cámara se acerca; un recuadro enseña ampliado lo que hay que leer. Al cerrar, todo vuelve a su sitio.
 
 - `const CM=calAqui({...})`, con `cal.js` (si hay calibre) y `medc.js` en `mods`. Las opciones están explicadas al principio de `medc.js`. Hay que llamar a `CM.paso(dt)` en `paso`, a `CM.sync()` al aplicar el estado, y poner `...CM.keys` en `KEYS` y `CM.on?CM.sl():{…}` en `mcSl`.
 - Ejemplos: con el calibre, una pieza que se saca a la mesa (`af/arq`, `af/ten`), una boca por dentro (`af/vac`, `af/dar`) o una pieza que no se mueve (`af/ond`); con una regla, `af/dar` y `af/vis`; con la cinta métrica, `af/mod`.

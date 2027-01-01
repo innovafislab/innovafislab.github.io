@@ -1,6 +1,6 @@
 # «Tipos de errores», como un cuaderno de laboratorio
 
-El profesor pidió el 25 de diciembre de 2026 que `errores.html` pareciera notas tomadas a mano, porque en el laboratorio el alumno trabaja con cuaderno y bolígrafo: «muy, muy bonito estéticamente», claro y con la misma información. El texto seguido puede ir a ordenador; las fórmulas, los dibujos y las gráficas, a mano.
+El profesor pidió el 25 de diciembre de 2026 que `errores.html` pareciera notas tomadas a mano, porque en el laboratorio el alumno trabaja con cuaderno y bolígrafo: que quede muy bonito, claro y con la misma información. El texto seguido puede ir a ordenador; las fórmulas, los dibujos y las gráficas, a mano.
 
 **La página.** Un cuaderno de espiral sobre una mesa de roble. A la izquierda, en el margen, el texto impreso; a la derecha, en la hoja de cuadros, lo escrito a mano: azul para escribir, rojo para resultados y errores, naranja para las medidas sueltas y verde para las funciones de Excel. Lo de `errores.html` se cambia ya en la propia página: el CSS, el texto y el guion van dentro.
 
