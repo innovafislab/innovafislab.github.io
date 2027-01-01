@@ -15,17 +15,20 @@ const MQF=.042,KE0=.403,KA0=.10,ha=(a,b,d)=>a<b?Math.min(b,a+d):Math.max(b,a-d),
  if(m[0]===1){if(m[1]<.02){m[2]=0;m[3]=MQF}m[1]=ha(m[1],1,dt/.14);m[3]=Math.max(0,m[3]-(.05+12*m[3])*dt);if(m[3]<.008)m[2]=ha(m[2],1,dt/.20)}
  else{m[2]=ha(m[2],0,dt/.14);if(m[2]<.20)m[3]+=(.06+5*m[3])*dt;if(m[3]>.010)m[1]=ha(m[1],0,dt/.20);if(m[1]<=0)m.fill(0)}
  return true};
+// El vaivén del portapesas (pende.js): al soltarlo, al levantarlo del suelo, al pararse arriba y al colgarlo. En el suelo se queda donde ha caído. vaS, vaB: estaba en el suelo, en la balanza
+const VAI=pende(()=>mm(PLN.ye)-YP0+Math.min(D.d,PM_.Ds)-.030,{c:.9,m:.0036,g:()=>D.f===1?GR-D.L.a:GR});let vaS=false,vaB=false;
+function cuelga(dt){const s=D.d>=PM_.Ds,b=PSR.u>0;if(vaS&&!s)VAI.mece(.0013);if(vaB&&!b)VAI.mece(.0011);vaS=s;vaB=b;if(b)VAI.quieto();if(s)VAI.para();return s||b?false:VAI.paso(dt)}
 function paso(dt){if(dt<=0)return true;let mv=false;D.vg=0;const h=Math.min(dt,.05),d0=D.d;
  if(D.g!==S.g){const d=S.g-D.g,q=Math.sign(d)*Math.min(Math.abs(d),Math.max(.06,Math.min(150*dt,Math.abs(d)*(1-Math.exp(-16*dt)))));D.g=Math.abs(d)<=.06?S.g:D.g+q;D.vg=q/dt;mv=true}
  {const m=D.mi,k=ha(m[2],m[0]===1?1:KA0,dt/(m[0]===1?.20:.15));if(k!==m[2]){m[2]=k;mv=true}}if(mueve(D.me,dt))mv=true;D.pn=1-cl((D.mi[2]-KE0)/(1-KE0),0,1);
  // el pulsador ha salido del todo: el pasador está arriba y el carrito, libre
- if(D.f===4){mv=true;if(D.pn>=1){D.f=1;D.t=0}}
+ if(D.f===4){mv=true;if(D.pn>=1){D.f=1;D.t=0;VAI.mece(.0017)}}
  if(D.f===1){D.t+=h*(S.l?LENTO:1);const L=D.L;D.d=enD(L,D.t);if(!D.nu){D.x3=D.t<L.tl?D.t:L.c1;D.x4=D.t>=L.tr?L.c2:D.t>=L.tl?D.t-L.tl:0}if(L.fail&&D.t>L.tau+.15)D.hf=1;if(D.t>=L.tb+.12){D.f=2;D.w=.65}mv=true}
  else if(D.f===2){D.w-=dt;if(D.w<.30)D.me[0]=1;if(D.w<=0&&D.me[2]>=1){D.f=3;D.u=0;D.d0=D.d}mv=true}
- else if(D.f===3){D.u=Math.min(1,D.u+dt/TVU);D.d=D.d0*(1+Math.cos(Math.PI*D.u))/2;if(D.u>=1){D.f=5;D.d=0;D.hf=0;D.mi[0]=1}mv=true}
+ else if(D.f===3){D.u=Math.min(1,D.u+dt/TVU);D.d=D.d0*(1+Math.cos(Math.PI*D.u))/2;if(D.u>=1){D.f=5;D.d=0;D.hf=0;D.mi[0]=1;VAI.mece(.0007)}mv=true}
  else if(D.f===5){mv=true;if(D.pn<=0){D.f=0;D.L=null;D.me[0]=2;mcSync()}}
  D.v=(D.d-d0)/dt;tFl+=h*(S.l?LENTO:1);if(TEC.paso(dt))mv=true;
- if(CM.paso(dt))mv=true;if(PSR.paso(dt))mv=true;
+ if(CM.paso(dt))mv=true;if(PSR.paso(dt))mv=true;if(cuelga(D.f===1&&S.l?h*LENTO:h))mv=true;
  // el hilo, sin el peso, tarda un poco en quedarse quieto
  if(!PSR.u)tPu=0;else if(tPu<5){tPu+=dt;mv=true}
  wSync();return mv}
@@ -59,9 +62,11 @@ const saV=(P,k)=>{let t=false;const s=YSU+RT,m=MAS.position,x=P[k]-m.x,z=P[k+2]-
 function hilo(){const xe=mm(PLN.xe),ye=mm(PLN.ye),y=YP0-Math.min(D.d,PM_.Ds),so=Math.max(0,D.d-PM_.Ds),fl=so>.0004,sh=Math.min(.7*so,SOB),yg=y+mm(HPN);Q1.set(CAR.position.x+mm(NEW.xf)+.0021,mm(NEW.yh),0);const g=Q1.clone(),b=V3(xe,ye+RGA_,0);RUE.g.rotation.z=-(D.hf?(D.gi):(D.gi=(D.d-sh)/RGA_));HL3.m.visible=HL4.m.visible=!!D.hf;HAR.visible=!D.hf;
  if(!D.hf){tira1(tanP);Q1.set(xe+RGA_,ye,0);MAS.position.set(xe+RGA_,y,0)}
  else{const z=.0072;b.set(mm(TPN.x+20.6),mm(NEW.yl+TPN.h)+.0005,z);tira1(()=>Q2.copy(b));Q1.set(xe+.00096,ye+.00087,z);HL3.pon(b,Q1);Q2.set(mm(PLN.xe+UBO.t/2)+.0003,mm(yUP+27)+.0004,z);HL4.pon(Q1,Q2);Q1.copy(Q2);MAS.position.set(Q2.x,y,z)}
+ // al mecerse gira alrededor de donde lo deja la polea, con el hilo recto
+ const ax=VAI.ax(),az=VAI.az(),gi=so>0?0:1;MAS.position.x+=ax*(ye-y);MAS.position.z+=az*(ye-y);MAS.rotation.set(-az*gi,0,ax*gi);
  // pu: el portapesas está en la balanza o de camino. Sin su peso, el hilo se afloja y se apoya en el carril, y el extremo, con su lazo, sube hacia la polea (sp)
  const pu=PSR.u,sp=.0095*Math.min(1,pu/.12);
- Q2.set(MAS.position.x,yg+sp,MAS.position.z);HL2.pon(Q1,Q2);HLF.B.g.visible=fl||pu>0;HLZ.B.g.visible=fl;HL2.m.visible=!fl;
+ Q2.set(MAS.position.x-ax*gi*mm(HPN),yg+sp,MAS.position.z-az*gi*mm(HPN));HL2.pon(Q1,Q2);HLF.B.g.visible=fl||pu>0;HLZ.B.g.visible=fl;HL2.m.visible=!fl;
  LZO.visible=pu>0;if(pu>0){LZO.position.set(Q2.x,Q2.y-.0023,Q2.z);MAS.position.copy(ruta(RPS(),ease(pu)))}
  // flojo: los dos tramos, cada uno con lo que le toca de lo que sobra
  if(fl||pu>0){HL1.m.visible=HL5.m.visible=false;const n=!FLH.on;if(n){FLH.nace(g,b);if(fl)FLV.nace(Q1,Q2)}if(n||tFl>0){FLH.paso(tFl,g,b,g.distanceTo(b)+(fl?sh:sp),saH);FLH.pinta(X0M);if(fl){FLV.paso(tFl,Q1,Q2,Q1.distanceTo(Q2)+so-sh,saV);FLV.pinta(X0M)}}}
@@ -77,7 +82,7 @@ function crono0(){D.on=1;D.mo=2;D.fi=0;D.fp=1;D.nu=0}
 function mandoC(k){if(CRN.T[k].d)TEC.toca(CRN.T[k]);SNM.tecla();if(k==='red')D.on=D.on?0:1;else if(k==='fli')D.fi=D.fi?0:1;else if(k==='flp')D.fp=D.fp?0:1;else if(k==='mod'&&D.on)D.mo=(D.mo+1)%8;if(k==='red'||k==='cer'||k==='mod'){D.x3=D.x4=0;D.nu=1}sig()}
 function lenta(){S.l=S.l?0:1;USO.ev('lenta');sig()}
 function setP(i){if(i===S.p||!libre())return;if(CM.on)CM.hide();if(PSR.on)PSR.hide();S.p=i;USO.ev('parte-'+(i+1));sig()}
-function applyState(){PSR.fuera();Object.assign(D,{f:0,g:S.g,d:0,d0:0,v:0,t:0,L:null,pn:0,w:0,u:0,x3:0,x4:0,hf:0,gi:0});D.mi=[1,1,1,0];D.me.fill(0);crono0();PUE._x=null;wSync();invalidate()}
+function applyState(){PSR.fuera();VAI.quieto();vaS=vaB=false;Object.assign(D,{f:0,g:S.g,d:0,d0:0,v:0,t:0,L:null,pn:0,w:0,u:0,x3:0,x4:0,hf:0,gi:0});D.mi=[1,1,1,0];D.me.fill(0);crono0();PUE._x=null;wSync();invalidate()}
 function reinicio(){if(PSR.on)PSR.hide();const p=S.p;S=initState();S.p=p;applyState();mcSync()}
 // los enlaces de la lista de prácticas abren cada parte: #parte1 y #parte2
 const parteH=()=>{const m=/^#parte([12])$/.exec(location.hash);return m?+m[1]-1:-1};
@@ -170,7 +175,7 @@ limpio();
 RECU.on=true; // de cerca, cuando ya se lee en el aparato, su recuadro se retira; el de la regla no (rep: 2), porque solo él lleva la raya roja que dice dónde se lee
 //@@FILE dib.js
 //@@FILE ayu.js
-const API={AYU,MO,CDI,vieneIZ,MIZ,MDE,MQF,KE0,TEC,mandoC,VW,XF0,GMIN,GMAX,BQT,fitDesk,TPN,TBO,MF,MQ,lin,HP,D,NEW,PM_,AC0,GR,XC,CAR,CB,PUE,PB,RUE,UPO,MAS,MB,DIS,EMB,SOP,RAI,REG,TMG,CRN,CTB,LPU,HL1,HL2,HL3,HL4,HL5,HLZ,HLF,FLH,FLV,HAR,COT,HAZ,AG,A_P,A_T,A_C,A_V,AVI,CM,FIL,CAL_T,BAL,PSR,LZO,RPS,pesar,vBal,setG,setP,soltar,lenta,lanza,enD,enT,wSync,applyState,quieto,cables,rutaP,CLP,CLT,clt,cota,larg};
+const API={AYU,VAI,MO,CDI,vieneIZ,MIZ,MDE,MQF,KE0,TEC,mandoC,VW,XF0,GMIN,GMAX,BQT,fitDesk,TPN,TBO,MF,MQ,lin,HP,D,NEW,PM_,AC0,GR,XC,CAR,CB,PUE,PB,RUE,UPO,MAS,MB,DIS,EMB,SOP,RAI,REG,TMG,CRN,CTB,LPU,HL1,HL2,HL3,HL4,HL5,HLZ,HLF,FLH,FLV,HAR,COT,HAZ,AG,A_P,A_T,A_C,A_V,AVI,CM,FIL,CAL_T,BAL,PSR,LZO,RPS,pesar,vBal,setG,setP,soltar,lenta,lanza,enD,enT,wSync,applyState,quieto,cables,rutaP,CLP,CLT,clt,cota,larg};
 LNG.mas({'Parte':'Part','Montaje en 3D: un carril de aluminio de metro y medio con una regla, por el que rueda un carrito. Un hilo lo une, por encima de una polea, a un portapesas que cuelga fuera de la mesa. Un disparador de cable sujeta el carrito; una pantalla negra que lleva detrás corta el haz de una puerta fotoeléctrica en forma de horquilla, que se corre a lo largo del carril. Un cronómetro digital de cuatro ventanas, con cifras rojas, mide el tiempo hasta el corte y lo que dura. En la mesa, un calibre y una balanza':'3D setup: an aluminium track a metre and a half long with a ruler, along which a cart rolls. A thread joins it, over a pulley, to a weight hanger that hangs off the table. A cable release holds the cart; a black flag at its back cuts the beam of a fork-type light gate, which slides along the track. A digital timer with four windows and red digits measures the time until the beam is cut and how long it lasts. On the table, a caliper and a balance','Leyes de Newton':'Newton’s laws','distancias y fuerzas':'distances and forces',': espacio':': distance',': velocidad':': velocity','y tiempo':'and time','Espacio':'Distance','Velocidad':'Velocity','Puerta':'Gate','Soltar':'Release','0,2×':'0.2×','Medir Δ':'Measure Δ','Volver':'Back','Pesar':'Weigh','Colgar':'Hang','carrito':'cart','Regla en la puerta (cm)':'Ruler at the gate (cm)','El nonio del calibre, ampliado':'The caliper’s vernier, enlarged','El nonio del calibre, de cerca':'The caliper’s vernier, close up','Nonio (0,05 mm)':'Vernier (0.05 mm)','Posición de la puerta':'Position of the gate','Bajar: Posición de la puerta':'Down: Position of the gate','Subir: Posición de la puerta':'Up: Position of the gate','La regla en la puerta y las dos lecturas del cronómetro':'The ruler at the gate and the two timer readings','La regla del carril, a la altura de la puerta':'The track ruler, at the gate','Cámara lenta: el carrito va a la quinta parte de velocidad y el cronómetro sigue midiendo el tiempo real':'Slow motion: the cart moves at one fifth of the speed and the timer still measures the real time'});LNG.ini();USO.ini('newton');
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({car:1,dis:1,mas:1});

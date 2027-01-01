@@ -11,10 +11,13 @@ const D={e:0,th:0,T:0,w:0,a:0,pin:0,emb:0,ct:0,yt:GY[2],g:2,rb:0,ti:0,t1:0,mv:fa
 const masa=n=>{let m=0;for(let i=0;i<=n;i++)m+=LAB.p[i];return m},acel=()=>{const r=RG[S.g],m=masa(S.n);return m*GR*r/(HP.I+m*r*r)},gau=()=>Math.sqrt(-2*Math.log(1-rnd()*.99999))*Math.cos(6.2831853*rnd());
 // el contador de la puerta, que la práctica usa en «un impulso», y el cronómetro
 const GA=contador('pf',1),CR=cronoV(CRO,'cr',()=>D.e===1?[D.ct,!D.c2]:[S.t,false]);
-function suelta(){CR.libre();GA.cero();D.e=1;D.T=0;D.th=0;D.w=0;D.a=acel();D.pin=1;D.rb=0;D.c1=D.c2=false;D.k0=cl(gau()*.026,-.07,.07);D.k1=cl(gau()*.026,-.07,.07);S.t=0;S.d=0;D.ct=0;SNM.toma('boton',.090);sig()}
+// El vaivén del portapesas (pende.js): al soltar el plato y mientras baja, con el golpe contra el pasador, al enrollar el hilo y al colgarlo. vaM: estaba quitado, en la mesa o en la balanza
+const VAI=pende(()=>.076+RG[S.g]*D.th,{c:.7});let vaM=false;
+function cuelga(dt){const m=D.fh>0||PSR.u>0;if(vaM&&!m)VAI.mece(.0011);vaM=m;if(m){VAI.quieto();return false}return VAI.paso(dt,D.e===1?.0005:0)}
+function suelta(){VAI.mece(.0016);CR.libre();GA.cero();D.e=1;D.T=0;D.th=0;D.w=0;D.a=acel();D.pin=1;D.rb=0;D.c1=D.c2=false;D.k0=cl(gau()*.026,-.07,.07);D.k1=cl(gau()*.026,-.07,.07);S.t=0;S.d=0;D.ct=0;SNM.toma('boton',.090);sig()}
 function soltar(){SNM.abre();if(D.fh>0||PSR.on||PSR.u>0){if(PSR.on)PSR.hide();D.go=1;sig();return}if(D.e===3){D.rb=1;return}if(D.th>1e-3||D.e){enrolla(1);return}suelta()}
 // recoge el hilo: el plato vuelve atrás hasta el pasador; k: después, se suelta
-function enrolla(k){D.e=3;D.rb=k;D.T=0;D.t0=D.th;D.Tr=.42+D.th/TAU*1.05;D.ti=0;sig()}
+function enrolla(k){VAI.mece(.0009);D.e=3;D.rb=k;D.T=0;D.t0=D.th;D.Tr=.42+D.th/TAU*1.05;D.ti=0;sig()}
 function paso(dt){if(dt<=0)return true;let mv=false;D.mv=false;if(TEC.paso(dt))mv=true;if(GA.paso(dt))mv=true;if(CR.paso(dt))mv=true;if(CM.paso(dt))mv=true;if(PSR.paso(dt))mv=true;
  {const t=CM.on&&D.e===0&&D.th<1e-3&&!PSR.u?1:0;if(D.fh!==t){D.fh=cl(D.fh+(t?dt:-dt)/.60,0,1);mv=true;if(D.fh===(t?1:0))SNM.toma('pesa',.045,{r:1.5})}else if(D.go&&!t&&!CM.on&&!PSR.on&&!PSR.u){D.go=0;suelta();mv=true}}
  const dy=GY[S.g]-D.yt;if(dy){D.yt+=cl(dy,-dt*.030,dt*.030);mv=true}
@@ -26,9 +29,9 @@ function paso(dt){if(dt<=0)return true;let mv=false;D.mv=false;if(TEC.paso(dt))m
   D.ct=D.c2?S.t:D.c1?Math.max(0,D.t1+D.k1-D.k0):Math.max(0,D.T-D.k0);mv=true;D.mv=true}
  else if(D.e===3){D.T+=dt;const u=Math.min(1,D.T/D.Tr);D.th=D.t0*(1-ease(u));D.w=0;D.pin=D.th<46*DEG&&u<1&&D.t0>19*DEG?1:0;mv=true;D.mv=u<1;if(u>=1){D.th=0;D.pin=0;D.ti+=dt;if(!D.rb){D.e=0;sig()}else if(D.ti>.30)suelta()}}
  const pz=D.pin-(D.pz||0);if(Math.abs(pz)>1e-4){D.pz=(D.pz||0)+cl(pz,-dt*22,dt*22);mv=true}else D.pz=D.pin;
- if(D.vb>.004){D.vb*=Math.exp(-dt*9);D.vt=(D.vt||0)+dt;mv=true}else D.vb=0;
+ if(D.vb>.004){D.vb*=Math.exp(-dt*9);D.vt=(D.vt||0)+dt;mv=true}else D.vb=0;if(cuelga(dt))mv=true;
  wSync();return mv}
-const choque=v=>{const k=cl(v,.15,1);SNM.toma('bascula',.16*k,{r:.85})};
+const choque=v=>{const k=cl(v,.15,1);SNM.toma('bascula',.16*k,{r:.85});VAI.mece(.0013*k)};
 /* ================= todo en su sitio ================= */
 const W1=V3(),W2=V3(),W3=V3(),TPE=V3(.345,.0424,.085); // TPE: dónde se deja el portapesas para medir, de pie
 function wSync(){HILOS.pon();{const g=A0+D.th;ROT.rotation.y=-g;uGi.value.set(Math.cos(g),Math.sin(g))}DIS.p.position.y=-.0095*(D.pz||0);EMB.g.position.copy(EMB.o||(EMB.o=EMB.g.position.clone())).addScaledVector(EMB.d||(EMB.d=V3(0,1,0).applyQuaternion(EMB.g.quaternion)),-.0075*(D.pz||0));
@@ -36,14 +39,14 @@ function wSync(){HILOS.pon();{const g=A0+D.th;ROT.rotation.y=-g;uGi.value.set(Ma
  const u=(D.yt-GY[2])/(GY[0]-GY[2]),q=u<=.5?u*2:(u-.5)*2,g0=u<=.5?2:1,g1=u<=.5?1:0,r=RG[g0]+(RG[g1]-RG[g0])*q,be=QA+Math.asin(r/QD),yh=YD+D.yt,U=V3(Math.cos(be),0,Math.sin(be));POL.rotation.y=-be;POL.position.y=D.yt-GY[2];PLE.g.position.y=YD+GY[2]-PO.r;
  const quieto=D.yt===GY[S.g],s=RG[S.g]*D.th,q1=NVU-D.th/TAU,y1=yh-(quieto?.00105-.00060*q1:0);DEV.forEach((d,i)=>{const on=quieto&&i===S.g&&!D.fh;d.m.visible=on;if(on){d.m.rotation.y=-(be-Math.PI/2-A0-NVU*TAU);d.m.geometry.setDrawRange(0,Math.ceil(q1/NVU*d.S)*36)}});
  const c=V3(XQ,0,ZP).addScaledVector(U,PO.v);W1.set(r*Math.sin(be),y1,-r*Math.cos(be));W2.set(c.x,yh+.0001,c.z);HL1.pon(W1,W2);PLE.set(-s);
- const px=c.x+U.x*PO.r,pz=c.z+U.z*PO.r,yp=yh-PO.r,L=.046+s+.0016*(D.vb||0)*Math.sin((D.vt||0)*70);PES.g.position.set(px,yp-L,pz);if(D.fh)PES.g.position.copy(ruta([W1.set(px,yp-L,pz),W2.set(px+.020,yp-L+.035,pz+.022),V3(.330,.170,.165),V3(TPE.x,.080,TPE.z),TPE],ease(D.fh)));if(PSR.u>0)PES.g.position.copy(ruta([W1.set(px,yp-L,pz),W2.set(px+.012,yp-L+.022,pz+.020),V3(.372,.200,.140),V3(.398,.215,-.060),V3(.345,.150,-.250),BAL.plato().add(W3.set(0,.0424,0))],ease(PSR.u)));LZO.visible=PSR.u>0;if(LZO.visible){LZO.position.set(px,yp-L-.0023,pz);LZO.rotation.y=-be+.4}PES.g.rotation.y=-be+.4;HL1.m.visible=HL2.m.visible=HAR.visible=!D.fh;HL2.pon(W1.set(px,yp-L-.0002,pz),W2.set(px,yp,pz));PES.set(S.n);
+ const px=c.x+U.x*PO.r,pz=c.z+U.z*PO.r,yp=yh-PO.r,L=.046+s+.0016*(D.vb||0)*Math.sin((D.vt||0)*70),ax=VAI.ax(),az=VAI.az(),hx=px+ax*L,hz=pz+az*L;PES.g.position.set(hx,yp-L,hz);if(D.fh)PES.g.position.copy(ruta([W1.set(px,yp-L,pz),W2.set(px+.020,yp-L+.035,pz+.022),V3(.330,.170,.165),V3(TPE.x,.080,TPE.z),TPE],ease(D.fh)));if(PSR.u>0)PES.g.position.copy(ruta([W1.set(px,yp-L,pz),W2.set(px+.012,yp-L+.022,pz+.020),V3(.372,.200,.140),V3(.398,.215,-.060),V3(.345,.150,-.250),BAL.plato().add(W3.set(0,.0424,0))],ease(PSR.u)));LZO.visible=PSR.u>0;if(LZO.visible){LZO.position.set(px,yp-L-.0023,pz);LZO.rotation.y=-be+.4}PES.g.rotation.set(-az,-be+.4,ax,'ZXY');HL1.m.visible=HL2.m.visible=HAR.visible=!D.fh;HL2.pon(W1.set(hx,yp-L-.0002,hz),W2.set(px,yp,pz));PES.set(S.n);
  const A=A0+S.f*DEG;if(D.fa!==A){D.fa=A;const p=pol(RH,A);PTA.position.set(p.x,YH,p.z);PTA.rotation.y=Math.PI-A;cables(A)}
  SNM.pon('giro',Math.round(cl(Math.abs(D.w)/3.2,0,1)*40)/40);CHR.set(CR.txt);LED.set(GA.txt);PV.modo(GA.e.m);if(AUGON)augStep()}
 const sig=()=>{mcSync();invalidate()};
 function setF(v){v=cl(v,FMN,FMX);if(v===S.f)return;S.f=v;sig()}
 function canal(i){if(CM.on){CM.ir(i);return}if(i===S.g)return;S.g=i;if(D.th>1e-3||D.e)enrolla(0);D.mv=true;sig()}
 function setN(v){v=Math.round(cl(v,0,9));if(v===S.n)return;S.n=v;if(D.e===1||D.e===3)enrolla(0);SNM.toma('pesa',.05,{r:1.5});sig()}
-function applyState(){PSR.fuera();D.fh=D.go=0;D.e=0;D.th=0;D.T=0;D.w=0;D.pin=D.pz=0;D.rt=false;D.yt=GY[S.g];D.fa=null;GA.nuevo();GA.fin(S.d);CR.libre();D.cr.h=0;wSync();CM.sync();invalidate()}
+function applyState(){PSR.fuera();VAI.quieto();vaM=false;D.fh=D.go=0;D.e=0;D.th=0;D.T=0;D.w=0;D.pin=D.pz=0;D.rt=false;D.yt=GY[S.g];D.fa=null;GA.nuevo();GA.fin(S.d);CR.libre();D.cr.h=0;wSync();CM.sync();invalidate()}
 function reinicio(){if(CM.on)CM.hide();if(PSR.on)PSR.hide();const p=S.p;S=initState();S.p=p;applyState();mcSync()}
 // cada parte es otra ficha del mismo montaje: al pasar de una a otra no se mueve nada
 function setP(i){if(i===S.p)return;S.p=i;sig()}
@@ -102,7 +105,7 @@ RECU.on=true;
 for(const k in KEYS)if(KEYS[k].tap)KEYS[k].des=1;
 //@@FILE dib.js
 //@@FILE ayu.js
-const API={PAR,setP,AYU,AYZ,GA,CR,PV,TEC,LUZ,CAL_T,CRO,ALI,D,CM,PSR,BAL,HP,RG,setF,setN,canal,soltar,enrolla,acel,masa,wSync,LED,SNM,applyState};
+const API={PAR,setP,AYU,VAI,AYZ,GA,CR,PV,TEC,LUZ,CAL_T,CRO,ALI,D,CM,PSR,BAL,HP,RG,setF,setN,canal,soltar,enrolla,acel,masa,wSync,LED,SNM,applyState};
 LNG.mas({'Parte':'Part',': ángulo':': angle',': velocidad':': velocity',': aceleración':': acceleration','Momento y momento angular':'Torque and angular momentum','momentos':'torques','Pequeño':'Small','Mediano':'Medium','Grande':'Large','Soltar':'Release','Medir canal':'Measure groove','Pesar':'Weigh','Volver':'Back','Puerta':'Gate','Contador Δ':'Counter Δ','Ángulo':'Angle','Nonio (0,05 mm)':'Vernier (0.05 mm)','Canal del hilo':'Groove of the thread','Abertura del calibre':'Opening of the caliper','Posición de la puerta fotoeléctrica':'Position of the light gate','Pesas de un gramo en el portapesas':'One-gram weights on the hanger','El nonio del calibre, ampliado':'The vernier of the caliper, enlarged','El nonio del calibre, de cerca':'The vernier of the caliper, close up','La escala del plato vista desde arriba; la línea roja marca el haz de la puerta':'The scale of the turntable seen from above; the red line marks the beam of the gate','El ángulo de la puerta, el contador y el cronómetro, de cerca':'The angle of the gate, the counter and the stopwatch, close up','Montaje en 3D: un plato blanco con sectores azules y escala en grados gira sobre unos rodamientos, en un trípode; un hilo enrollado en su eje pasa por una polea negra sujeta al canto de la mesa y sostiene un portapesas; un disparador con cable retiene la pantalla del borde del plato y, alrededor, se mueve una puerta fotoeléctrica con contador':'3D setup: a white turntable with blue sectors and a scale in degrees turns on ball bearings, on a tripod; a thread wound around its axle goes over a black pulley clamped to the edge of the table and holds a weight hanger; a cable release holds the screen on the rim of the turntable and, around it, a light gate with a counter can be moved'});for(let i=0;i<10;i++)LNG.mas({['Pesas: '+i]:'Weights: '+i});LNG.ini();
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({pla:1,dis:1});

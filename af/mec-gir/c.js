@@ -15,7 +15,10 @@ const GA=contador('pf',2),CR=cronoV(CRO,'cr',()=>S.p?D.e===5&&!D.vt?[Math.max(0,
 const clinc=(k=1,d=0)=>SNM.toma('pesa',.040*k,{r:1.45,en:d});
 /* ----- parte 1 ----- */
 const HS=y=>S.h-y;
-function suelta(){D.e=1;D.T=0;D.y0=S.h;D.k0=gau()*.024;D.k1=gau()*.024;S.t=0;D.sl=0;CR.libre();sig()}
+// El vaivén de la pesa (pende.js): al soltarla y mientras baja, al levantarla del suelo y al pararse arriba. En el suelo se queda donde ha caído. vaS: estaba en el suelo
+const VAI=pende(()=>YE+H0-D.y-LCR*.3,{c:.7});let vaS=false;
+function cuelga(dt){const s=D.y<=0;if(vaS&&!s)VAI.mece(.0012);vaS=s;if(s){VAI.para();return false}return VAI.paso(dt,D.e===1?.0005:0)}
+function suelta(){VAI.mece(.0016);D.e=1;D.T=0;D.y0=S.h;D.k0=gau()*.024;D.k1=gau()*.024;S.t=0;D.sl=0;CR.libre();sig()}
 function sube(k){D.e=3;D.T=0;D.y0=D.y;D.s0=D.sl;D.rb=k;D.ti=0;D.Tr=.35+.95*Math.abs(S.h-D.y);D.w=0;sig()}
 function soltar(){SNM.abre();if(D.e===3){D.rb=1;return}if(D.e||D.sl||Math.abs(D.y-S.h)>1e-4){sube(1);return}suelta()}
 function setH(v){v=cl(v,HMN,HMX);if(v===S.h&&!D.e)return;S.h=v;if(D.e){D.e=0;D.w=0;S.t=0}D.sl=0;sig()}
@@ -38,14 +41,14 @@ const principal=()=>S.p?colgar():soltar();
 function setR(i){S.r=i;sig()}
 function setPart(i){if(i===S.p)return;SNM.abre();S.p=i;entra();CM.sync();vista()}
 // al entrar en una parte: en la primera, la pesa sujeta a su altura; en la segunda, la cuerda enrollada, y el eje vencido, si aún no se ha equilibrado; si ya lo está, se tira de la cuerda y la puerta mide
-function entra(){S.m=S.p?3:S.m===3?0:S.m;Object.assign(D,{e:0,y:S.h,sl:0,T:0,rb:0,ti:0,w:0,a:0,u:0,g:0,gt:0,c:0,ct:0,ph:0,pi:0,ar:0,go:0,nx:0,cu:0,dv:0,np:0,vt:0,su:0,pv:0,co:0});GA.nuevo();CR.libre();if(!S.p){D.u=1.3+D.y/(TAU*HP.r);D.a=-TAU*D.u}else if(Math.abs(S.cx)>TOX)Object.assign(D,{e:4,u:UT,a:-Math.PI/2-TAU*UT,pi:S.cx<0?TPA:-TPD});else{D.e=12;D.u=UT;D.T=-.55;D.wf=TAU*(9.7+1.6*rnd());D.a=-Math.PI/2-TAU*UT}coloca();wSync();LUZ.todo()}
+function entra(){VAI.quieto();vaS=false;S.m=S.p?3:S.m===3?0:S.m;Object.assign(D,{e:0,y:S.h,sl:0,T:0,rb:0,ti:0,w:0,a:0,u:0,g:0,gt:0,c:0,ct:0,ph:0,pi:0,ar:0,go:0,nx:0,cu:0,dv:0,np:0,vt:0,su:0,pv:0,co:0});GA.nuevo();CR.libre();if(!S.p){D.u=1.3+D.y/(TAU*HP.r);D.a=-TAU*D.u}else if(Math.abs(S.cx)>TOX)Object.assign(D,{e:4,u:UT,a:-Math.PI/2-TAU*UT,pi:S.cx<0?TPA:-TPD});else{D.e=12;D.u=UT;D.T=-.55;D.wf=TAU*(9.7+1.6*rnd());D.a=-Math.PI/2-TAU*UT}coloca();wSync();LUZ.todo()}
 function paso(dt){if(dt<=0)return true;let mv=TEC.paso(dt);if(CR.paso(dt))mv=true;if(CM.paso(dt))mv=true;const ds=dt*VEL[S.r],va=(k,to,v)=>{const d=to-D[k];if(d){D[k]=Math.abs(d)<=v*dt?to:D[k]+Math.sign(d)*v*dt;mv=true}};D.dv=0;const a0=D.a;
  if(!S.p){const r=HP.r;
   if(D.e===0)va('y',S.h,2.4);
   else if(D.e===1){D.T+=ds;const a=acel(),tf=Math.sqrt(2*D.y0/a);D.w=a*Math.min(D.T,tf)/r;if(D.T>=tf){D.y=0;D.e=2;D.T-=tf;S.t=Math.max(.01,Math.round((tf+D.k1-D.k0)*100)/100);suelo(a*tf);sig()}else D.y=D.y0-.5*a*D.T*D.T;mv=true}
   else if(D.e===2){if(D.w>0){const n=Math.min(ds,D.w/30);D.sl+=(D.w-15*n)*n*r;D.w=Math.max(0,D.w-30*ds);mv=true}}
-  else if(D.e===3){D.T+=dt;const u=Math.min(1,D.T/D.Tr),k=ease(u);D.y=D.y0+(S.h-D.y0)*k;D.sl=D.s0*(1-Math.min(1,u*4));mv=true;if(u>=1){D.y=S.h;D.ti+=dt;if(!D.rb){D.e=0;sig()}else if(D.ti>.34)suelta()}}
-  D.u=1.3+(D.y-D.sl)/(TAU*r);D.a=-TAU*D.u}
+  else if(D.e===3){D.T+=dt;const u=Math.min(1,D.T/D.Tr),k=ease(u);D.y=D.y0+(S.h-D.y0)*k;D.sl=D.s0*(1-Math.min(1,u*4));mv=true;if(u>=1){if(!D.ti)VAI.mece(.0006);D.y=S.h;D.ti+=dt;if(!D.rb){D.e=0;sig()}else if(D.ti>.34)suelta()}}
+  D.u=1.3+(D.y-D.sl)/(TAU*r);D.a=-TAU*D.u;if(cuelga(D.e===1?ds:dt))mv=true}
  else{
   if(D.e===12){if(D.T<0){D.T+=dt;mv=true}else{const f=D.wf/TAU,Tp=2*UT/f;D.T=Math.min(Tp,D.T+dt);const x=D.T/Tp;D.w=D.wf*x;D.u=UT*(1-x*x);D.a=-Math.PI/2-TAU*D.u;mv=true;if(x>=1){D.u=0;D.e=13;D.co=0;D.T=0;D.cu=.05+UT*TAU*HP.r}}}
   else{if(D.w>0&&D.e!==11){const k=D.e===10?1:0,w0=D.w;D.w=k?Math.max(0,D.w-dt*150):Math.max(0,D.w-ds*(D.w/HP.tau+.04));if(D.w<.25&&!k)D.w=0;D.a+=(w0+D.w)/2*(k?dt:ds);mv=true}
@@ -80,8 +83,8 @@ function wSync(){HILOS.pon();const p=S.p,X=PX[p],r=HP.r+.00045,a=D.a;
  // de prisa, la lengüeta se ve como un arco borroso
  {const f=b>.30;FLG.g.visible=!f;FAN.m.visible=f;if(f){FAN.u.uA.value=a%TAU;FAN.u.uW.value=Math.min(6.4,b*1.6);FAN.u.uK.value=1}}
  const ye=XHI-.0040+PAS*D.u;const kc=!p?0:D.e===4?0:D.co&&D.T<0?ease(1+D.T/.55):1;HEL.pon(D.u,-Math.PI/2*kc);HNU.visible=HSE.visible=HLg.m.visible=false;
- if(!p){const x=X+ye,y=-H0+D.y+LCR,z=PZE[0]+r,s=D.sl;PES.position.set(x,y,z);PES.rotation.y=0;HLg.m.visible=HNU.visible=true;const l=s>.002;HSE.visible=l;HLg.pon(W1.set(x+(l?.0084:0),y-(l?0:.0006),z),W2.set(x,YE,z));if(l){HSE.position.set(x+.0042,y,z);HSE.scale.y=s/2}HNU.position.set(x,y-.0004,z);uSU.uP.value.set(x,D.y,z)}
-  else{// cuerda: el tramo del que se tira, hacia delante
+ if(!p){const y=-H0+D.y+LCR,gi=D.y>0?1:0,ax=VAI.ax(),az=VAI.az(),xt=X+ye,zt=PZE[0]+r,x=xt+ax*(YE-y),z=zt+az*(YE-y),s=D.sl;PES.position.set(x,y,z);PES.rotation.set(-az*gi,0,ax*gi);HLg.m.visible=HNU.visible=true;const l=s>.002;HSE.visible=l;HLg.pon(W1.set(x+(l?.0084:0),y-(l?0:.0006),z),W2.set(xt,YE,zt));if(l){HSE.position.set(x+.0042,y,z);HSE.scale.y=s/2}HNU.position.set(x,y-.0004,z);uSU.uP.value.set(x+ax*gi*LCR,D.y,z+az*gi*LCR)}
+  else{PES.rotation.x=PES.rotation.z=0;// cuerda: el tramo del que se tira, hacia delante
    // antes de tirar, su extremo cuelga por delante del tambor
    const q=D.e===4||D.e===12||D.e===13;if(q){const l=.05+(UT-D.u)*TAU*HP.r,o=D.e===13?D.cu-l:0,a=Math.PI/2*kc,d=kc<1?W3.set(0,-1,0).lerp(DCU,kc).normalize():DCU,c=Math.cos(D.pi),s=Math.sin(D.pi),y=r*Math.sin(a);W1.set(X+ye*c-y*s,YE+ye*s+y*c,r*Math.cos(a)).addScaledVector(d,o);W2.copy(W1).addScaledVector(d,l);HLg.m.visible=HNU.visible=true;HLg.pon(W1,W2);HNU.position.copy(W2)}
    // pesa: de la mesa a la ranura de atrás, y con el eje cuando está colgada
@@ -162,7 +165,7 @@ RECU.on=true;
 for(const k in KEYS)if(KEYS[k].tap)KEYS[k].des=1;
 //@@FILE dib.js
 //@@FILE ayu.js
-const API={setCx,equ,CNB,TPA,TPD,TOX,AYU,AYZ,GA,CR,PVG,TEC,aCero,modoP,LUZ,CAL_T,RGG,D,CM,HP,GM,GIR,CAB,EJE,DIS,DB,TB,CB,EB,CNB,BB,VB,VAR,PES,PSB,REG,PTA,ALI,CRO,FAN,FLG,HEL,HLg,SUE,ZOC,PFB,RB,setH,setPart,setR,soltar,tirar,medir,colgar,vuelve,acel,OMP,wSync,coloca,LED,SNM,applyState,vista,H0,YE,PX};
+const API={setCx,equ,VAI,CNB,TPA,TPD,TOX,AYU,AYZ,GA,CR,PVG,TEC,aCero,modoP,LUZ,CAL_T,RGG,D,CM,HP,GM,GIR,CAB,EJE,DIS,DB,TB,CB,EB,CNB,BB,VB,VAR,PES,PSB,REG,PTA,ALI,CRO,FAN,FLG,HEL,HLg,SUE,ZOC,PFB,RB,setH,setPart,setR,soltar,tirar,medir,colgar,vuelve,acel,OMP,wSync,coloca,LED,SNM,applyState,vista,H0,YE,PX};
 LNG.mas({'El giróscopo':'The gyroscope','momentos':'torques','Parte':'Part',': momento de inercia':': moment of inertia',': precesión':': precession','Velocidad':'Speed','Pesa: altura':'Weight: height','Altura':'Height','Soltar':'Release','Colgar la pesa':'Hang the weight','Soltar el eje':'Release the axle','Parar':'Stop','Tirar de la cuerda':'Pull the cord','Medir':'Measure','Medir piezas':'Measure parts','Volver':'Back','Abertura':'Opening','Regla':'Ruler','Contador':'Counter','Cronómetro':'Stopwatch','Borde izquierdo (cm)':'Left edge (cm)','Borde derecho (cm)':'Right edge (cm)','Ranura (cm)':'Groove (cm)','Pivote (cm)':'Pivot (cm)','Nonio (0,05 mm)':'Vernier (0.05 mm)','Lo que se mide':'What is measured','Contrapeso':'Counterweight','Posición del contrapeso':'Position of the counterweight','Inclinación (°)':'Tilt (°)','El puntero, delante de la escala de inclinación del eje':'The pointer, in front of the tilt scale of the axle','Posición de la regla':'Position of the ruler','Abertura del calibre':'Opening of the caliper','Altura de la pesa':'Height of the weight','Velocidad de la imagen':'Speed of the image','El nonio del calibre, ampliado':'The vernier of the caliper, enlarged','El nonio del calibre, de cerca':'The vernier of the caliper, close up','Un extremo, junto a la regla, ampliado':'One end, next to the ruler, enlarged','El otro extremo, junto a la regla, ampliado':'The other end, next to the ruler, enlarged','Los dos extremos, junto a la regla, de cerca':'Both ends, next to the ruler, close up','Montaje en 3D: un giróscopo con un disco de color crema en un eje de acero y un contrapeso en el otro extremo, sobre una base azul; en la primera parte, una pesa cuelga de un hilo enrollado en su tambor, fuera de la mesa, junto a una regla vertical apoyada en el suelo; en la segunda, el eje queda libre y una puerta fotoeléctrica mide la rotación del disco':'3D setup: a gyroscope with a cream disc on a steel axle and a counterweight at the other end, on a blue base; in the first part, a weight hangs from a thread wound on its drum, beyond the edge of the table, next to a vertical ruler standing on the floor; in the second one, the axle is free and a light gate measures the rotation of the disc','La base de la pesa, delante de la regla':'The base of the weight, in front of the ruler','La regla, el cronómetro y el contador de la puerta, de cerca':'The ruler, the stopwatch and the counter of the gate, close up'});LNG.ini();
 // El doble clic acerca la vista donde no hay nada que pulsar (motor/core.js, KEYS[k].dcl). Lo que no sigue la regla: 1, o una función, donde sí acerca aunque responda a un toque; 0, un mando que solo se arrastra
 dclPon({pes:()=>!S.p,pf:1,cal:()=>S.p===1,csl:()=>S.p===1});
