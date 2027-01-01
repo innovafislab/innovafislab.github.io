@@ -53,7 +53,7 @@ function wSync(){const a=rad(D.al),c=Math.cos(a),s=Math.sin(a);PLA.rotation.z=a;
 const sig=()=>{mcSync();invalidate()};
 function setAl(v){v=cl(v,0,AMX);if(v===S.al)return;S.al=v;sig()}
 function setN(v){v=Math.round(cl(v,0,NP));if(v===S.n)return;S.n=v;USO.ev('pesas');sig()}
-function setP(i){if(i===S.p)return;S.p=i;S.c=0;USO.ev('parte-'+(i+1));sig()}
+function setP(i){if(i===S.p)return;S.p=i;S.c=0;USO.ev('parte-'+(i+1));sig();encuadra()}
 // el cero: el botón aparta el carro (o desengancha el de 5 N) y afloja la tuerca; el deslizador enrosca el gancho de arriba
 function setC(v){v=v?1:0;if(v===S.c)return;S.c=v;USO.ev('cero');sig()}
 function setZ(v){const k=S.p?'z5':'z2';if(v===S[k])return;S[k]=v;sig()}
@@ -64,7 +64,7 @@ function reinicio(){const p=S.p;S=initState();S.p=p;applyState();mcSync()}
 function sesLoad(s,x,f){if((x.c||'')!==LAB.c)return;S={p:Math.round(f('p',0,1,0)),al:f('al',0,AMX,20),n:Math.round(f('n',0,NP,0)),z2:f('z2',...CRO2,0),z5:f('z5',...CRO5,1.6),c:0}}
 
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[-.30,.27],T:[-.30,.34],P:[-.26,.22]};
+const VW={S:[-.30,.27],T:[-.69,.375],P:[-.26,.22]};
 // en el móvil en vertical, el montaje va girado hacia la ventana, con el transportador casi de frente y el extremo que se levanta más cerca; las pesas y el dinamómetro de 5 N, delante
 function layout(){const t=TALL,b=t?-.62:.05;box.classList.toggle('vert',t);MO.rotation.y=b;MO.position.set(t?-.270:-.330,0,t?-.235:-.045);MO.updateMatrixWorld(true);const w=(x,z)=>{const q=MO.localToWorld(V3(mm(x),0,mm(z)));return [q.x,q.z]};
  Q5.setFromAxisAngle(V3(0,1,0),V0().az-b);coloca(t?[[...w(190,112),.3],[...w(226,126),-.5],[...w(262,110),.9],[...w(298,124),-.2]]:[[...w(138,128),.3],[...w(176,142),-.5],[...w(214,126),.9],[...w(252,140),-.2]],t?[...w(330,190),b+.10]:[...w(455,150),b+.05]);{const c=t?[...w(420,120),b+.35]:[...w(552,90),b+.04];SPC.p.set(c[0],.0002,c[1]);SPC.q.setFromAxisAngle(V3(0,1,0),c[2])}wSync()}
@@ -74,22 +74,24 @@ for(let i=0;i<NP;i++){tag(PES_[i].B,'w'+i);KEYS['w'+i]={des:1,tap(){if(D.s||D.q>
 tag(PB,'pla');tag(PZ,'pla');tag(MB,'pla');tag(CAR.B,'car');for(const q of CAR.R)tag(q.B,'car');for(const [d,k,g] of[[D2,'d2',D2G],[D5,'d5',D5G]]){for(const q of[d.B,d.S,d.Z,d.N])tag(q,k);const q=new THREE.Mesh(new THREE.CylinderGeometry(DT.R+.001,DT.R+.001,DT.L,16,1).translate(0,-DT.T0-DT.L/2,0),new THREE.MeshBasicMaterial({visible:false}));q.userData={k,pick:true,noFit:true,noFis:true};g.add(q)}
 tag(BAS,'tra');tag(HOJ.B,'hoj');
 // la hoja, a la derecha del plano, donde se mira más desde arriba y se lee mejor; si no cabe, detrás, a la izquierda, sin que la tape el recuadro del dinamómetro de 5 N, que sale en la segunda parte
-cabeH(HOJ,t=>t?[[-.20,-.73,-.05,1.2]]:[...[[.56,-.02,1.15],[.51,-.005,1.02],[.475,.01,.95],[.485,-.005,.95],[.495,-.02,.95],[.505,-.035,.95],[.47,.01,.85],[.49,-.02,.85]].map(([x,z,k])=>[x,z,-.62,k]),...[1.2,1,.85,.7].flatMap(k=>Array.from({length:12},(_,i)=>[-.50+i*.012,-.47,-.07,k]))],{mas(){if(TALL||PM())return [];const e=$('#pinV'),c=getComputedStyle(e),q=getComputedStyle($('#pinV .r3')),x=parseFloat(c.left),y=parseFloat(c.top);return [[x,y,x+parseFloat(q.width)+4,y+Math.max(parseFloat(q.minHeight)||0,Math.min(parseFloat(q.height),parseFloat(q.maxHeight)||1e4))+26]]}});
+cabeH(HOJ,t=>t?[[0.05,-0.627,-0.64,1.1]]:[...[[.56,-.02,1.15],[.51,-.005,1.02],[.475,.01,.95],[.485,-.005,.95],[.495,-.02,.95],[.505,-.035,.95],[.47,.01,.85],[.49,-.02,.85]].map(([x,z,k])=>[x,z,-.62,k]),...[1.2,1,.85,.7].flatMap(k=>Array.from({length:12},(_,i)=>[-.50+i*.012,-.47,-.07,k]))],{mas(){if(TALL||PM())return [];const e=$('#pinV'),c=getComputedStyle(e),q=getComputedStyle($('#pinV .r3')),x=parseFloat(c.left),y=parseFloat(c.top);return [[x,y,x+parseFloat(q.width)+4,y+Math.max(parseFloat(q.minHeight)||0,Math.min(parseFloat(q.height),parseFloat(q.maxHeight)||1e4))+26]]}});
 KEYS.hoj={dbl:()=>HOJ.vista()};
 const HLG={pla:[PB],car:[CAR.B,...CAR.R.map(q=>q.B)]};
 // el encuadre es el mismo en las dos partes y con cualquier ángulo hasta AEN: con más, el dinamómetro de 2 N ya no llega a sostener el carro con sus cuatro pesas. Si el plano está más levantado, «Vista inicial» lo tiene en cuenta
 const AEN=38;for(const g of[PLA,VAR,D5G])g.userData.noFit=true;
-DESK.more=()=>{const o=[],G=TALL||PM(),A=S.al>AEN+2?[0,15,30,45,S.al]:[0,10,20,30,AEN],M=A[4],q=(a,u,v,z)=>{const c=Math.cos(a),s=Math.sin(a);o.push(MO.localToWorld(V3(u*c-v*s,mm(PLI.h)+u*s+v*c,z||0)))};for(const g of A){const a=g*DEG;q(a,mm(PLI.u1),.020,.032);q(a,mm(PLI.u1),-.009,-.032);q(a,mm(PLI.ud)+.004,mm(PLI.vd))}
- if(G)for(const [g,k] of TALL?[[0,.93],[10,.93],[20,.93],[34,.93]]:[[0,.91],[15,.91],[30,.91],[M,.88]]){const a=g*DEG,t=DT.g+N5(masa(2),a)/K5;for(const e of[.4,.7,1])q(a,UC0-F2(masa(2),a)/K2,VC+t*k*e)}
+DESK.more=()=>{const o=[],G=TALL||PM(),A=S.al>AEN+2?[0,15,30,45,S.al,...(TALL?[S.al-3,S.al+3]:[])]:[0,10,20,30,AEN],M=A[4],q=(a,u,v,z)=>{const c=Math.cos(a),s=Math.sin(a);o.push(MO.localToWorld(V3(u*c-v*s,mm(PLI.h)+u*s+v*c,z||0)))};for(const g of A){const a=g*DEG;q(a,mm(PLI.u1),.020,.032);q(a,mm(PLI.u1),-.009,-.032);q(a,mm(PLI.ud)+.004,mm(PLI.vd))}
+ if(G&&(S.p||!TALL))for(const [g,k] of TALL?[[0,1],[10,1],[20,1],[30,1],...(M>AEN?[[M,1]]:[])]:[[0,.91],[15,.91],[30,.91],[M,.88]])for(const n of TALL?[0,NP]:[2]){const a=g*DEG,t=DT.g+N5(masa(n),a)/K5;for(const e of[.4,.7,1])q(a,UC0-F2(masa(n),a)/K2,VC+t*k*e)}
  // el de 5 N, tumbado en la mesa, por encima de los recuadros
- if(TALL){const Y=V3(0,1,0).applyQuaternion(REP.q);for(const k of[0,.5,1])o.push(REP.p.clone().addScaledVector(Y,.012-k*(DT.T0+DT.L+.075)).setY(0))}
+ if(TALL&&!S.p){const Y=V3(0,1,0).applyQuaternion(REP.q);for(const k of[0,.5,1])o.push(REP.p.clone().addScaledVector(Y,.012-k*(DT.T0+DT.L+.075)).setY(0))}
  // en el portátil, los recuadros van en una franja arriba: la varilla queda por debajo, y el dinamómetro de 5 N, por debajo de los botones
  if(!G){const alto=y=>o.push(MO.localToWorld(V3(.36,y,0)));for(const g of[0,20,AEN]){const a=g*DEG,x=mm(PLI.uv)*Math.cos(a)-mm(PLI.xv),y=mm(PLI.h-PLI.yv)+mm(PLI.uv)*Math.sin(a);alto(mm(PLI.yv)+y/Math.hypot(x,y)*mm(PLI.Lv)+.125)}
   for(const g of[0,15,26,34]){const a=g*DEG;alto(mm(PLI.h)+(UC0-F2(masa(0),a)/K2)*Math.sin(a)+(VC+DT.g+N5(masa(0),a)/K5)*Math.cos(a)+.030)}
   if(S.al>AEN+2)alto(mm(PLI.h)+(mm(PLI.ud)+.004)*Math.sin(M*DEG)+.150)}
  return o};
 // con el plano más levantado que AEN, otro encuadre (la vista de partida se guarda según cuántos puntos hay en DESK.extra)
-MC.push(()=>{const n=S.al>AEN+2?Math.round(S.al):0;if(DESK.extra.length!==n)DESK.extra=Array(n).fill(V3(0,.02,0))});
+MC.push(()=>{const n=(S.al>AEN+2?Math.round(S.al):0)+(TALL&&S.p?100:0);if(DESK.extra.length!==n)DESK.extra=Array(n).fill(V3(0,.02,0))});
+// de pie, al cambiar de parte la vista va a la suya, si no se ha movido
+const encuadra=()=>{if(!TALL||touched||!DESK.ready)return;const v=fitV0();D0=v.dist;TG0.copy(v.tg);flyTo(v.tg,v.dist,v.az,v.el);touched=false};
 // el panel, siempre arriba a la derecha
 pisa=(f=>()=>mcBox.classList.contains('bt')||f())(pisa);cabeCol=()=>false;
 
