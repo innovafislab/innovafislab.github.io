@@ -2568,7 +2568,7 @@ const BAL=balL(SC);BAL.g.userData.noFit=true;
 
 /* ================= cada aparato en su sitio, y las gomas y los cables que los unen ================= */
 // [x, z, giro]: o, matraz y soporte (el tubo, siempre en el origen); b, botella; p, bomba; t, tubo secador; c, cronómetro; k, calibre; w, balanza; a, barómetro, [x, y] en la pared; e, giro del tubo acodado; l, hacia qué lado sale la llave. Una disposición apaisada (S) y otra para el móvil en vertical (T)
-const LAY={S:{o:[0,0,0],b:[-.2350,-.0500,10*DEG],e:47*DEG,l:1,p:[-.1220,-.2050,5*DEG],t:[-.3320,-.0520,-79*DEG],a:[-.1260,.3080],c:[.2300,.1420,-10*DEG],k:[-.0180,.1760,5*DEG],w:[.3230,.0240,-7*DEG]},
+const LAY={S:{o:[0,0,0],b:[-.2350,-.0500,10*DEG],e:47*DEG,l:1,p:[-.1220,-.2050,5*DEG],t:[-.3320,-.0520,-79*DEG],a:[-.1260,.3080],c:[.2300,.1420,-10*DEG],k:[-.0180,.1760,5*DEG],w:[.2640,-.0220,-7*DEG]},
  // en el móvil, de pie, de frente, como en el portátil, y repartido a todo el ancho (encargo del profesor, 31 dic 2026): la bomba a la izquierda, detrás de su goma; el calibre, la balanza y el cronómetro, delante; el barómetro y la lámina, encima
  T:{o:[0.0300,-0.0200,0],b:[-.1250,-.0200,10*DEG],e:47*DEG,l:1,p:[-.2350,-.1650,80*DEG],t:[-.2350,-.0070,-82*DEG],a:[.0010,.3740],c:[.1950,.1500,-8*DEG],k:[-.2000,.2150,6*DEG],w:[.0500,.2450,4*DEG]}};
 const MLA=(L,k)=>MX(L[k][0],0,L[k][1],0,L[k][2]),PT=(m,x,y,z)=>{const v=V3(x,y,z).applyMatrix4(m);return [v.x,v.y,v.z]};
