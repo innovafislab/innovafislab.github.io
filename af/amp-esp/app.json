@@ -32,7 +32,8 @@
   "amp_vel.js",
   "tfe_ayu.js",
   "ayu_gen.js", "amp_ayt.js",
-  "mueble_va.js"
+  "mueble_va.js",
+  "amp_sala.js", "luz_btn.js"
  ],
  "aug": "Ver corriente|y campo",
  "augsvg": "<svg width=\"24\" height=\"10\" viewBox=\"0 0 24 10\" aria-hidden=\"true\"><circle cx=\"2.5\" cy=\"5\" r=\"2\" opacity=\".35\"/><circle cx=\"8.5\" cy=\"5\" r=\"2.3\" opacity=\".65\"/><circle cx=\"15\" cy=\"5\" r=\"2.6\"/><path d=\"M19.5 1.5 L22.5 5 L19.5 8.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>",

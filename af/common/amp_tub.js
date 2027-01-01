@@ -13,7 +13,7 @@ const TBP=(()=>{const {R}=TB,xs=.0745,rs=Math.sqrt(R*R-xs*xs),rn=.0268,A=[],a0=M
  const c=[xs+(rs-rn)/(xs/R)*(rs/R),rn],e=[.0850,rn],Q=[];for(let i=1;i<=9;i++){const t=i/9,u=1-t,x=u*u*xs+2*u*t*c[0]+t*t*e[0],r=u*u*rs+2*u*t*c[1]+t*t*e[1],dx=2*u*(c[0]-xs)+2*t*(e[0]-c[0]),dr=2*u*(c[1]-rs)+2*t*(e[1]-c[1]),l=Math.hypot(dx,dr);Q.push([x,r,-dr/l,dx/l])}return [...Q.slice().reverse().map(q=>[-q[0],q[1],-q[2],q[3]]),...A,...Q]})();
 const G_AMP=(()=>{const n=84,m=TBP.length,P=[],N=[],I=[];for(let i=0;i<=n;i++){const t=i/n*2*Math.PI,c=Math.cos(t),s=Math.sin(t);for(const [x,r,nx,nr] of TBP){P.push(x,r*c,r*s);N.push(nx,nr*c,nr*s)}}for(let i=0;i<n;i++)for(let j=0;j<m-1;j++){const a=i*m+j,b=a+m;I.push(a,b,a+1,a+1,b,b+1)}return geo(P,N,I)})();
 // Se dibuja en dos veces. Primero, las caras de atrás: lo que hay al otro lado, desviado por las dos paredes (poco en el centro y mucho en el borde), y el reflejo de la pared del fondo, que es cóncava y lo da invertido. Encima, las caras de delante, con sus dos reflejos, el de la cara de fuera y el de la de dentro. En todos ellos se ven, además de la sala, los aros de las bobinas y los cuellos del tubo, calculados con sus medidas
-const AMU={uIL:{value:new THREE.Matrix4()},uML:{value:new THREE.Matrix4()},uAr:{value:V3()},uAz:{value:V3()},uAy:{value:.006}};
+const AMU={uAl:{value:new THREE.Vector4()},uIL:{value:new THREE.Matrix4()},uML:{value:new THREE.Matrix4()},uAr:{value:V3()},uAz:{value:V3()},uAy:{value:.006}};
 {const w=E0V.map(v=>v/Math.PI),a=lin('#5e1f1b').toArray(),b=lin('#23274f').toArray();AMU.uAr.value.set(...w.map((v,i)=>v*(a[i]*1.1+.008)));AMU.uAz.value.set(...w.map((v,i)=>v*(b[i]*1.0+.012)))}
 const AMG=`varying vec3 vW,vL,vN;uniform mat4 uIL,uML;uniform vec3 uAr,uAz;uniform float uAy;float gT;
 const float RI=${HB.Ri.toFixed(5)},RO=${HB.Ro.toFixed(5)},ZE=${HB.e.toFixed(5)},HW=${(HB.w/2).toFixed(5)},KR=${(TB.R/(TB.R-TB.t)).toFixed(5)};
@@ -34,14 +34,17 @@ vec3 fondo(vec3 p,vec3 d){vec3 a=(uIL*vec4(p,1.)).xyz,e=normalize(mat3(uIL)*d);v
  if(h)t=gT;else{if(d.y<-1e-4){float s=p.y/-d.y;vec2 w=p.xz+d.xz*s;if(w.x>uTb.x&&w.x<uTb.z&&w.y>uTb.y&&w.y<uTb.w)t=s;}if(t>1.59&&d.z<-.05)t=clamp((uTb.y-.11-p.z)/d.z,.05,1.6);}
  vec3 q=p+d*t;if(uOr<.5){vec3 ojo=(uIL*vec4(uCm,1.)).xyz,l=(uIL*vec4(q,1.)).xyz;l=libre(ojo,h?mix(ojo,l,.97):l);if(tp){if(h)return tm(o.rgb);q=(uML*vec4(l,1.)).xyz;}}return bgAt(q,d,1e-4);}
 `;
-const ampAt=()=>wetMat({side:THREE.BackSide,depthWrite:false,vertexShader:WVC,uniforms:Object.assign({},AMU),fragmentShader:WETG+PINTA(AMG,`
+// el haz, reflejado en la pared de detrás de la ampolla, que es cóncava. uAl: el centro de su circunferencia (x), su radio, el ángulo hasta el que llega y cuánto luce. Solo se distingue a oscuras (amp_sala.js)
+const ARR=`uniform vec4 uAl;vec3 aroR(vec3 P,vec3 d){if(uAl.w<=0.)return vec3(0.);vec3 a=(uIL*vec4(P,1.)).xyz,e=normalize(mat3(uIL)*d);float s=-a.z/(abs(e.z)<1e-3?1e-3:e.z);vec2 X=a.xy+e.xy*s-vec2(uAl.x,0.);float l=length(X),q=abs(l-uAl.y),w=fwidth(l)+.0007,f=atan(X.y,X.x);if(f<-.02)f+=6.2832;return s>0.&&s<.17?vec3(1.,.15,.01)*(uAl.w*(1.-smoothstep(-.06,.06,f-uAl.z))*(1.6*exp(-q*q/(w*w))+.30*exp(-q/(w*5.)))):vec3(0.);}
+`;
+const ampAt=()=>wetMat({side:THREE.BackSide,depthWrite:false,vertexShader:WVC,uniforms:Object.assign({},AMU),fragmentShader:WETG+PINTA(AMG+ARR,`
 vec3 V=uOr>.5?uVd:normalize(vW-uCm),N=normalize(vN);float c=dot(V,N);if(c<0.){N=-N;c=-c;}c=clamp(c,.002,1.);float s=sqrt(1.-c*c);
 // desviación al cruzar las dos paredes; más allá del borde de la superficie de dentro, el rayo se refleja en ella
 float t1=asin(s),g1=asin(s*.66667),g2=asin(min(s*KR*.66667,1.)),D=s*KR<1.?2.*(asin(s*KR)-g2-t1+g1):3.14159-2.*g2-2.*(t1-g1);
 vec3 d=normalize(V*cos(D)+(N-V*c)/s*sin(D));float F=fres(c,.043),F2=2.*F/(1.+F),T=1.-F2;
 vec3 b=fondo(vW,d),R=reflect(V,N),E=vW+R*(2.*${TB.R.toFixed(5)}*c);vec3 r=tm(sua(refl(E,R,max(1.,lR),.004+.02*lR)));
 float bo=.25*smoothstep(.86,.95,s)+.75*smoothstep(.935,.966,s)*(1.-smoothstep(.970,.983,s))+.70*smoothstep(.988,1.,s);b*=mix(vec3(.985,.99,.985),vec3(.60,.61,.60),min(bo,1.));
-return vec4(enc(b*T*T+r*F2*T*(1.-.12*smoothstep(.85,1.,s))),1.);`)});
+return vec4(enc(b*T*T+r*F2*T*(1.-.12*smoothstep(.85,1.,s))+aroR(vW,R)*F2),1.);`)});
 const ampDe=()=>wetMat({side:THREE.FrontSide,depthWrite:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,vertexShader:WVC,uniforms:Object.assign({tN:{value:NOISE}},AMU),fragmentShader:WETG+PINTA('uniform sampler2D tN;'+AMG,`
 vec3 V=uOr>.5?uVd:normalize(vW-uCm),N=normalize(vN);float c=-dot(V,N);if(c<0.){N=-N;c=-c;}c=clamp(c,.002,1.);float s=sqrt(1.-c*c),F=fres(c,.043),G=F*(1.-F)*(1.-F);
 // la cara de dentro da un segundo reflejo, algo corrido

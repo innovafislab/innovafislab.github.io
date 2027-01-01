@@ -1,8 +1,8 @@
 /* ================= estado ================= */
 // Lo que cambia de un montaje a otro y se conserva durante la sesión: g, calibración del amperímetro, del voltímetro y del campo de las bobinas
 const newLab=()=>({g:[1+(rnd()-.5)*.008,1+(rnd()-.5)*.006,1+(rnd()-.5)*.016]});let LAB=newLab();const SESV=2;
-// L: fuente de las bobinas, con sus mandos de 0…18 V y 0…5 A; R: fuente del tubo, con los de 0…12, 0…50 y 0…300 V; m: polímetros de las bobinas y de la tensión de aceleración
-const initState=()=>({L:{on:true,u:[18,1.12],t:0},R:{on:true,u:[0,50,100]},m:[{on:true,d:'DCA10'},{on:true,d:'DCV200'}]});let S=initState(),heat=1; // al abrir, todo encendido y midiendo; heat: lo caliente que está el cátodo
+// lz: la luz del laboratorio; luzA, por dónde va al encenderse o apagarse. L: fuente de las bobinas, con sus mandos de 0…18 V y 0…5 A; R: fuente del tubo, con los de 0…12, 0…50 y 0…300 V; m: polímetros de las bobinas y de la tensión de aceleración
+const initState=()=>({L:{on:true,u:[18,1.12],t:0},R:{on:true,u:[0,50,100]},m:[{on:true,d:'DCA10'},{on:true,d:'DCV200'}],lz:1});let S=initState(),heat=1,luzA=1; // al abrir, todo encendido y midiendo; heat: lo caliente que está el cátodo
 const POL=[DA,DV];
 /* ================= física ================= */
 const MU0=4e-7*Math.PI,NESP=154,RBOB=.2,KB=Math.pow(.8,1.5)*MU0*NESP/RBOB,EM=1.75882e11,RCOIL=4.3; // T/A; C/kg; resistencia de las dos bobinas en serie
@@ -16,13 +16,16 @@ let NOW=solve();
 // el cable del amperímetro está en el borne de 10 A: los alcances de mA no reciben corriente
 function mide(){NOW=solve();const a=DA.p(),b=DV.p();let ch=DA.lee(a.id==='DCA10'?baila(NOW.I*LAB.g[0],a):a.fn==='OHM'?null:0);ch=DV.lee(b.fn==='DCV'?baila(NOW.V*LAB.g[1],b):b.fn==='OHM'?null:0)||ch;if(ch)refresca();return ch}
 setInterval(()=>{if(!document.hidden)mide()},650);
-const haceHaz=()=>{const s=solve();TUB.pon({r:s.r,amp:s.amp,foc:s.foc,heat})};
+const haceHaz=()=>{const s=solve();TUB.pon({r:s.r,amp:s.amp,foc:s.foc,heat});aroLuz(s)};
+// a oscuras, lo único que alumbra es el haz: un aro con su centro y su radio (o el arco que le dé tiempo a hacer), más fuerte cuanto más vivo y más largo; y se ve reflejado en la ampolla
+function aroLuz(s=solve()){const P=TUB.P,G=TUB.G,a=s.amp,L=AMU.uAl.value;L.w=0;if(!P||a<.02)return SALA.aro(V3(),V3(0,0,1),.04,0);let x=0,y=0,r=0;const n=P.pts.length;for(const p of P.pts){x+=p[0]/n;y+=p[1]/n}for(const p of P.pts)r+=Math.hypot(p[0]-x,p[1]-y)/n;G.updateWorldMatrix(true,false);SALA.aro(V3(x,y,0).applyMatrix4(G.matrixWorld),V3(0,0,1).transformDirection(G.matrixWorld),Math.max(r,.008),.0105*a*Math.min(1.4,P.len/.25));if(s.r<.3)L.set(TB.XG-s.r,s.r,P.len/s.r,a*SALA.U.uOs.value)}
 /* ================= mover cosas ================= */
 const sig=()=>{mcSync();invalidate()};
 const luces=()=>{const s=solve();FL.lim(S.L.on&&S.L.u[1]<S.L.u[0]/RCOIL-1e-6)};
 function setL(i,v){const K=[FL.V,FL.A][i];v=cl(v,0,K.v1);if(v===S.L.u[i])return;SON.gira(FL.cen(),(v-S.L.u[i])/K.v1);S.L.u[i]=v;K.pon(v);luces();haceHaz();if(AUGON)augSync();mide();sig()}
 function setR(i,v){const K=FR.V[i];v=cl(v,0,K.v1);if(v===S.R.u[i])return;SON.gira(FR.cen(),(v-S.R.u[i])/K.v1);S.R.u[i]=v;K.pon(v);haceHaz();mide();sig()}
 function enchufa(k){const F=k==='L'?FL:FR,s=S[k];s.on=!s.on;F.pon(s.on);SON.palanca(F.cen(),.8);luces();haceHaz();if(AUGON)augSync();mide();sig()}
+function setLz(v){v=v?1:0;if(v===S.lz)return;S.lz=v;SON.palanca(null,.8);sig()}
 function setDial(i,id){if(S.m[i].d===id)return;const dc=POL[i].p().i===podP(POL[i].mod,id).i;S.m[i].d=id;POL[i].set(id);if(dc)SON.tecla(POL[i].g.position,1.2);else SON.muesca(POL[i].g.position,.7,1.4);mide();sig()}
 function enciende(i){S.m[i].on=!S.m[i].on;POL[i].enc(S.m[i].on);SON.boton(POL[i].g.position,.8);mide();sig()}
 /* ================= disposición y cables ================= */
@@ -50,18 +53,18 @@ const VIA={S:{c1:{v:[[-.499,.028],[-.496,.088],[-.446,.158],[-.360,.204],[-.280,
 function cable(k){const [a,b]=K(k),v=VIA[LK][k]||{};HZ.set(k,a,b,v.f?v.f():v.v,{sobre:CAB.slice(0,CAB.indexOf(k)).map(q=>[HZ,q])})}
 const RTP={da:[.030,.084],dv:[0,.100]},RTT={da:[0,.100],dv:[0,.100]};
 function layout(){LK=TALL?'T':'S';const L=LAY[LK];for(const [k,o] of[['bob',BOB],['fl',FL],['fr',FR],['da',DA],['dv',DV]])o.sit(...L[k]);for(const k of CAB)cable(k);HR.set('RL',...redA(FL.red(),L.rl[0],L.rl[1]));HR.set('RR',...redA(FR.red(),L.rr[0],L.rr[1]));
- for(const [k,o] of[['da',DA],['dv',DV]]){const q=(LK==='T'?RTT:RTP)[k],p=hacia(o.W,q[0],0,q[1]);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}}
+ for(const [k,o] of[['da',DA],['dv',DV]]){const q=(LK==='T'?RTT:RTP)[k],p=hacia(o.W,q[0],0,q[1]);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}aroLuz()}
 // en el móvil en vertical, los rótulos cuentan para el encuadre: el recuadro del haz no los tapa
 DESK.more=()=>TALL?[RT.da,RT.dv].flatMap(q=>{q.updateMatrixWorld();return [-.080,.080].map(x=>V3(x,0,.026).applyMatrix4(q.matrixWorld))}):[];
 /* ================= vistas y piezas que se manejan ================= */
-const VW={get S(){return [0,box.clientWidth>1.45*box.clientHeight?.38:.47]} /* en una ventana ancha, más bajo: el montaje sale más grande */,T:[0,.62],P:[0,.40]};
-function applyState(){[FL.V,FL.A].forEach((v,i)=>v.pon(S.L.u[i]));FL.T.pon(S.L.t);FR.V.forEach((v,i)=>v.pon(S.R.u[i]));FL.pon(S.L.on);FR.pon(S.R.on);heat=S.R.on?1:0;luces();POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});haceHaz();if(AUGON)augSync();mide();invalidate()}
+const VW={get S(){return [0,box.clientWidth>1.45*box.clientHeight?.35:.47]} /* en una ventana ancha, más bajo: el montaje sale más grande */,T:[0,.62],P:[0,.40]};
+function applyState(){[FL.V,FL.A].forEach((v,i)=>v.pon(S.L.u[i]));FL.T.pon(S.L.t);FR.V.forEach((v,i)=>v.pon(S.R.u[i]));FL.pon(S.L.on);FR.pon(S.R.on);heat=S.R.on?1:0;SALA(luzA=S.lz);luces();POL.forEach((o,i)=>{o.set(S.m[i].d);o.enc(S.m[i].on)});haceHaz();if(AUGON)augSync();mide();invalidate()}
 // el cátodo tarda un par de segundos en calentarse y en enfriarse; con la vista añadida, avanza la corriente
-function paso(dt){const h=S.R.on?1:0;let r=false;if(heat!==h){heat=h>heat?Math.min(1,heat+dt/2.2):Math.max(0,heat-dt/1.2);haceHaz();r=true}if(AUGON){const a=COR.anda(true,dt),b=CBO.anda(dt);if(a||b)r=true}return r}
+function paso(dt){const h=S.R.on?1:0;let r=false;if(luzA!==S.lz){luzA+=(S.lz-luzA)*(1-Math.exp(-dt/.11));if(Math.abs(S.lz-luzA)<.002)luzA=S.lz;SALA(luzA);r=true}if(heat!==h){heat=h>heat?Math.min(1,heat+dt/2.2):Math.max(0,heat-dt/1.2);haceHaz();r=true}if(AUGON){const a=COR.anda(true,dt),b=CBO.anda(dt);if(a||b)r=true}return r}
 const COR=corrientes(HZ,['c1','c2','c3','c4']),CBO=campoBob(BOB);HZ.on=()=>{if(AUGON)COR.pon()};
 function augSync(){const k=AUGON?solve().I/2.5:0,v=k>.008;if(AUGON)COR.pon();for(const n of['c1','c2','c3','c4'])COR.set(n,k);if(!v)COR.anda(false,0);CBO.ver(v);if(v)CBO.pon(k);invalidate()}
 function reinicio(){S=initState();heat=1;applyState();mcSync()}
-function sesLoad(s,x,f){const ok=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(isFinite);if(!ok(x.g,3))return;LAB={g:x.g.map(Number)};const i=initState(),u=(k,V)=>{const q=(s[k]||{}).u;return i[k].u.map((d,j)=>ok(q,i[k].u.length)?cl(+q[j],0,V[j].v1):d)};S={L:{on:(s.L||{}).on!==false,u:u('L',[FL.V,FL.A]),t:cl(Math.round(+(s.L||{}).t||0),0,6)},R:{on:(s.R||{}).on!==false,u:u('R',FR.V)},m:[0,1].map(k=>{const q=(s.m||[])[k]||{};return {on:q.on!==false,d:podP(POL[k].mod,q.d)?q.d:i.m[k].d}})}}
+function sesLoad(s,x,f){const ok=(a,n)=>Array.isArray(a)&&a.length===n&&a.every(isFinite);if(!ok(x.g,3))return;LAB={g:x.g.map(Number)};const i=initState(),u=(k,V)=>{const q=(s[k]||{}).u;return i[k].u.map((d,j)=>ok(q,i[k].u.length)?cl(+q[j],0,V[j].v1):d)};S={L:{on:(s.L||{}).on!==false,u:u('L',[FL.V,FL.A]),t:cl(Math.round(+(s.L||{}).t||0),0,6)},R:{on:(s.R||{}).on!==false,u:u('R',FR.V)},m:[0,1].map(k=>{const q=(s.m||[])[k]||{};return {on:q.on!==false,d:podP(POL[k].mod,q.d)?q.d:i.m[k].d}}),lz:s.lz===0?0:1}}
 const KEYS={bob:{dbl:()=>[BOB.cen(),.62,BOB.g.rotation.y+.42,.26]},tub:{dbl:()=>TUB.vista()},fl:{dbl:()=>FL.vista()},fls:{tap:()=>enchufa('L'),dbl:()=>FL.detras(),des:1},fr:{dbl:()=>FR.vista()},frs:{tap:()=>enchufa('R'),dbl:()=>FR.detras(),des:1}};
 tag(BOB.B,'bob');tag(TUB.B,'tub');tag(FL.B,'fl');tag(FL.SW,'fls');tag(FR.B,'fr');tag(FR.SW,'frs');
 {const pk=(g,m,r,k)=>{const e=new THREE.Mesh(new THREE.PlaneGeometry(...r),new THREE.MeshBasicMaterial({visible:false}));e.applyMatrix4(m);e.userData={pick:true,k,noFit:true,noFis:true};g.add(e)};for(const [F,D,k] of[[FL,FF.D,'fls'],[FR,FT.D,'frs']])pk(F.g,mul(F.F,MX(0,0,-D,0,Math.PI),MX(F.SW.sit[0],F.SW.sit[1],.0060)),[.0280,.0200],k)}
@@ -73,12 +76,15 @@ const HLG={la:[FL.A.B],r3:[FR.V[2].B]};
 /* ================= lectura: el haz visto de frente, a oscuras ================= */
 // En una ventana ancha y baja, el recuadro es una franja (f) con los cuatro travesaños: el haz entero ya se ve en el tubo
 const fig=(t,el)=>{const g=document.createElement('figure');g.innerHTML='<figcaption>'+t+'</figcaption>';g.prepend(el);return g},RZ=document.createElement('div');RZ.className='rz';RZ.setAttribute('role','img');RZ.setAttribute('aria-label','El haz de electrones y los cuatro travesaños de la escalerilla, vistos de frente');
-const NOCHE=new THREE.Color(0x0b0d11),IOJ=[Math.sin(15*DEG),Math.cos(15*DEG)],PIN=mkPin('pinL','','El haz visto de frente',{cls:'lect fix lcds',draw(br){const M=TUB.G.matrixWorld,l=uL.uRoom.value;for(const q of TUB.A)q.visible=false;uL.uRoom.value=.60;const q=rectIn(RZ,br,2),f=q.w>2*q.h;drawOrtho(q,hacia(M,f?.012:.005,.004,0),rumbo(M,0,-IOJ[0],-IOJ[1]),rumbo(M,0,IOJ[1],-IOJ[0]),f?.131:.146,{near:.09,far:.09,bg:NOCHE,mk:0});uL.uRoom.value=l;for(const q of TUB.A)q.visible=true}});
+const NOCHE=new THREE.Color(0x0b0d11),IOJ=[Math.sin(15*DEG),Math.cos(15*DEG)],PIN=mkPin('pinL','','El haz visto de frente',{cls:'lect fix lcds',draw(br){const M=TUB.G.matrixWorld,l=uL.uRoom.value,os=SALA.U.uOs.value;for(const q of TUB.A)q.visible=false;uL.uRoom.value=.60;SALA.U.uOs.value=0;const q=rectIn(RZ,br,2),f=q.w>2*q.h;drawOrtho(q,hacia(M,f?.012:.005,.004,0),rumbo(M,0,-IOJ[0],-IOJ[1]),rumbo(M,0,IOJ[1],-IOJ[0]),f?.131:.146,{near:.09,far:.09,bg:NOCHE,mk:0});uL.uRoom.value=l;SALA.U.uOs.value=os;for(const q of TUB.A)q.visible=true}});
 PIN.el.append(fig('Haz y travesaños',RZ));ventanitas(PIN,{port:['vfi','viz'],movil:['vfi']});
 /* ================= panel ================= */
 mcSl(()=>({l:()=>'<i>I</i><span class="lg"> bobinas</span>',n:'Intensidad de las bobinas',a:0,b:5,s:.01,f:.01,g:()=>S.L.u[1],w:v=>setL(1,v),hl:'la'}));
 mcSl(()=>({l:()=>'<i>V</i><span class="lg"> aceleración</span>',n:'Tensión de aceleración',a:0,b:300,s:.5,f:.5,g:()=>S.R.u[2],w:v=>setR(2,v),hl:'r3'}));
 polB([['Polím. <i>I</i>',DA,'<i>I</i>'],['Polím. <i>V</i>',DV,'<i>V</i>']]);
+// los aros y los cuellos que se reflejan en la ampolla, con la luz que quede
+{const a=AMU.uAr.value.clone(),b=AMU.uAz.value.clone();SALA.mas.push(()=>{const e=uL.uRoom.value;AMU.uAr.value.copy(a).multiplyScalar(e);AMU.uAz.value.copy(b).multiplyScalar(e);aroLuz()})}
+SALA.engancha();luzBtn(()=>S.lz,setLz);
 //@@FILE dib.js
 //@@FILE ayu.js
-const API={AYU,K,CBO,BOB,TUB,FL,FR,DA,DV,HZ,solve,mide,setL,setR,setDial,enciende,enchufa,layout,LAY,VIA,cable,enA,COR,setHeat:h=>{heat=h;haceHaz();invalidate()},NOW:()=>NOW};
+const API={AYU,K,CBO,BOB,TUB,FL,FR,DA,DV,HZ,solve,mide,setL,setR,setDial,setLz,SALA,enciende,enchufa,layout,LAY,VIA,cable,enA,COR,setHeat:h=>{heat=h;haceHaz();invalidate()},NOW:()=>NOW};
