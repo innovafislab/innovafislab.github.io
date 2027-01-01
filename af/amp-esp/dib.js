@@ -2,7 +2,7 @@
 //@@FILE cua_dib.js
 // El dibujo de la guía (af/esq/amp_esp.py): el haz sale del cañón, abajo, hacia la izquierda. El radio es proporcional a la velocidad e inverso al campo; la fuerza, al producto de los dos. En el primer caso, las flechas van con la punta del haz; después, en el punto de la izquierda
 DIBG('.esp',(s,P)=>{const E=DE(P),X=150,YB=146,el=[...E.el.children],BB=[1,1,1.5,1],VV=[1,1,1,1.4];let h=0;return {T:[5.2,4.8,4.8,5.4],ini:[0,.2],pinta(k,q,dt){
- const j=(k+3)%4,z=dt||k?DSU((q-.3)/1.2):1,b=DMZ(BB[j],BB[k],z),v=DMZ(VV[j],VV[k],z),r=40*v/b,cy=YB-r;h+=dt*(k===0?.55:1.5)*v*40/r;
+ const j=(k+3)%4,z=k||P.w?DSU((q-.3)/1.2):1,b=DMZ(BB[j],BB[k],z),v=DMZ(VV[j],VV[k],z),r=40*v/b,cy=YB-r;h+=dt*(k===0?.55:1.5)*v*40/r;
  // w: ángulo recorrido desde el cañón; en el primer caso el haz se va haciendo
  const w=k===0?DCL((q-.2)*1.35,0,2*Math.PI):2*Math.PI,pt=a=>[X-r*Math.sin(a),cy+r*Math.cos(a)],[mx,my]=pt(w),fin=w>6.28;E.ha.setAttribute('d',fin?`M${X} ${YB}A${DF(r)} ${DF(r)} 0 1 1 ${X+.1} ${YB}`:w>.02?`M${X} ${YB}A${DF(r)} ${DF(r)} 0 ${w>Math.PI?1:0} 1 ${DF(mx)} ${DF(my)}`:'');
  el.forEach((e,i)=>{const a=(h+i*2*Math.PI/9)%(2*Math.PI);DX(e,...pt(a));DV(e,k&&a<w?1:0)});
