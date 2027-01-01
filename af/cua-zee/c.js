@@ -114,7 +114,7 @@ const corta=()=>{if(MOV){MOV=null;if(CUMA.lista)CUMA.pon(POB.g.matrix,0,null,0);
 function reinicio(){corta();const p=S.pol;S=initState();if(p!==S.pol)LUCES.a();applyState();mcSync()}
 function sesLoad(s,x){const n=(k,a,b)=>+x[k]>=a&&+x[k]<=b;if(!(n('eps',.1,.9)&&n('cx',-.7,.7)&&n('cy',-.6,.6)&&n('kB',.99,1.01)))return;LAB={eps:+x.eps,cx:+x.cx,cy:+x.cy,kB:+x.kB};const f=(v,a,b,d)=>isFinite(+v)?cl(+v,a,b):d;S={x:f(s.x,...LX,44),pol:s.pol?1:0,ang:f(s.ang,0,AMX,0),r:f(s.r,.2,14.5,5),cx:f(s.cx,-12,12,0),cy:f(s.cy,-9,9,0),pc:s.pc===0?0:1,mo:s.mo===0?0:1}}
 /* ================= vistas de partida y piezas que se manejan ================= */
-const VW={S:[.68,.22],T:[.66,.35],P:[.62,.22]};
+const VW={S:[.68,.22],T:[.94,.325],P:[.62,.22]};
 const KEYS={ima:{dbl:()=>[V3(XIM,.185,.010),.62,.95,.42]},fab:{dbl:()=>[V3(XFP+.02,ZYA,0),.36,.55,.24]},le1:{dbl:()=>[V3(XL1,ZYA,0),.36,.80,.28]},le2:{dbl:()=>[V3(XL2,ZYA,0),.36,.95,.20]},le3:{dbl:()=>[V3(XL3,ZYA,0),.36,.95,.20]},cam:{dbl:()=>[V3(XCA,ZYA-.01,0),.36,.12,.30]},ban:{dbl:()=>[V3(0,.12,0),1.0,.45,.36]},fue:{dbl:()=>TALL?[PSO.w(PSU.g,0,.09,-.10),.62,LY().psu[2],.90]:[PSO.w(PSU.g,0,.085,-.03),.54,LY().psu[2]+.45,.22]},ord:{dbl:()=>[PSO.w(ORD.p,0,.02,-.05),.42,LY().pc[2],.75]},
  pcb:{tap(){setPc('pcb',!S.pc)},dbl:false},mob:{tap(){setPc('mob',!S.mo)},dbl:false},mon:{tap(){unToque(()=>MED.show())},dbl:()=>[PSO.w(ORD.g,0,.300,0),.80,LY().mon[2],.10]},pom:{tap(){unToque(()=>setPol(1))},dbl:()=>[V3(LY().pot[0],.012,LY().pot[1]),.36,.30,.85]}};
 // el volante da todas las vueltas que haga falta: dos milímetros de escala por vuelta; en el sentido de las agujas del reloj, las piezas polares se separan
