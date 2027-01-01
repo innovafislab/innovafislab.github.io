@@ -14,7 +14,7 @@ const SEC=(()=>{const C=Cuerpo.prototype,f=C.done;let H=0;C.done=function(...a){
 // las clavijas del polímetro de sobremesa, enchufadas en la espalda de las del circuito
 {const B=new Cuerpo(GEN.g);GEN.cl.s2=clav(B,GEN.cl.s.m,'r',-72);GEN.cl.m2=clav(B,GEN.cl.m.m,'b',-30);GEN.B2=B;B.done()}
 // las dos clavijas que se cambian de una bobina de inducción a otra, cada una en su grupo: la amarilla va al borne V del voltímetro y la negra, al COM
-const PLG=[['y',-1],['k',1]].map(([c,s])=>{const O=apa('plg');O.B=new Cuerpo(O.g);O.e=clav(O.B,MX(0,0,0),c,0);O.B.done();O.s=s;O.cab=()=>O.sal(O.e);return O});
+const G_ESA=lathe([[0,-.0190],[.0011,-.0190],[.0018,-.0178],[.00190,-.0158],[.00215,-.0110],[.00215,-.0086],[.00190,-.0040],[.0019,.0004],[0,.0004]],.0005,22),PLG=[['y',-1],['k',1]].map(([c,s])=>{const O=apa('plg');O.B=new Cuerpo(O.g);O.e=clav(O.B,MX(0,0,0),c,0);O.B.add(G_ESA,M.nik,AZ);O.B.done();O.s=s;O.cab=()=>O.sal(O.e);return O});
 /* ================= los cables ================= */
 // P1, del generador al amperímetro; P2, del amperímetro a la primaria; P3, de la primaria al generador; F1 y F2, del generador al polímetro de sobremesa; S1 y S2, de la bobina de inducción al voltímetro; M1 y M2, los de la red
 const HZ=haz(SC,{P1:['r',190],P2:['r',270],P3:['b',150],F1:['r',100],F2:['b',100]}),HS=haz(SC,{S1:['y',270],S2:['k',270]},{mov:true}),HR=haz(SC,{M1:['n',110],M2:['n',110]},{r:.0032});

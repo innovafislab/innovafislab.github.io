@@ -17,6 +17,7 @@ let ESQ=null;const HOJA=hoja('ho',{w:.2970,h:.2100,K:5.2,pinta:(x,W)=>{if(ESQ){x
 /* ================= para medir los solenoides: el calibre (cal.js) y una regla de 20 cm ================= */
 const RGG=new THREE.Group(),RGL=regla(RGG,200,26,{H:5.2,big:1.15,col:'#f4f3ee'});SC.add(RGG);RGG.userData.noFit=CMV.userData.noFit=CAL_T.userData.noFit=true;movil(CMV,RGG);
 /* ================= lo que no se ve: corriente por los cables y campos de las dos bobinas ================= */
+//@@FILE emo_cri.js
 const AUG=new THREE.Group();EXC.g.add(AUG);AUG.visible=false;
 /* ================= lo que se mueve ================= */
 mueven();const FIJA=()=>[...[...SOS,...PLG].map(o=>o.g),CMV,RGG]; // lo que se lleva de un sitio a otro (emo_des.js)
