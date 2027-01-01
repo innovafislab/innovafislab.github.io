@@ -125,20 +125,20 @@ const CNT=ledDisp(),BAR=new Body(SC),PFM=mul(MX(HP[0],FLY,HP[1],0,BA),MX(0,0,0,0
  BAR.push(PFM);puertaF(BAR,CNT,{k:'bar',modo:0,per:true,bot:PFB,sel:PFK});for(const [k,h,c,a] of[['p',PFS.mas,'r',-82],['n',PFS.men,'b',-112]])BCL[k]=sale(PFM,clav(BAR,mul(pfSock(h),MX(0,0,.0016)),c,a));BAR.pop()}BAR.done();PFB.done();PFK.done();
 
 /* ================= fuente de alimentación, cables y cronómetro ================= */
-const PSX=.530,PSZ=-.400,PSR=-.22,FU=fuente12({k:'fu',cl:{p:['r',-104],n:['b',-76]}});FU.sit(PSX,PSZ,PSR);
+const [PSX,PSZ,PSR]=HONDA?[.292,-.425,-.18]:[.530,-.400,-.22],FU=fuente12({k:'fu',cl:{p:['r',-104],n:['b',-76]}});FU.sit(PSX,PSZ,PSR);
 // la sombra de los cables se hace aparte (somc.js). MNC: el negro de los finos, que no lo lleva nada más
 const MNC=mat('#19191b',.46,0,{grain:.000020,gs:.020,cloud:.22,scr:.28,dust:.05,id:'mnc'});SOMC.abre();const CAB=new Body(SC);{const T=V3(0,0,1).transformDirection(MOM),ap=(e,l)=>{const q=e.p.clone().addScaledVector(e.d,l);return [q.x,q.y,q.z]};
  // del motor a la fuente: bajan de las clavijas, pasan uno a cada lado de la mordaza y siguen por la mesa
- cabo(CAB,MCL.n,FU.sal(FU.cl.n),[[XM+.018,.0190,.074],[XM+.027,.0140,.022],[XM+.029,.0066,-.030],[XM+.028,.0021,-.092],[XM+.066,.0021,-.154],[XM+.150,.0021,-.220],[XM+.240,.0021,-.286]],{k:.014,k2:.022});
- cabo(CAB,MCL.p,FU.sal(FU.cl.p),[[XM-.018,.0190,.074],[XM-.028,.0140,.022],[XM-.030,.0066,-.030],[XM-.027,.0021,-.092],[XM+.004,.0021,-.162],[XM+.086,.0021,-.232],[XM+.186,.0021,-.297]],{k:.014,k2:.022});
- cabo(CAB,...redA(FU.red(),PSX+.150,[[PSX+.118,-.600]]));
+ cabo(CAB,MCL.n,FU.sal(FU.cl.n),[[XM+.018,.0190,.074],[XM+.027,.0140,.022],[XM+.029,.0066,-.030],[XM+.028,.0021,-.092],...(HONDA?[[XM+.031,.0021,-.155],[XM+.038,.0021,-.230],[XM+.045,.0021,-.300]]:[[XM+.066,.0021,-.154],[XM+.150,.0021,-.220],[XM+.240,.0021,-.286]])],{k:.014,k2:.022});
+ cabo(CAB,MCL.p,FU.sal(FU.cl.p),[[XM-.018,.0190,.074],[XM-.028,.0140,.022],[XM-.030,.0066,-.030],[XM-.027,.0021,-.092],...(HONDA?[[XM-.020,.0021,-.160],[XM-.006,.0021,-.235],[XM+.009,.0021,-.303]]:[[XM+.004,.0021,-.162],[XM+.086,.0021,-.232],[XM+.186,.0021,-.297]])],{k:.014,k2:.022});
+ cabo(CAB,...redA(FU.red(),PSX+.150,[[PSX+.118,PSZ-.200]]));
  // la barrera tiene su propia alimentación, de 5 V: dos hilos negros cortos, un manguito, el cable y el adaptador, enchufado a la red
  const c=[-.2360,.2080,-.1290],d=V3(-.10,-1,-.16).normalize(),n=BCL.p.p.clone().sub(BCL.n.p);n.addScaledVector(d,-n.dot(d)).normalize();const V=(l,e)=>[c[0]+d.x*l+n.x*e,c[1]+d.y*l+n.y*e,c[2]+d.z*l+n.z*e];
  for(const [e,s] of[[BCL.p,1],[BCL.n,-1]])cableAt(CAB,[ap(e,-.003),ap(e,.010),ap(e,.026),V(-.030,s*.0050),V(-.006,s*.0014),V(.004,s*.0013)],MNC,.0012,{s:.007});
  CAB.add(lathe([[0,-.0010],[.0026,-.0010],[.0028,.0004],[.0027,.0280],[.0022,.0300],[0,.0300]],.0004,20),ME_N,new THREE.Matrix4().compose(V3(...c),new THREE.Quaternion().setFromUnitVectors(V3(0,1,0),d),V3(1,1,1)));
  // el adaptador no cuenta para encuadrar: en el móvil quitaba sitio a la celda
  const AB=new Body(SC),AD=adapta(AB,MX(-.330,0,-.395,0,.55)),z0=SCN.tbl.z0;cableAt(AB,[V(.026,0),V(.044,0),[-.2520,.0800,-.1560],[-.2580,.0200,-.1840],[-.2760,.0021,-.2280],[-.2960,.0021,-.2900],AD.dcd,AD.dc],MNC,.0019,{s:.014});
- const RD=new Body(SC);cableAt(RD,[AD.ac,AD.acd,[AD.acd[0]-.020,.0032,AD.acd[2]-.050],...porBorde(AD.acd[0]-.014,z0,.0029)],MNC,.0029);AB.done();RD.done();for(const q of[...AB.casters,...RD.casters])q.userData.noFit=true}
+ const RD=new Body(SC);cableAt(RD,[AD.ac,AD.acd,[AD.acd[0]-.020,.0032,AD.acd[2]-.050],...porBorde(AD.acd[0]-.014,z0,.0029)],MNC,.0029);AB.done();RD.done();for(const q of[...AB.casters,...RD.casters])q.userData.noFit=true;if(HONDA)AB.g.userData.noFit=RD.g.userData.noFit=true}
 CAB.done();SOMC.cierra();
 const CHM=MX(-.052,0,-.158,0,.24),STW=cronoM(CHM,[[-8,30],[-17,40],[-19,54],[-4,63],[14,58],[17,43],[8,30]]);
 /* ================= la regla ================= */
