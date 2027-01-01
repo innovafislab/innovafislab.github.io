@@ -71,7 +71,7 @@ function layout(){LK=ciDis();const L=LAY[LK];HOJ.tam(L.he||1);for(const [k,o] of
 const VW={S:[-.02,.56],T:[0,.62],P:[-.02,.56]};
 function applyState(){rotM();SLT.fill(0);SRC.V.pon(S.v);sel(S.pos);S.r.forEach((j,i)=>RES.pinta(i,RDV[j]));CLA.pon(S.part===1&&S.q===1?1:0);if(LK){lleva(false);cable('Y');caminos()}mide();invalidate()}
 function paso(dt){let mv=VL.anda(dt);if(salta(dt))mv=true;const z=S.part===1&&S.q===1?1:0;
- if(CLA.u!==z){const d=z-CLA.u,q=dt/.95;if(CLA.u===0||CLA.u===1)SON.saca(VM.g.position);CLA.pon(Math.abs(d)<=q?z:CLA.u+Math.sign(d)*q);cable('Y');if(CLA.u===z)SON.enchufa(VM.g.position);mv=true}
+ if(CLA.u!==z){const d=z-CLA.u,q=dt/1.3;if(CLA.u===0||CLA.u===1)SON.saca(VM.g.position);CLA.pon(Math.abs(d)<=q?z:CLA.u+Math.sign(d)*q);cable('Y');if(CLA.u===z)SON.enchufa(VM.g.position);mv=true}
  if(mv){caminos();mide()}
  if(AUGON){NUD.ver(box.clientHeight/(2*dist*Math.tan(CAM.fov*DEG/2)));const q=!mv||quieto(),a=COR.anda(q,dt),b=COF.anda(q,dt),c=COM_.anda(q,dt);if(a||b||c)mv=true}else if(AN){COR.anda(false,0);COF.anda(false,0);COM_.anda(false,0);mv=true}AN=AUGON;return mv}
 let AN=false;

@@ -85,6 +85,8 @@ const ROT=[['SALIDA','V_termA_ = 1000 · V_term_','sa'],['CORRIENTE I','por el f
 /* ================= clavijas y cables ================= */
 // Rojo y negro: de la termopila al amplificador. Rojo y azul: del amplificador a su polímetro. Negros: los dos hilos de la lámpara, a la caja. Rojo, de la fuente al amperímetro y de este a la caja; azul, de la caja a la fuente. Rojo y azul: el voltímetro, en la caja.
 // Primera parte: continua, el amperímetro por «mA» y la corriente pasa por la resistencia de 100 Ω. Segunda: alterna, por «10 A» y sin la resistencia: el cable va directo al borne que ella deja libre
+// espiga de las clavijas que la mano saca: 19 mm de latón niquelado, con su lámina de muelle. Metida en el borne no le llega luz, así que la suya no se calcula: se ve como al aire
+const G_ESS=lathe([[0,-.0190],[.0011,-.0190],[.0018,-.0178],[.00190,-.0158],[.00215,-.0110],[.00215,-.0086],[.00190,-.0040],[.0019,.0004],[0,.0004]],.0005,22),esNik=mat('#d3d4d2',.24,.92,{cloud:.35,scr:.30,id:'ess',frag:`IR=vec4(${BAKE.E0.map(v=>(v*.62).toFixed(3)).join(',')},.8);`});
 const CLV={},PZ={},CBC={S:[{},{}],T:[{},{}]},CBS={},PLK={}; // PZ: las clavijas que cambian de sitio, en cada parte: {g, par: aparato en el que están, m: su borne, a: hacia dónde sale el cable}
 {const P=(B,m,c,a)=>clavA(B,m,c,a),T=new Body(TER),C=new Body(CAJ);
  CLV.t0=P(T,TEQ[0],'r',-64);CLV.t1=P(T,TEQ[1],'k',-84);
@@ -94,7 +96,7 @@ const CLV={},PZ={},CBC={S:[{},{}],T:[{},{}]},CBS={},PLK={}; // PZ: las clavijas 
  for(const [k,M_] of[['2',M2],['3',M3]]){const B=new Body(M_.G);if(k==='3')CLV.V3=P(B,M_.jack('V'),'r',-76);CLV['C'+k]=P(B,M_.jack('COM'),k==='2'?'r':'b',{2:-52,3:-84}[k]);B.done()}
  for(const [k,a,b,c] of[['S',42,184,176],['T',42,184,176]]){const B=new Body(CAJ);CLV['vb'+k]=P(B,cjM('BLo'),'b',c);CLV['pb'+k]=P(B,cjM('BLb'),'b',a);CLV['vr'+k]=P(B,cjM('MLo'),'r',b);PLK[k].push(B.done().g)}
  // las cuatro que cambian de borne de una parte a la otra, cada una por separado, para que la mano pueda moverlas (cambio.js)
- for(const p of[0,1])for(const [n,par,m,c,a] of[['ph',FUE.g,FUE.sk(p?'a1':'dp'),'r',-128],['pl',FUE.g,FUE.sk(p?'a2':'dn'),'b',-88],['I',M2.G,M2.jack(p?'10A':'mA'),'r',-108],['a',CAJ,cjM(p?'MLb':'MRo'),'r',p?-100:-94]]){const b=new Body(par);CLV[n+p]=P(b,m,c,a);b.done();(PZ[n]=PZ[n]||[])[p]={g:b.g,par,m,a}}}
+ for(const p of[0,1])for(const [n,par,m,c,a] of[['ph',FUE.g,FUE.sk(p?'a1':'dp'),'r',-128],['pl',FUE.g,FUE.sk(p?'a2':'dn'),'b',-88],['I',M2.G,M2.jack(p?'10A':'mA'),'r',-108],['a',CAJ,cjM(p?'MLb':'MRo'),'r',p?-100:-94]]){const b=new Body(par);CLV[n+p]=P(b,m,c,a);b.add(G_ESS,esNik,mul(m,AZ));b.done();(PZ[n]=PZ[n]||[])[p]={g:b.g,par,m,a}}}
 // los dos hilos de la lámpara, a la salida de su manguito (en el grupo LAM): 0, el de la raya blanca
 const LHI=[-1,1].map(s=>({p:LSA.clone().addScaledVector(LSD,.0070).addScaledVector(LSN,s*-.0017),d:LSD.clone(),c:'k'}));
 // n puntos de la curva c, entre las fracciones s0 y s1 de su longitud, corridos d hacia un lado: para tender un hilo pegado a otro
