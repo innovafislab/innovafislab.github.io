@@ -21,9 +21,12 @@ const haceHaz=()=>{const s=solve();TUB.pon({r:s.r,amp:s.amp,foc:s.foc,heat});aro
 function aroLuz(s=solve()){const P=TUB.P,G=TUB.G,a=s.amp,L=AMU.uAl.value;L.w=0;if(!P||a<.02)return SALA.aro(V3(),V3(0,0,1),.04,0);let x=0,y=0,r=0;const n=P.pts.length;for(const p of P.pts){x+=p[0]/n;y+=p[1]/n}for(const p of P.pts)r+=Math.hypot(p[0]-x,p[1]-y)/n;G.updateWorldMatrix(true,false);SALA.aro(V3(x,y,0).applyMatrix4(G.matrixWorld),V3(0,0,1).transformDirection(G.matrixWorld),Math.max(r,.008),.0105*a*Math.min(1.4,P.len/.25));if(s.r<.3)L.set(TB.XG-s.r,s.r,P.len/s.r,a*SALA.U.uOs.value)}
 /* ================= mover cosas ================= */
 const sig=()=>{mcSync();invalidate()};
-const luces=()=>{const s=solve();FL.lim(S.L.on&&S.L.u[1]<S.L.u[0]/RCOIL-1e-6)};
-function setL(i,v){const K=[FL.V,FL.A][i];v=cl(v,0,K.v1);if(v===S.L.u[i])return;SON.gira(FL.cen(),(v-S.L.u[i])/K.v1);S.L.u[i]=v;K.pon(v);luces();haceHaz();if(AUGON)augSync();mide();sig()}
-function setR(i,v){const K=FR.V[i];v=cl(v,0,K.v1);if(v===S.R.u[i])return;SON.gira(FR.cen(),(v-S.R.u[i])/K.v1);S.R.u[i]=v;K.pon(v);haceHaz();mide();sig()}
+// el piloto de la fuente que limita la corriente; true, si ha cambiado
+let LIM=null;const luces=()=>{const l=S.L.on&&S.L.u[1]<S.L.u[0]/RCOIL-1e-6,c=l!==LIM;if(c)FL.lim(LIM=l);return c};
+// Al girar un mando solo cambian él, lo que hay en la ampolla y las pantallas: se rehace eso y no la escena entera (parcial, en amp_fin.js). A oscuras cambia también la luz que da el haz. todo: ha cambiado algo más
+const AMPO={k:'amp',so:1,r:1,p:()=>bolaP(TUB.cen(),TB.R)},girado=(K,todo)=>{if(todo||AUGON)return sig();mcSync();if(!S.lz)TLUZ=6;parcial(trzDe(K.B),AMPO)};
+function setL(i,v){const K=[FL.V,FL.A][i];v=cl(v,0,K.v1);if(v===S.L.u[i])return;SON.gira(FL.cen(),(v-S.L.u[i])/K.v1);S.L.u[i]=v;K.pon(v);const l=luces();haceHaz();if(AUGON)augSync();mide();girado(K,l)}
+function setR(i,v){const K=FR.V[i];v=cl(v,0,K.v1);if(v===S.R.u[i])return;SON.gira(FR.cen(),(v-S.R.u[i])/K.v1);S.R.u[i]=v;K.pon(v);haceHaz();mide();girado(K)}
 function enchufa(k){const F=k==='L'?FL:FR,s=S[k];s.on=!s.on;F.pon(s.on);SON.palanca(F.cen(),.8);luces();haceHaz();if(AUGON)augSync();mide();sig()}
 // a oscuras, las pantallas de los polímetros encienden su luz, la misma que da su tecla, para que se lean bien; al volver la del laboratorio, se apaga
 const luzPol=()=>{for(const o of POL)if(o.on&&o.luz===!!S.lz)o.alumbra()};
