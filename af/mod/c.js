@@ -26,9 +26,9 @@ const vib=()=>S.on&&S.a>0?MO.reduce((a,q)=>a+q.X,0):0;
 // la cinta sale cuando su cero ya está en su sitio, y se recoge antes de volver a la mesa
 function saca(dt){const e=CM.on&&CM.s>=1?ESA(S.rx):0;return CTA.ext(CTA.e+cl(e-CTA.e,-dt*2.2,dt*1.7))}
 // El vaivén de la pesa (qx, qz), con sus velocidades (wx, wz). Al correr el vibrador, la cuerda tira de ella por la polea, y al arrancar y al parar se queda meciéndose unos segundos, un milímetro o poco más, como un péndulo que cuelga de la polea. También la sacude un poco la cuerda, cuando empieza a vibrar con fuerza o deja de hacerlo, y mientras vibra la mece unas décimas. Esto último, solo cuando se mira la pesa de cerca: de lejos no llega a medio píxel y obligaría a dibujarlo todo sin parar. Es solo lo que se ve: no cambia ninguna medida
-// CER(): la pesa se ve, y lo bastante cerca para que se note medio milímetro. u: a qué velocidad iba el vibrador; m0: lo que se abría la cuerda; sz, sm: hacia dónde y cuánto se desvía, distinto cada vez. A cámara lenta va tan frenada como la cuerda. Probado el 1 ene 2027 solo en esta práctica: la de Física Aplicada (LFA) no lo lleva
+// CER(): la pesa se ve, y lo bastante cerca para que se note medio milímetro. u: a qué velocidad iba el vibrador; m0: lo que se abría la cuerda; sz, sm: hacia dónde y cuánto se desvía, distinto cada vez. A cámara lenta va tan frenada como la cuerda.
 const gaussP=()=>Math.sqrt(-2*Math.log(1-Math.random()))*Math.cos(6.28319*Math.random()),CPE=V3(),CER=()=>{const d=CPE.set(XH,YNU-LZO-PP.L*.6,0).distanceTo(CAM.position);if(box.clientHeight/(2*Math.tan(CAM.fov*Math.PI/360)*d)<1700)return false;CPE.project(CAM);return Math.abs(CPE.x)<1.1&&Math.abs(CPE.y)<1.3};
-function mece(dt,u){if(LFA)return false;const w2=G/LPE(),w=Math.sqrt(w2),du=u-D.u,dm=D.m0<0?0:D.mx-D.m0;D.u=u;D.m0=D.mx;
+function mece(dt,u){const w2=G/LPE(),w=Math.sqrt(w2),du=u-D.u,dm=D.m0<0?0:D.mx-D.m0;D.u=u;D.m0=D.mx;
  if(du||dm){if(!D.qx&&!D.qz&&!D.wx&&!D.wz){D.sz=(Math.random()-.5)*1.1;D.sm=(Math.random()<.5?-1:1)*(.7+.5*Math.random())}D.wx-=du*.052+dm*.85*D.sm;D.wz+=du*.052*D.sz+dm*.50*D.sm}
  const vi=S.on&&!AUGON&&D.mx>.0012&&CER()?Math.min(1,D.mx/.008)*Math.sqrt(dt)*.0046:0;if(vi){D.wx+=vi*gaussP();D.wz+=vi*.7*gaussP()}
  if(!D.qx&&!D.qz&&!D.wx&&!D.wz)return false;
