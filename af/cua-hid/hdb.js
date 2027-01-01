@@ -6,9 +6,9 @@
 // Los números, en af/esq/cua_hid.py. xs, yf: la subida y el nivel fundamental; x, yb, yr: el tubo, el borde de la tira y la red. t: cuándo acaba cada paso (el electrón aparece, sube, va hasta su flecha, espera, baja; el fotón llega a la red; se dibuja su dirección) y la transición entera; tz, lo que dura el final
 const G={xs:47,yf:177,x:247,yb:61,yr:146,t:[.3,1.25,1.65,2,2.7,3.7,4.4,6.8],tz:3.2,ap:.3},t=G.t;
 DIBG('.hdb',(s,P)=>{const T=P.l('tr').map(e=>({e,x:+e.dataset.x,a:+e.dataset.a,b:+e.dataset.b,q:+e.dataset.q,w:+e.dataset.w,c:e.dataset.c})),N=P.l('ln'),E=DE(P),ab=T.reduce((m,o)=>Math.min(m,o.a),1e4);let kk=-1;
- E.haz.style.display='none';E.eje.setAttribute('opacity',1);E.ele.setAttribute('opacity',0);[T.map(o=>o.e),N].forEach(l=>l.forEach((e,i)=>e.addEventListener('click',()=>P.va(i))));
+ E.haz.style.display='none';E.eje.setAttribute('opacity',1);E.ele.setAttribute('opacity',0);[T.map(o=>o.e),N].forEach(l=>l.forEach((e,i)=>e.addEventListener('click',n=>{n.preventDefault();P.va(i)})));
  // k: la transición, o 3, con las tres encendidas; q, el tiempo que lleva
- return {T:[t[7],t[7],t[7],G.tz],ini:[0,0],pinta(k,q,dt){const f=DF,u=(a,b)=>DCL((q-a)/(b-a),0,1),se=v=>.5-.5*Math.cos(Math.PI*v),fin=k===3,o=T[fin?0:k],op=(e,v)=>e.setAttribute('opacity',v.toFixed(2)),z=fin?u(0,.35):0,ot=k===0&&dt?1-u(0,.35):0;
+ return {T:[t[7],t[7],t[7],G.tz],ini:[0,0],pinta(k,q,dt){const f=DF,u=(a,b)=>DCL((q-a)/(b-a),0,1),se=v=>.5-.5*Math.cos(Math.PI*v),fin=k===3,o=T[fin?0:k],op=(e,v)=>e.setAttribute('opacity',v.toFixed(2)),z=fin?u(0,.35):0,ot=k===0&&P.w?1-u(0,.35):0;
   if(k!==kk){kk=k;if(!fin){const l=22;let d='';for(let i=0;i<=44;i++){const y=-l/2+l*i/44;d+=(i?'L':'M')+(4.4*Math.sin(Math.PI*i/44)*Math.sin(2*Math.PI*y/o.w)).toFixed(2)+' '+y.toFixed(1)}E.fot.setAttribute('d',d);E.fot.setAttribute('stroke',o.c)}}
   // las que ya han pasado, encendidas; las que faltan, tenues; al volver a empezar se apagan poco a poco
   const en=(i,v,m)=>fin||i<k?1:i===k?m+(1-m)*Math.max(v,ot):m+(1-m)*ot;

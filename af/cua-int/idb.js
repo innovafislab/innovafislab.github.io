@@ -14,7 +14,7 @@ DIBG('.idp1',(s,P)=>{const E={};for(const k of['on1','on2','mas','per','mar','pu
 // Abertura: las ondas del centro de cada mitad, hasta un punto de la pantalla a una altura y del centro. Ese punto pasa del centro al primer anillo oscuro, donde se anulan, da la vuelta, sigue hasta el anillo brillante y vuelve al oscuro con una abertura más pequeña. f: lo que lleva de vuelta; la figura de la derecha está a la misma escala
 const A={y:90,b:84,s:198,c:284,l:12.7,R:[30,30,30,30,20]},alt=(m,R)=>{const h=m*A.l/2;return h*Math.sqrt(1+(A.s-A.b)**2/(R*R/4-h*h))};
 DIBG('.idp2',(s,P)=>{const E={};for(const k of['on1','on2','mas','per','mar','ray','hue','c2','c3','air','cr','crl','crp','crt','pu','pf','vu','hz','fre'])E[k]=P.e(k);let h=0;const BR=1.34;
- return {T:[4.4,4.8,4.6,5.6,5.4],ini:[0,0],pinta(k,q,dt){h+=dt*.8;const z=DSU((q-.3)/1.2),v=k===0&&dt?DSU(q/1.1):1,R=k===4?DMZ(30,20,z):k===0?DMZ(20,30,v):30,y1=alt(.5,R),y=k===0?y1*(1-v):k===1?y1*z:k===2?y1:k===3?DMZ(1,BR,z)*y1:DMZ(BR,1,z)*y1;
+ return {T:[4.4,4.8,4.6,5.6,5.4],ini:[0,0],pinta(k,q,dt){h+=dt*.8;const z=DSU((q-.3)/1.2),v=k===0&&P.w?DSU(q/1.1):1,R=k===4?DMZ(30,20,z):k===0?DMZ(20,30,v):30,y1=alt(.5,R),y=k===0?y1*(1-v):k===1?y1*z:k===2?y1:k===3?DMZ(1,BR,z)*y1:DMZ(BR,1,z)*y1;
   // los dos caminos y lo que uno tiene de más
   const p=A.y-y,r1=Math.hypot(A.s-A.b,y-R/2),r2=Math.hypot(A.s-A.b,y+R/2),n=r1/A.l,m=(r2-r1)/A.l,n2=n+m,j=m/n2,X=A.b+(A.s-A.b)*j,Y=A.y+R/2+(p-A.y-R/2)*j,hay=m>.04;
   E.on1.setAttribute('d',DONDA(A.b,A.y-R/2,A.s,p,n,3.4,h));E.on2.setAttribute('d',DONDA(A.b,A.y+R/2,A.s,p,n2,3.4,h,j,1));ata(E.mas,{d:hay?DONDA(A.b,A.y+R/2,A.s,p,n2,3.4,h,0,j):'',opacity:hay?1:0});ata(E.per,{d:`M${A.b} ${DF(A.y-R/2)}L${DF(X)} ${DF(Y)}`,opacity:hay?1:0});

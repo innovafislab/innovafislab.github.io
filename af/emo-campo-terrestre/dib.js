@@ -28,7 +28,7 @@ DIBG('.ct3',(s,P)=>{const E=DE(P),X=66,Y=92,XL=204,YS=148,YC=90,LA=49.6,lb=[...E
  // en la lente, las mismas líneas con más puntos cerca del suelo, para que de cerca no salgan a trozos
  {const mm=Math.atan(2/Math.tan(INC*R));zl.forEach((e,i)=>{const q=[1.22,1/Math.sin(mm)**2,1.98][i>>1],a=Math.asin(1/Math.sqrt(q)),g=i%2?-1:1,p=[];for(let j=0;j<=110;j++){const u=g*(a+(Math.PI-2*a)*(Math.exp(j*.08)-1)/(Math.exp(8.8)-1)),d=30*q*Math.sin(u)**2,h=Math.PI/2+mm-u;p.push((d*Math.cos(h)).toFixed(4)+' '+(-d*Math.sin(h)).toFixed(4))}e.setAttribute('d','M'+p.join('L'))})}
  lb.forEach((e,i)=>{const x=XL+(i-2)*(YS-YC)/Math.tan(INC*R),y0=12,y1=YS-4,c=1/Math.tan(INC*R);DFL(e,x-(y0-YC)*c,y0,x-(y1-YC)*c,y1,7)});
- return {T:[7,5.4,5],ini:[0,6.8],pinta(k,q,dt){const z=k===0&&dt?q:9,t=DSU((z-1.1)/1.2),g=LA*(1-t),r=30*Math.cos(0),a=(90-g)*R,mx=X+r*Math.cos(a),my=Y-r*Math.sin(a);
+ return {T:[7,5.4,5],ini:[0,6.8],de:0,pinta(k,q,dt){const z=k===0&&dt?q:9,t=DSU((z-1.1)/1.2),g=LA*(1-t),r=30*Math.cos(0),a=(90-g)*R,mx=X+r*Math.cos(a),my=Y-r*Math.sin(a);
   E.gl.setAttribute('transform',`translate(${X} ${Y}) rotate(${DF(g)})`);DA(E.pm,{cx:mx,cy:my});DX(E.ma,mx+DMZ(25,-18,t),my-DMZ(5,8,t));{const b=(90-g+LA)*R;DX(E.po,X+40*Math.cos(b),Y-40*Math.sin(b)+4.5)}{const b=(180+INC-g)*R;DFL(E.bm,mx,my,mx+30*Math.cos(b),my-30*Math.sin(b),9);DV(E.bm,DTR(z,.5,1))}
   // la lente
   DV(E.co,DTR(z,2.3,2.7));DV(E.lu,DTR(z,2.3,2.7));const u=DTR(z,2.7,5.1),S=1.5*Math.pow(60,u<1?.5-.5*Math.cos(Math.PI*u):1);E.zo.setAttribute('transform',`translate(${XL} ${YS}) scale(${S.toFixed(3)}) translate(0 30)`);const l=DTR(z,4.7,5.6);zl.forEach(e=>DV(e,1-l));DV(E.la,l);DV(E.vi,l);
