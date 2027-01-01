@@ -16,8 +16,8 @@ def cal(en):
     return FIG(s,'ct1',[t('Por las dos bobinas pasa la misma corriente, %s, y entre ellas el campo magnético, %s, es uniforme.','The same current, %s, flows through the two coils, and the magnetic field between them, %s, is uniform.')%(it('I'),it('B','H')),
       t('Con el doble de corriente, %s es el doble. Así se tiene un campo conocido.','With twice the current, %s is twice as large. That gives a known field.')%it('B','H')],1)
 # --- partes 2 y 3. El montaje dibujado, con las líneas de campo dentro, como una ampliación de Madrid (encargo del 31 dic 2026). La brújula de antes, al lado, no se entendía: no se sabía si estaba en horizontal o en vertical, y no apuntaba como el campo en Madrid
-# Por eso: la Tierra, con Madrid arriba, de modo que el campo apunta en ella igual que en el laboratorio, al norte (a la izquierda) y hacia abajo; el experimento, dibujado entero, con esas líneas atravesándolo; y siempre dicho desde dónde se mira. La mitad azul de la aguja señala el norte, como en la práctica
-AN='#3c5fb4';INC=56 # la mitad de la aguja que señala el norte; inclinación del campo en Madrid, en grados
+# Por eso: la Tierra, con Madrid arriba, de modo que el campo apunta en ella igual que en el laboratorio, al norte (a la izquierda) y hacia abajo; el experimento, dibujado entero, con esas líneas atravesándolo; y siempre dicho desde dónde se mira. La mitad azul oscuro de la aguja señala el norte, como en la práctica
+AN='#2a2f66';AS='#66605e';INC=56 # las dos mitades de la aguja, con los colores de la del laboratorio: la que señala el norte y la otra (en modo oscuro, más claras: css.html de la práctica); inclinación del campo en Madrid, en grados
 # la Tierra, de radio r y centro en el origen, con Madrid arriba del todo. Las líneas, las de un imán cuyo eje da en Madrid esa inclinación
 def tierra(r,k='gl',lw=1.3,fl=True,ex=''):
     m=math.atan(2/math.tan(math.radians(INC)));o=C(0,0,r,GR,1.8,'rgba(139,152,166,.18)')
@@ -31,7 +31,7 @@ def tierra(r,k='gl',lw=1.3,fl=True,ex=''):
 def hor(en):
     t=lambda a,b:b if en else a;o=''
     # la mesa, con las dos bobinas, la brújula entre ellas y los campos: lo coloca dib.js, según desde dónde se mira
-    o+=PA('me','',None,1,None,'opacity=".16"',AZ)+PA('pi','',GR,2.4)+''.join(PA('d%d'%i,'',NJ,5) for i in (0,1))+PA('ci','',None,1.5,None,'','rgba(139,152,166,.14)')+PA('ra','',None,1)+PA('as','',GR,.8,None,'',GR)+PA('ag','',AN,.8,None,'',AN)+Bc(0,0,2.4,'currentColor').replace('<circle','<circle class="pc"')
+    o+=PA('me','',None,1,None,'opacity=".16"',AZ)+PA('pi','',GR,2.4)+''.join(PA('d%d'%i,'',NJ,5) for i in (0,1))+PA('ci','',None,1.5,None,'','rgba(139,152,166,.14)')+PA('ra','',None,1)+PA('as','',AS,.8,None,'',AS)+PA('ag','',AN,.8,None,'',AN)+Bc(0,0,2.4,'currentColor').replace('<circle','<circle class="pc"')
     o+=GC('lb',''.join(FL('',0,0,10,0,VI,1.3,6) for i in range(5)))+FL('bh',0,0,10,0,AZ,2.6,9)+FL('fn',0,0,10,0,None,1.5,6)+PA('pr','',VI,1.1,'3 3')+FL('hb',0,0,10,0,VI,2.4,8)+FL('be',0,0,10,0,VI,2.8,9)+''.join(PA('e%d'%i,'',NJ,5) for i in (0,1))
     o+=GC('no',T(0,0,t('norte','north'),None,12.5))+GC('nm',T(0,0,t('norte','north'),None,12.5,'start'))+GC('lh',TH(0,0,'^{h}_B_~{E}',VI,14,'end'))+GC('le',TH(0,0,'_B_~{E}',VI,14,'start'))+GC('ki',TH(0,0,'_K I_',AZ,14))+GC('bo',T(0,0,t('bobinas','coils'),NJ,12.5))+GC('va',T(88,176,t('visto desde arriba','seen from above'),None,12.5))+GC('vp',T(88,176,t('el experimento, en la mesa','the experiment, on the table'),None,12.5))
     # a la derecha, primero la Tierra; después, la suma de los dos campos
@@ -49,7 +49,7 @@ def ver(en):
     k='ctl%d'%en;o+='<defs><clipPath id="%s"><rect x="142" y="10" width="198" height="152" rx="7"/></clipPath></defs>'%k
     o+=GC('co',L(X+4,Y-32,142,12,GR,1,'3 3')+L(X+4,Y-28,142,160,GR,1,'3 3'))+'<g class="lu"><rect x="142" y="10" width="198" height="152" rx="7" fill="var(--bg,#fff)"/><g clip-path="url(#%s)">'%k
     yc=90;o+=tierra(30,'zo',1.3,False)+GC('la',GC('lb',''.join(FL('',0,0,10,0,VI,1.4,7) for i in range(7)))+C(XL,yc,53,NJ,5)+L(XL-14,YS-1,XL+14,YS-1,GR,5)+L(XL,YS-4,XL,yc+27,GR,2.4)+C(XL,yc,28,None,1.5,'var(--bg,#fff)')+L(XL,yc,XL-52,yc,GR,1.2,'5 4')
-      +GC('ag','<path d="M25 0L0 4.2L0 -4.2Z" fill="%s"/><path d="M-25 0L0 4.2L0 -4.2Z" fill="%s"/>'%(AN,GR),TR(XL,yc,124))+Bc(XL,yc,2.4,'currentColor')+PA('an','',None,1.4,None,'','none')+GC('ta',T(XL-39,yc+25,'_θ_',None,15))
+      +GC('ag','<path d="M25 0L0 4.2L0 -4.2Z" fill="%s"/><path d="M-25 0L0 4.2L0 -4.2Z" fill="%s"/>'%(AN,AS),TR(XL,yc,124))+Bc(XL,yc,2.4,'currentColor')+PA('an','',None,1.4,None,'','none')+GC('ta',T(XL-39,yc+25,'_θ_',None,15))
       +GC('ve',FL('v1',328,74,296,74,VI,2.2,8)+FL('v2',296,74,296,121.4,VI,2.2,8)+FL('v3',328,74,296,121.4,VI,3,10)+TH(313,67,'^{h}_B_~{E}',VI,13.5)+TH(291,102,'^{v}_B_~{E}',VI,13.5,'end')+TH(316,111,'_B_~{E}',VI,13.5,'start'))
       +F(184,24,152,24,None,1.5,7)+TH(189,28.4,t('norte','north'),None,12.5,'start')+TH(263,48,t('bobina','coil'),NJ,12.5,'start'))
     o+='</g><rect x="142" y="10" width="198" height="152" rx="7" fill="none" stroke="%s" stroke-width="1.4"/></g>'%GR+GC('vi',T(241,178,t('el laboratorio, visto de lado','the laboratory, from the side'),None,12.5))
