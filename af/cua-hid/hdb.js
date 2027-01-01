@@ -1,7 +1,7 @@
 /*dib-ini*/{
 //@@FILE cua_dib.js
 /* ----- el dibujo de la guía, en movimiento ----- */
-// Enseña las transiciones y los niveles de energía, que en el dibujo de antes no se veían (28 dic 2026). El dibujo entero se ve siempre, y lo que se mueve señala una transición cada vez: un choque sube el electrón, el electrón baja y emite un fotón de su color, el fotón llega a la red, y la red lo desvía el ángulo con el que se ve su raya. Al acabar las tres, todo encendido, y así se queda después de dos vueltas (common/cua_dib.js). Tocar una flecha o una raya lleva a su transición.
+// Enseña las transiciones y los niveles de energía, que en el dibujo de antes no se veían (28 dic 2026). El dibujo entero se ve siempre, y lo que se mueve señala una transición cada vez: un choque sube el electrón, el electrón baja y emite un fotón de su color, el fotón llega a la red, y la red lo desvía el ángulo con el que se ve su raya. Al acabar las tres, todo encendido, y así se queda (common/cua_dib.js). Tocar una flecha o una raya lleva a su transición.
 // No depende de los mandos: el dibujo cuenta siempre lo mismo.
 // Los números, en af/esq/cua_hid.py. xs, yf: la subida y el nivel fundamental; x, yb, yr: el tubo, el borde de la tira y la red. t: cuándo acaba cada paso (el electrón aparece, sube, va hasta su flecha, espera, baja; el fotón llega a la red; se dibuja su dirección) y la transición entera; tz, lo que dura el final
 const G={xs:47,yf:177,x:247,yb:61,yr:146,t:[.3,1.25,1.65,2,2.7,3.7,4.4,6.8],tz:3.2,ap:.3},t=G.t;
