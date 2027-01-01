@@ -32,6 +32,14 @@ Circuitos: manejo básico del osciloscopio, teorema de Thévenin, máxima transf
 
 ## En marcha
 
+**Tarde del 1 ene 2027 (por encargo del profesor; hecho y publicado por el puesto de Meteorología; lo primero y lo último, para todos).**
+ - **Una clavija que se saca enseña su punta metálica, y no atraviesa a la de al lado.** Les faltaba en Máxima transferencia, Thévenin, Inducción electromagnética de Ampliación y las dos de Stefan-Boltzmann. En el motor 2 basta con `espiga(B, m)` (`common/emo_apa.js`). En el motor anterior, la luz calculada de la punta es la del fondo del borne, y fuera se ve negra: su material lleva en `frag` la luz de una pieza al aire (`esNik`, en `cua-ste/a.js`). En Thévenin, la que cambia de borne sube ahora 58 mm, más que la del común, que queda en medio.
+ - **Inductancia de solenoides:** con la visualización, dos cristales transparentes que enseñan la señal cuadrada de la bobina de excitación y la respuesta del solenoide, con el mismo número de oscilaciones por salto que el osciloscopio (`common/emo_cri.js`, `cristal()`).
+ - **Campo magnético terrestre:** la aguja, con los colores de la real; su recuadro, sin los ejes que la tapaban; y en la parte 3 se dice dónde están apagadas las bobinas.
+ - **Momento de espiras:** las bobinas, con el cobre de Campo magnético terrestre (`o.esm`, en `helmholtz()`); la rueda del dinamómetro, mate. El dibujo de la guía empieza por la espira entre las bobinas, en perspectiva, y la vista desde arriba sale después, al lado. En «Fundamento», la espira con cada letra de la ecuación en su sitio (`esq/emo_mom.py`).
+ - **Efecto Hall en metales:** el electroimán, con la placa y la sonda, girado 30°, para que se vea la cara de la placa que lleva la hoja de zinc. Los puntos de paso de los cables ya están en su sitio nuevo.
+ - **El comprobador físico en Electromagnetismo** es `af/f/emo_corre.sh`: `corre.sh` monta las prácticas con `common/build.py`, y las de este bloque no arrancan así.
+
 **Madrugada del 1 ene 2027 (por encargo del profesor; hecho y publicado por el puesto de Meteorología; lo primero y lo último, para todos).**
  - **En el móvil, nada de texturas de volumen.** El carril de Leyes de Newton salía casi negro en el móvil del profesor, y bien en el ordenador. La tabla de reflejos del aluminio (`fis_new_al.js`) era una textura 3D sacada de un lienzo, y su tarjeta gráfica la leía a cero. Ahora es una imagen 2D corriente (`THREE.Texture` del WebP, sin lienzo), que se interpola en el sombreado, y si aun así llegara vacía, queda un tono medio. Ninguna otra práctica usa `DataTexture3D`. En un ordenador no se ve el fallo.
  - **Plano inclinado**, de pie: la vista, casi de frente y más cerca, y cada parte con su encuadre (`DESK.more` y `DESK.extra`, según `S.p`); al cambiar de parte, la vista la sigue si no se ha movido.
