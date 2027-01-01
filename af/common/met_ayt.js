@@ -1,5 +1,5 @@
 /* ================= la ayuda: textos y sitios de los aparatos que se repiten en las prácticas de Meteorología y Clima ================= */
-// No hay textos de soportes ni de cables (el profesor, 25 dic 2026). Cada tecla, cada borne y cada piloto de un aparato lleva el suyo, también si no se usa (el profesor, 28 dic 2026: «deberíamos todos los botones de los aparatos estar explicados y saber su función cuál es»): los de los aparatos corrientes salen de ayu_gen.js
+// No hay textos de soportes ni de cables (el profesor, 25 dic 2026). Cada tecla, cada borne y cada piloto de un aparato lleva el suyo, también si no se usa (28 dic 2026): los de los aparatos corrientes salen de ayu_gen.js
 // Va detrás de tfe_ayu.js, que explica el formato (tfe_ayu.md). AYA: aparatos. AYL: sus partes y sus mandos. Cada práctica añade lo suyo en su ayu.js, que acaba con ayuda({AP: AYA, L: AYL})
 // Cada texto dice primero para qué sirve la cosa en esa práctica: qué se mide o se consigue con ella y dónde entra. Lo que tiene que ver con la medida (cómo se lee, qué pasa si no se hace bien) va después. Cómo es el aparato por dentro no se cuenta: en el laboratorio puede haber otro
 // Por eso los textos de aquí son los que valen en cualquier práctica, y el papel de cada aparato lo pone la suya

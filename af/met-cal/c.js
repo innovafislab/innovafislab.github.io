@@ -99,7 +99,7 @@ function setDial(i,id){const k=i?'d2':'d1';if(S[k]===id)return;S[k]=id;(i?PV:PA)
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. k: calorímetro; b: balanza; r: cronómetro; c: clavija suelta
 const LAY={S:{src:[-.165,-.120,.06],k:[.158,-.050,0],b:[.282,.078,-.16],pa:[.020,.090,-.02],pv:[-.322,.082,.16],r:typeof muroG==='function'?[.176,.206,-.10]:[-.045,.203,-.10],c:[-.112,.034,-.35]},
- // en el móvil, de pie, a todo el ancho y con los recuadros abajo, en fila (el profesor, 31 dic 2026: «teniendo sitio por abajo en la parte inferior para poner las ventanitas»): detrás, la fuente y el calorímetro; delante, los dos polímetros y la balanza; a la izquierda, el cronómetro. Nada se tapa
+ // en el móvil, de pie, a todo el ancho y con los recuadros abajo, en fila (encargo del profesor, 31 dic 2026): detrás, la fuente y el calorímetro; delante, los dos polímetros y la balanza; a la izquierda, el cronómetro. Nada se tapa
  T:{src:[-.064,-.205,.04],k:[.177,-.070,0],b:[.172,.173,-.05],pa:[.052,.1915,0],pv:[-.068,.1915,.03],r:[-.209,-.100,.40],c:[.070,-.196,-.45]}};
 // por dónde va cada cable: [x, z] en la mesa, o [x, y, z]. En R, u dice si la clavija está en la mesa (0) o en la fuente (1)
 const VIA={S:{V1:{v:[[-.141,-.046],[-.150,.030],[-.190,.092],[-.244,.112]]},V2:{v:[[-.122,-.044],[-.132,.044],[-.186,.110],[-.256,.130],[-.288,.124]]},R:{v:u=>[[-.106-.030*u,.006*u,.074-.110*u],[-.100-.026*u,.0085*u,.100-.066*u],[-.078,.122],[-.046,.128]]},
@@ -117,7 +117,7 @@ function layout(){LK=TALL?'T':'S';const L=LAY[LK];SRC.sit(...L.src);PA.sit(...L.
  for(const [o,k] of[[PA,'pa'],[PV,'pv']]){const p=hacia(o.W,0,0,.036);RT[k].position.set(p.x,.0003,p.z);RT[k].rotation.y=o.g.rotation.y}VIS.k='';if(!AN)pinta(true)}
 /* ================= vistas y piezas que se manejan ================= */
 const VW={S:[-.03,.50],T:[.0,.61],P:[-.03,.40]};
-DESK.more=()=>TALL?[PA,PV].map(o=>{const p=hacia(o.W,0,0,.050);return V3(p.x,.001,p.z)}):[]; // de pie, los rótulos de los polímetros también tienen que verse enteros, por encima de los recuadros
+DESK.more=()=>TALL?[PA,PV].map(o=>{const p=hacia(o.W,0,0,.050);return V3(p.x,.001,p.z)}).concat(!PARED&&innerWidth>=600?[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>V3(a*HOJA.w/2,.002,b*HOJA.h/2).applyMatrix4(HOJA.W)):[]):[]; // de pie, los rótulos de los polímetros también tienen que verse enteros, por encima de los recuadros; en una tableta, que tiene sitio, también la hoja del esquema
 function applyState(){AB=false;SRC.V.pon(S.U);SRC.A.pon(S.A);PA.set(S.d1);PV.set(S.d2);PA.enc(S.e1);PV.enc(S.e2);SRC.enc(S.on);BPZ=0;AN=null;HSO.g.visible=S.f===0;TK='';tapa(0,0);clavija(S.f===2&&!S.z?1:0);balanza();VK.W.visible=false;VIS.k='';SC.updateMatrixWorld(true);if(GK.position.x||GK.position.z)pinta(true);TD=S.Th;TER.set(TD);CRO.par=null;CRO.hora=false;CRO.set(S.t);AGI.t=AGI.a=0;GA.position.set(AGX,YL1,AGZ);GA.rotation.set(0,0,0);mide();mcSync();sueltas(false)}
 function reinicio(){S=null;S=initState();applyState()}
 function sesLoad(s,x,f){if(!(x.R>6&&x.R<7.5&&x.Ta>20&&x.Ta<25&&x.C>7&&x.C<11&&x.G>.01&&x.G<.03&&Math.abs(x.kv-1)<.01&&Math.abs(x.ki-1)<.01))return;LAB={R:+x.R,Ta:+x.Ta,C:+x.C,G:+x.G,kv:+x.kv,ki:+x.ki};const n=nuevo();S=Object.assign(n,{f:Math.round(f('f',0,2,2)),z:Math.round(f('z',0,1,0)),U:f('U',0,12,12),A:f('A',0,2,2),vel:[0,1,10,30].includes(s.vel)?s.vel:1,run:!!s.run,t:f('t',0,5999,0),m:f('m',90,110,100),i:f('i',0,.11,.1),Ti:f('Ti',-12,0,0),Tw:f('Tw',0,99,0),Tc:f('Tc',-5,99,20),Th:f('Th',-10,99,20),g:0,d:0,d1:podP(s.d1)?s.d1:'DCA10',d2:podP(s.d2)?s.d2:'DCV20',on:f('on',0,1,1),e1:f('e1',0,1,1),e2:f('e2',0,1,1),bo:f('bo',0,1,1),bu:Math.round(f('bu',0,2,0)),bt:f('bt',0,300,MVA)});S.i=Math.min(S.i,S.m/1000)}
@@ -127,7 +127,7 @@ const KEYS={cal:{dbl:()=>[GK.position.clone().add(V3(0,.10,0)),.52,-.10,.34]},ag
 tag(FIE,'cal');tag(TAP,'cal');tag(TAR,'cal');tag(TER.B,'cal');zonaV(GK,'cal',KO2+.001,0,KH2);tag(BLZ,'bal');tag(SRC.B,'src');tag(CVS,'clp');tag(CRO.B,'cro');tag(CRO.L,'cro');tag(SRC.sw.B,'red');SRC.sw.z.userData.k=SRC.zl.userData.k='red';
 cronoK(CRO,{run:()=>S.run,marcha(){S.run=!S.run},cero(){S.t=0}},vCr);
 /* ================= el esquema del circuito ================= */
-// El profesor, 31 dic 2026: «pon ahí el papel en la pared blanca, al lado a la derecha de la fuente y detrás del vaso Dewar, así un poco alto […] para que el alumno sepa realmente lo que está midiendo»; y «poner uno de los multímetros en verde o en azul para distinguirlo del otro, y así en el esquema puedes mostrar el que mide en naranja y el que mide en azul». El amperímetro es el naranja y el voltímetro, el azul, como en Circuitos
+// Un papel en la pared, detrás del calorímetro, para que el alumno sepa qué está midiendo (encargo del profesor, 31 dic 2026). El amperímetro es el naranja y el voltímetro, el azul, como en Circuitos
 // Se dibuja lo que está conectado en la mesa, con los colores de sus cables: el voltímetro va a los bornes de la fuente, y el amperímetro, entre el positivo y la resistencia. En mm, con la y hacia abajo
 const pintaEsq=q=>{const x=q.x,{T,R,A,N,P}=HOC,es=LNG.t('es','en')==='es',y0=45,y1=122,xs=31,xv=85,xa=119,ym=84,r=12.5,bx=[148,192],by=[63,112];esqTit(q);
  // palabra y letra de la magnitud, desde a
