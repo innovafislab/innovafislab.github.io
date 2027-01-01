@@ -70,6 +70,11 @@ radiance=mix(radiance,vec3(g)*vec3(1.05,1.,.94),.78*dn);radiance*=1.+st*(.10+.42
 EFL(vec3(${KEYL.map(v=>v.toFixed(3)).join(',')}),.100,.40,1.05)EFL(vec3(-.18,.93,.32),.075,.36,1.4)EFL(vec3(.52,.80,-.10),.050,.26,1.2)
 radiance+=vec3(1.,.985,.95)*s*(.25+.75*clamp(IR.a,0.,1.));}`});
 const efCr=mat('#d2d1cd',.055,.98,{id:'efc',cloud:.10,scr:.14,dust:.03}); // cromado
+// el de la esfera pequeña, que es un espejo: en su centro se ve a quien mira, más grande cuanto más cerca. uGa: su retrato (emo_gat.js; sin él, nadie), 1974 puntos por metro; uGs: el centro de la esfera y cuánto tiene el pelo de punta, de 0 a 4
+const uGa={value:new THREE.Texture()},uGs={value:new THREE.Vector4(0,-9,0,0)},efCg=mat('#d2d1cd',.055,.98,{id:'efcg',cloud:.10,scr:.14,dust:.03,uniforms:{uGa,uGs},head:'uniform sampler2D uGa;uniform vec4 uGs;vec4 gatA(vec2 p,float k,vec2 a,vec2 b){vec2 q=vec2(1./1560.,-1./1520.);return textureGrad(uGa,vec2((p.x+520.*mod(k,3.))*q.x,1.+(p.y+760.*floor(k/3.))*q.y),a*q,b*q);}',
+ after:`if(!isOrthographic){vec3 gn=cameraPosition-uGs.xyz;float gd=length(gn);gn/=gd;vec3 gx=normalize(cross(vec3(0.,1.,0.),gn)),gy=cross(gn,gx),gp=vWP-uGs.xyz;float gc=dot(Rv,gn);vec3 w=gp+Rv*((.010+clamp((gd-.010)*1.25,.056,.60)-dot(gp,gn))/max(gc,.04));
+vec2 u=vec2(dot(w,gx),-dot(w,gy))*2200.+vec2(260.,214.),a=dFdx(u),b=dFdy(u);float de=smoothstep(.05,.25,gc)*smoothstep(-.002,.004,w.y+uGs.y)*step(1.,u.x)*step(u.x,519.)*step(1.,u.y)*step(u.y,759.);
+if(de>0.){float k=min(floor(uGs.w),3.);vec4 g=mix(gatA(u,k,a,b),gatA(u,k+1.,a,b),uGs.w-k);vec3 l=g.rgb/max(g.a,.02);radiance=mix(radiance,l*l*1.5*uRoom,g.a*de);}}`});
 // níquel arenado de los hemisferios. HMU: por donde pasa el tubo, un agujero redondo entre los dos
 const HM={R:.0628,e:.0008,yc:.1900,gap:.0026,ag:.0088,xr:.1350,zr:-.0240,L:.1840,rv:.0060,tz:-.2150,yp:.3560,yt:.4300,rt:.0055,r1:.0190};
 // Chorreado con arena, no pulido: grano que se ve de cerca, sin horizonte en el reflejo, con manchas del uso, alguna abolladura y, junto al borde, las rayas del torno. Lo que refleja es muy borroso (el resplandor de la ventana y de los tubos) y, hacia abajo, la luz que devuelve la mesa; el que mira también se refleja, como una sombra tenue algo más abajo del centro
@@ -109,7 +114,7 @@ function esferaM(k,i,ta=0){const O=apa(k),B=O.B=new Cuerpo(O.g),r=O.r=EFR[i],y=O
  varM(B,MX(0,0,0),.0300,.1360,.0060);B.add(ring(.0062,.0090,.0440,.0472,.0006,30),i?efPg:efPa);
  // vástago niquelado, con su taladro
  B.add(lathe([[0,.1240],[.0052,.1240],[.0056,.1250],[.0056,.1420],[.0044,.1460],[.0038,.1712],[0,.1712]],.0006,34),M.nik).add(cyl(.0016,-.0058,.0058,.0002,14),M.blk2,MX(0,.1330,0,Math.PI/2));
- B.add(new THREE.SphereGeometry(r,i?80:72,i?56:48),i?efAc:efCr,MX(0,y,0));B.done();O.cen=()=>hacia(O.W,0,y,0);return O}
+ B.add(new THREE.SphereGeometry(r,i?80:72,i?56:48),i?efAc:efCg,MX(0,y,0));B.done();O.cen=()=>hacia(O.W,0,y,0);return O}
 // pinza de cocodrilo con su funda negra y la clavija del cable en la cola: la boca queda en el origen de m y el eje z va hacia el cable. Devuelve la salida del cable
 function cocoE(B,m,c,a=0){const r=.0064,L=.0330,h=.0034;B.push(m);
  // las dos mordazas abrazan el tubo, que pasa por el origen según el eje y: arrancan juntas de la bisagra y se abren para rodearlo
