@@ -2793,7 +2793,7 @@ const LAB3=(()=>{const D=LAB3D,[X0,X1,Y0,Y1,ZT]=D.sala,f=v=>v.toFixed(4),ES=new 
 const SRC=fuente({k:'src',cl:{p:['r',-22],n:['b',-58]}});SRC.A.pon(1);SRC.V.d.position.z=.0008; // el disco donde se toca la escala, pegado al panel: así se elige el número que se ve
 /* ----- polímetro. La clavija amarilla va suelta: pasa del borne de tensiones al de miliamperios ----- */
 const VM=polimetro({k:'vm',col:'na',pos:'OHM20k',cl:{COM:['k',-112]}});
-const CLA=(()=>{const g=new THREE.Group();VM.g.add(g);const B=new Cuerpo(g),e=clav(B,VM.J('V'),'y',-100),n=rumbo(VM.F,0,0,1),l=VM.J('mA').elements[12]-VM.J('V').elements[12];espiga(B,VM.J('V'));B.done();return {B,g,u:0,s:0,pon(u){this.u=u;const s=this.s=ease(cl((u-.25)/.5,0,1)),k=u<=0||u>=1?0:Math.min(1,u/.25,(1-u)/.25);g.position.set(l*s,n.y*.020*k,n.z*.020*k);g.updateMatrixWorld(true)},sal:()=>({p:e.p.clone().applyMatrix4(g.matrixWorld),d:e.d.clone().transformDirection(g.matrixWorld),c:'y'})}})();
+const CLA=(()=>{const g=new THREE.Group();VM.g.add(g);const B=new Cuerpo(g),e=clav(B,VM.J('V'),'y',-100),n=rumbo(VM.F,0,0,1),l=VM.J('mA').elements[12]-VM.J('V').elements[12];espiga(B,VM.J('V'));B.done();return {B,g,u:0,s:0,pon(u){this.u=u;const s=this.s=ease(cl((u-.25)/.5,0,1)),k=u<=0||u>=1?0:Math.min(1,u/.25,(1-u)/.25);g.position.set(l*s,n.y*.058*k,n.z*.058*k);g.updateMatrixWorld(true)},sal:()=>({p:e.p.clone().applyMatrix4(g.matrixWorld),d:e.d.clone().transformDirection(g.matrixWorld),c:'y'})}})();
 /* ----- placa, hoja y resistencias ----- */
 const PLA=rdPlaca('pla'),HOJ=hojaTh('hoj',.148),RES=new Resis(6),RR=[0,1,2,3,4,5].map(i=>{RES.pinta(i,1000);return rdResis(RES,i)});
 /* ----- las pinzas: roja y azul, de la fuente; amarilla y negra, del polímetro. Y el cable corto que sustituye a la fuente ----- */
@@ -3328,7 +3328,7 @@ function layout(){LK=ciDis();const L=LAY[LK];HOJ.tam(L.he||1);for(const [k,o] of
 const VW={S:[-.02,.56],T:[0,.62],P:[-.02,.56]};
 function applyState(){rotM();SLT.fill(0);SRC.V.pon(S.v);sel(S.pos);S.r.forEach((j,i)=>RES.pinta(i,RDV[j]));CLA.pon(S.part===1&&S.q===1?1:0);if(LK){lleva(false);cable('Y');caminos()}mide();invalidate()}
 function paso(dt){let mv=VL.anda(dt);if(salta(dt))mv=true;const z=S.part===1&&S.q===1?1:0;
- if(CLA.u!==z){const d=z-CLA.u,q=dt/.95;if(CLA.u===0||CLA.u===1)SON.saca(VM.g.position);CLA.pon(Math.abs(d)<=q?z:CLA.u+Math.sign(d)*q);cable('Y');if(CLA.u===z)SON.enchufa(VM.g.position);mv=true}
+ if(CLA.u!==z){const d=z-CLA.u,q=dt/1.3;if(CLA.u===0||CLA.u===1)SON.saca(VM.g.position);CLA.pon(Math.abs(d)<=q?z:CLA.u+Math.sign(d)*q);cable('Y');if(CLA.u===z)SON.enchufa(VM.g.position);mv=true}
  if(mv){caminos();mide()}
  if(AUGON){NUD.ver(box.clientHeight/(2*dist*Math.tan(CAM.fov*DEG/2)));const q=!mv||quieto(),a=COR.anda(q,dt),b=COF.anda(q,dt),c=COM_.anda(q,dt);if(a||b||c)mv=true}else if(AN){COR.anda(false,0);COF.anda(false,0);COM_.anda(false,0);mv=true}AN=AUGON;return mv}
 let AN=false;
