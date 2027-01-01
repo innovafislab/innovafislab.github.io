@@ -13,11 +13,13 @@ Los enlaces a las páginas llevan «?env=WebView», el modo ligero de SharePoint
   · Después, los laboratorios, cada uno bajo una franja azul con su nombre y el número de prácticas (la fila de arriba lleva otra gris, «Información»).
     El índice funciona como unas pestañas: «Todos» es la página entera, y cada laboratorio tiene además la suya
     (SitePages/Laboratorios). Cada práctica es una tarjeta: el nombre, hasta tres miniaturas y los botones. Es también su carpeta: una foto que se
-    suelta encima entra en ella. Al pulsar una miniatura se abre visor.html, en la web del grupo y en otra pestaña, con todas las fotos de la práctica:
+    suelta encima entra en ella. Al pulsar una miniatura se abre visor.html, en la web del grupo y en otra pestaña, con todas las fotos y los vídeos de la práctica:
     se amplía con la rueda, se mueve arrastrando, tiene flechas y miniaturas, y su ✕ (o Escape) cierra la pestaña y deja la página donde estaba. Si hay más de tres fotos, el «+3» lo abre por la cuarta. En la página de fotos de cada práctica
     se abre igual, pero de una en una: allí cada foto es un archivo suelto y SharePoint no dice cuáles son las demás. (Encargo del 30 dic 2026: ampliar con la rueda, mover con la mano y una cruz arriba para cerrar.)
     El visor no lleva ninguna foto ni lista: se le dice en la dirección cuáles pedir, y las pide a SharePoint con la cuenta de quien mira. Tiene que estar en la web porque SharePoint no admite programas en sus páginas; hecho solo con
     sus «tarjetas» se probó el mismo día, y ni se podía mover con la mano ni poner una ✕. En el móvil no cambia: allí ya se veían grandes y se amplían con los dedos.
+    Un vídeo del montaje va con las fotos, en la misma carpeta (encargo del 1 ene 2027): su miniatura lleva la señal de reproducir y se ve en el mismo visor, también desde el móvil. Valen mp4, m4v, mov y webm;
+    en IFLFotos, el número de un vídeo lleva una «v» delante, y así se sabe cuál es cada cosa. Si el navegador no entiende el vídeo, el visor ofrece descargarlo.
   · En el móvil hay otra entrada, SitePages/Movil/Inicio.aspx, y profesores.html elige según el tamaño de la pantalla: los documentos y un menú con los once laboratorios, todo en una
     pantalla sin moverla. Cada laboratorio es una página (SitePages/Movil/<número de su carpeta>.aspx) con las prácticas en tarjetas bajas: una foto, el nombre y los mismos tres botones.
     Las fotos de cada práctica tienen su propia página (SitePages/Movil/F<número de su carpeta>.aspx), con el aspecto de una ventana: arriba, siempre a la vista, el nombre y una cruz;
@@ -26,8 +28,8 @@ Los enlaces a las páginas llevan «?env=WebView», el modo ligero de SharePoint
   · «Ficha» abre el documento para leerlo (abierto para editar, Word guarda una versión nueva aunque no se toque nada), o una lista si hay varios
     (columna IFLDocs, puesta a mano en el equipo).
   · «Fotos» y «Otros» llevan cada uno a su página, y arriba pone qué va en ella y qué va en la otra. (Al principio era la misma para los dos, y confundía: se entraba
-    en «Fotos» y lo primero era «Arrastra aquí un documento».) «Fotos» es solo para las del montaje, las que salen en las miniaturas: SitePages/Practicas/<número de su carpeta>.aspx.
-  · «Otros» es el cajón de lo que no es ficha ni foto: el manual de un aparato, una referencia, un vídeo… No se pregunta de qué tipo es: se ve por el icono y el nombre.
+    en «Fotos» y lo primero era «Arrastra aquí un documento».) «Fotos» es solo para las fotos y los vídeos del montaje, que son lo que sale en las miniaturas: SitePages/Practicas/<número de su carpeta>.aspx.
+  · «Otros» es el cajón de lo que no es ficha ni foto: el manual de un aparato, una referencia, un enlace a un vídeo… No se pregunta de qué tipo es: se ve por el icono y el nombre.
     Vacío, lleva a añadirlo a su página (SitePages/Otros/<el mismo número>.aspx), con la misma fila que la de arriba («Arrastra aquí un documento», «Añade un enlace»). Con algo
     dentro, dice cuántos hay y abre la lista, que acaba en «Añadir o quitar». Es otra biblioteca, «Otros documentos», con una carpeta por práctica. Un documento soltado encima de una tarjeta cae entre las fotos y pasa solo a «Otros».
   · Una foto nueva sale como «+1» en su tarjeta y se ve ya en su página. En el mosaico entra sola en cinco minutos como mucho, igual que el número de «Otros»:

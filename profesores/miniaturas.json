@@ -38,7 +38,7 @@
       "parameters": {
        "dataset": "https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab",
        "parameters/method": "GET",
-       "parameters/uri": "_api/web/lists/getbytitle('Documentos')/items?$select=FileRef,FileDirRef&$filter=FSObjType eq 0 and IFLPractica ne null and File_x0020_Type ne 'jpg' and File_x0020_Type ne 'jpeg' and File_x0020_Type ne 'jfif' and File_x0020_Type ne 'png' and File_x0020_Type ne 'webp' and File_x0020_Type ne 'heic' and File_x0020_Type ne 'heif' and File_x0020_Type ne 'gif' and File_x0020_Type ne 'bmp' and File_x0020_Type ne 'tif' and File_x0020_Type ne 'tiff'&$top=200",
+       "parameters/uri": "_api/web/lists/getbytitle('Documentos')/items?$select=FileRef,FileDirRef&$filter=FSObjType eq 0 and IFLPractica ne null and File_x0020_Type ne 'jpg' and File_x0020_Type ne 'jpeg' and File_x0020_Type ne 'jfif' and File_x0020_Type ne 'png' and File_x0020_Type ne 'webp' and File_x0020_Type ne 'heic' and File_x0020_Type ne 'heif' and File_x0020_Type ne 'gif' and File_x0020_Type ne 'bmp' and File_x0020_Type ne 'tif' and File_x0020_Type ne 'tiff' and File_x0020_Type ne 'mp4' and File_x0020_Type ne 'm4v' and File_x0020_Type ne 'mov' and File_x0020_Type ne 'webm'&$top=200",
        "parameters/headers": {
         "accept": "application/json;odata=nometadata"
        }
@@ -108,7 +108,7 @@
       "parameters": {
        "dataset": "https://urjc.sharepoint.com/sites/gr_doc.innova-fis-lab",
        "parameters/method": "GET",
-       "parameters/uri": "_api/web/lists/getbytitle('Documentos')/items?$select=Id,FileDirRef&$filter=FSObjType eq 0 and (File_x0020_Type eq 'jpg' or File_x0020_Type eq 'jpeg' or File_x0020_Type eq 'jfif' or File_x0020_Type eq 'png' or File_x0020_Type eq 'webp' or File_x0020_Type eq 'heic' or File_x0020_Type eq 'heif' or File_x0020_Type eq 'gif' or File_x0020_Type eq 'bmp' or File_x0020_Type eq 'tif' or File_x0020_Type eq 'tiff')&$orderby=FileLeafRef&$top=4000",
+       "parameters/uri": "_api/web/lists/getbytitle('Documentos')/items?$select=Id,FileDirRef,File_x0020_Type&$filter=FSObjType eq 0 and (File_x0020_Type eq 'jpg' or File_x0020_Type eq 'jpeg' or File_x0020_Type eq 'jfif' or File_x0020_Type eq 'png' or File_x0020_Type eq 'webp' or File_x0020_Type eq 'heic' or File_x0020_Type eq 'heif' or File_x0020_Type eq 'gif' or File_x0020_Type eq 'bmp' or File_x0020_Type eq 'tif' or File_x0020_Type eq 'tiff' or File_x0020_Type eq 'mp4' or File_x0020_Type eq 'm4v' or File_x0020_Type eq 'mov' or File_x0020_Type eq 'webm')&$orderby=FileLeafRef&$top=4000",
        "parameters/headers": {
         "accept": "application/json;odata=nometadata"
        }
@@ -205,7 +205,7 @@
       "select": {
        "Id": "@string(item()?['Id'])",
        "antes": "@concat(coalesce(item()?['IFLFotos'],''),'|',coalesce(item()?['IFLOtros'],''))",
-       "fotos": "@join(take(xpath(xml(outputs('Indice')),concat('/r/f[FileDirRef=\"',item()?['FileRef'],'\"]/Id/text()')),40),';')",
+       "fotos": "@replace(replace(replace(replace(join(take(xpath(xml(outputs('Indice')),concat('/r/f[FileDirRef=\"',item()?['FileRef'],'\"]/*[name()=\"ID\" or .=\"mp4\" or .=\"m4v\" or .=\"mov\" or .=\"webm\"]/text()')),40),';'),'mp4;','v'),'m4v;','v'),'mov;','v'),'webm;','v')",
        "otros": "@join(xpath(xml(outputs('Indice')),concat('/r/o[d=\"',replace(item()?['FileRef'],'/Documentos compartidos/General/Fotos de prácticas/','/OtrosDocumentos/'),'\"]/t/text()')),'|')"
       }
      }
