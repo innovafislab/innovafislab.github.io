@@ -1,7 +1,9 @@
 /* ================= el soporte, con sus dos brazos aislados ================= */
 const SOP=new THREE.Group();SC.add(SOP);const SOB=new Body(SOP);tripPH(SOB,XV,ZV,-Math.PI/2);SOB.add(cyl(.0050,.0180,.5200,.0009,30,{cell:.03}),M.ste,MX(XV,0,ZV));
-for(const y of[YU,YL]){SOB.push(MX(0,y,ZT));brazoIN(SOB,.3360);SOB.pop();SOB.push(MX(XV,y,ZV));nuezBR(SOB,.0060,.0060,-1);SOB.pop()}
-SOB.push(MX(XV,YR+mm(RG.H/2),ZV,0,Math.PI));nuezBR(SOB,mm(RG.H/2),mm(RG.T/2),-1);SOB.pop();SOB.done();
+// la pletina del brazo de arriba, aparte: al meter o sacar un tubo cede un poco (cam.js)
+const PLCE=new THREE.Group();SC.add(PLCE);PLCE.position.set(.088,YU,ZT);const PLCB=new Body(PLCE);
+for(const y of[YU,YL]){SOB.push(MX(0,y,ZT));brazoIN(SOB,.3360,y===YU?PLCB:null);SOB.pop();SOB.push(MX(XV,y,ZV));nuezBR(SOB,.0060,.0060,-1);SOB.pop()}
+SOB.push(MX(XV,YR+mm(RG.H/2),ZV,0,Math.PI));nuezBR(SOB,mm(RG.H/2),mm(RG.T/2),-1);SOB.pop();SOB.done();PLCB.done();
 /* ================= el tubo espectral ================= */
 // Funda negra, con la rendija a la altura de la regla y la muesca de abajo, por la que asoma el rótulo del tubo
 const FUN=new THREE.Group();SC.add(FUN);FUN.position.set(0,YT,ZT);const FNB=new Body(FUN);
@@ -9,7 +11,8 @@ const FUN=new THREE.Group();SC.add(FUN);FUN.position.set(0,YT,ZT);const FNB=new 
  // dos aros de espuma, por dentro, la sujetan a las ampollas del tubo
  for(const y of[-.0800,.1070])FNB.add(ring(.0087,.0122,y,y+.0080,.0008,36),CU.neg);FNB.done()}
 // k: 0, mercurio; 1, hidrógeno. Cada tubo está dos veces: en el soporte y tumbado en la mesa
-const MES=[.232,.158,.20],TUB=[0,1].map(k=>{const t=tuboES(SC,k);t.g.position.set(0,YT,ZT);return t}),TUS=[0,1].map(k=>{const t=tuboES(SC,k);t.g.applyMatrix4(mul(MX(MES[0],.0090,MES[1],0,MES[2]),MX(0,0,0,0,0,-Math.PI/2),MX(0,.0125,0,0,-.5)));return t});
+// MES: dónde descansa cada uno: x, z y hacia dónde queda su extremo de abajo, el del rótulo (radianes, de +x hacia +z)
+const MES=[[.168,.118,.36],[.155,.196,.36]],TUB=[0,1].map(k=>{const t=tuboES(SC,k);t.g.position.set(0,YT,ZT);return t}),TUS=[0,1].map(k=>{const t=tuboES(SC,k),[x,z,a]=MES[k],c=Math.cos(a),s=Math.sin(a);t.g.applyMatrix4(new THREE.Matrix4().makeBasis(V3(0,1,0),V3(-c,0,-s),V3(-s,0,c)).setPosition(x,.0091,z));return t});
 // lo que luce: el capilar, muy vivo; las ampollas, tenues; y el resplandor que se ve por la rendija
 const LUM={cap:new THREE.MeshBasicMaterial({color:0,toneMapped:false}),amp:new THREE.MeshBasicMaterial({color:0,toneMapped:false,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}),hal:new THREE.MeshBasicMaterial({color:0,toneMapped:false,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,map:canvasTex(64,256,(x,w,h)=>{const I=x.createImageData(w,h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const u=(i-31.5)/31.5,v=(j-127.5)/127.5,a=Math.exp(-u*u*9)*(.55+.45*Math.exp(-u*u*90))*Math.min(1,Math.max(0,(1-Math.abs(v))*7)),k=4*(j*w+i);I.data[k]=I.data[k+1]=I.data[k+2]=255*a;I.data[k+3]=255}x.putImageData(I,0,0)})}),
  // y el que deja alrededor, en el ojo y en la cámara

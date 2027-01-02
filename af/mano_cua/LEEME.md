@@ -19,7 +19,13 @@ Una mano con cinco dedos bien hechos sigue pareciendo rota si el brazo no puede 
 
 `cuerpo.py` lo mide todo sobre lo que de verdad se dibuja (`saca_zee.js` lo saca de la página) y dice además qué atraviesa a qué. Con un plato, un disco o una tapa hay que mirar antes por dónde se cogería: por el canto de una pieza plana la palma queda de una forma muy concreta, y a veces solo se puede con la otra mano o por otro sitio. El polarizador se coge por el vástago porque así la misma mano sirve para la mesa (palma hacia abajo) y para el banco (pulgar arriba), con un cuarto de vuelta de antebrazo entre los dos.
 
-Como en la Rueda de Maxwell, el brazo se desvanece de los 15 a los 25 cm de la muñeca: no hacen falta ni el codo ni el resto.
+Como en la Rueda de Maxwell, el brazo se desvanece de los 15 a los 25 cm de la muñeca: no hacen falta ni el codo ni el resto. Lo hace por una línea que en la pantalla es recta, se mire desde donde se mire, y una tapa que no se ve cierra la manga: visto desde el codo no parece un tubo hueco. Su sombra en la mesa acaba un poco antes que él.
+
+## Series espectrales: el cambio de tubo
+
+Hay una sola funda negra para los dos tubos, y con una mano no se puede sacar el tubo de ella: por eso son dos. La derecha baja la tensión a cero (gira el mando de 78° en 78°, soltándolo para volver a cogerlo) y luego maneja los tubos; la izquierda lleva la funda. Con el mando a 75 mm de la mesa, la mano lo coge con la palma casi vertical y el antebrazo casi horizontal: así la muñeca se dobla unos 60° y no más. La izquierda coge la funda girada 35° alrededor de ella, para que el antebrazo venga de delante, que es donde está la persona.
+
+`saca_hid.js` saca el movimiento de la página; `cuerpo_hid.py` y `muneca.py` miden pronación, muñeca y velocidades; `cruces_hid.py`, lo que atraviesa a qué (solo deben salir las yemas con lo que cogen), y `asoma.py`, si la piel sale por la tela de su propia manga.
 
 ## Cómo se hacen
 

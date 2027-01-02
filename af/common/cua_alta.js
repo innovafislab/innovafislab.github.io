@@ -22,9 +22,10 @@ function nuezBR(B,hb,hd,s=-1){const N=CU.nuz,b=(x0,x1,y0,y1,z0,z1,r=.0016)=>B.ad
 const AIP=.0315,AIT=.0020,AIC=[.0976,.0564],AIH=[26,36,46],G_AIC=(()=>{const R=8.2,w=Math.PI*R,h=[],c=(x,y,r)=>h.push(cuCir(r,r>3?22:14,x,y).reverse());for(let k=0;k<4;k++){const x=-w+w*(2*k+1)/4;for(const y of AIH)c(x,y,2.1);if(k%2)c(x,16.5,3.9)}
   return cuCurva(cuExt([[-w,0],[w,0],[w,56.4],[-w,56.4]],.0024,.0004,1,h,.0034,36),.0058,.0082)})(),
  G_AIS=(()=>{const p=[[.0060,0],[.0136,0]];for(let i=0;i<7;i++){const y=5.4+11.8*i;for(let k=0;k<=8;k++){const t=k/8*Math.PI;p.push([mm(14.6+6.9*Math.pow(Math.sin(t),.72)),mm(y-4.9*Math.cos(t))])}}p.push([.0136,.0818],[.0060,.0818]);return lathe(p,.0009,52,{cell:.005})})();
-function brazoIN(B,xe){const EX=MX(0,0,0,0,0,-Math.PI/2),w=10; // EX: lo que gira alrededor de y pasa a girar alrededor de x
+// P: si se da, el cuerpo en el que va la pletina plana, cuyo origen está en el doblez: así puede ceder
+function brazoIN(B,xe,P){const EX=MX(0,0,0,0,0,-Math.PI/2),w=10; // EX: lo que gira alrededor de y pasa a girar alrededor de x
  // pletina: el extremo redondo, la parte plana y el doblez con la pata que baja
- const o=[[88,-w],[88,w]];for(let i=0;i<=14;i++){const t=Math.PI/2+Math.PI*i/14;o.push([-3.4+w*Math.cos(t),w*Math.sin(t)])}B.add(cuExt(o,AIT,.0003,1,[cuCir(1.5,14).reverse()],.012,36),CU.cha,mul(MX(0,AIP-AIT,0),MX(0,0,0,-Math.PI/2)));
+ const o=[[88,-w],[88,w]];for(let i=0;i<=14;i++){const t=Math.PI/2+Math.PI*i/14;o.push([-3.4+w*Math.cos(t),w*Math.sin(t)])}(P||B).add(cuExt(o,AIT,.0003,1,[cuCir(1.5,14).reverse()],.012,36),CU.cha,mul(MX(P?-.088:0,AIP-AIT,0),MX(0,0,0,-Math.PI/2)));
  const L=[[88,31.5],[88,29.5],[92.6,29.5]];for(let i=1;i<=6;i++){const t=Math.PI/2-Math.PI/2*i/6;L.push([92.6+3*Math.cos(t),26.5+3*Math.sin(t)])}L.push([95.6,-17.4],[97.6,-17.4]);for(let i=0;i<=7;i++){const t=Math.PI/2*i/7;L.push([92.6+5*Math.cos(t),26.5+5*Math.sin(t)])}B.add(cuExt(L.reverse(),.0200,.0003,1,[],.012,36),CU.cha,MX(0,0,-.0100));
  // tornillo moleteado y su tope
  B.push(EX);B.add(lathe([[0,.0816],[.0084,.0816],[.0092,.0826],[.0092,.0898],[.0084,.0908],[0,.0908]],.0007,78,{mod:KN(26,.05),r0:.0080,cell:.02}),CU.gra).add(cyl(.0050,.0900,.0958,.0005,24),CU.neg);
