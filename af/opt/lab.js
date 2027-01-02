@@ -1,0 +1,2 @@
+// lab.js: carga en la pestaña de https://innovafislab.github.io/robots.txt todo lo de medir. SHA: el commit de taller del que salen las herramientas y los módulos
+window.LABS=async sha=>{const R='https://raw.githubusercontent.com/innovafislab/innovafislab.github.io/'+sha+'/af/';for(const f of['t/lab_trozos.js','t/lab_perfil.js','t/lab_coste.js','t/lab_marcha.js','t/lab_marcha_pi.js','opt/lab_par.js']){const q=await fetch(R+f);if(!q.ok)throw Error(f+' '+q.status);(0,eval)(await q.text())}MC.sha=sha;return 'listo '+sha.slice(0,8)};
