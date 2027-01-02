@@ -117,4 +117,7 @@ c("  R3.setRenderTarget(old);R3.autoClear=au;R3.setClearColor(cc,ca)};\n /* ----
 # 13. solo la profundidad
 c("R3.setRenderTarget(At.m);R3.clear();", "R3.setRenderTarget(At.m);R3.clear(false,true,false);")
 c("R3.setRenderTarget(rt);R3.clear();rt.scissorTest=true;", "R3.setRenderTarget(rt);R3.clear(false,true,false);rt.scissorTest=true;")
+# el salto de lo que solo gira donde está (B.gira, trozos.js): en motor/luz.js va delante del bucle de las superficies; aquí, delante de él hay ya otra línea
+c("if(!(st===''&&B.gira&&!B.entera))const al=", "const al=")
+c("medias=false;for(const P of PLA){const fp", "medias=false;if(!(st===''&&B.gira&&!B.entera))for(const P of PLA){const fp")
 (A/'common'/'fis_luz.js').write_text(t, encoding='utf8'); print('fis_luz.js', len(t))

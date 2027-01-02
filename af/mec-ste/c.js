@@ -27,7 +27,7 @@ function cambio(dt){D.T+=dt;let t=D.T,i=0;while(i<5&&t>=FT[i]){t-=FT[i];i++}cons
  if(i!==D.p){if(D.p<3&&i>=3)SNM.toma('suelo',.10,{r:2.1});D.p=i}
  D.f=i===0?D.f0*(1-ease(u)):i===4?S.f*DEG*ease(u):i>4?S.f*DEG:0;D.k=i===1?ease(u):i===2?1:i===3?1-ease(u):0;D.al=i===2?.0135*Math.min(1,Math.min(u,1-u)/.20*(2-Math.min(1,Math.min(u,1-u)/.20))):0;D.a=i<2?a0:i>2?a1:a0+(a1-a0)*ease(cl((u-.16)/.68,0,1));
  if(i>4){D.e=0;D.a=a1;D.h=cl(gau()*.00012,-.00025,.00025);D.f=S.f*DEG;LUZ.todo();if(D.q!==null&&D.q!==S.n)agujero(D.q);D.q=null;sig()}}
-function paso(dt){if(dt<=0)return true;let mv=false;if(TEC.paso(dt))mv=true;if(!GA.bien&&D.e===1&&GA.paso(dt))mv=true;
+function paso(dt){if(dt<=0)return true;let mv=false;{const q=dt<.045;DB.turno=q?0:undefined;EJE.turno=PMB.turno=q?1:undefined}if(TEC.paso(dt))mv=true;if(!GA.bien&&D.e===1&&GA.paso(dt))mv=true;
  if(D.e===1){const G=GAM,w2=HP.D/ISZ(S.n,D.h),wd=Math.sqrt(w2-G*G),n=Math.max(1,Math.ceil(dt/.004)),h=dt/n,c=Math.cos(wd*h),s=Math.sin(wd*h)/wd,g=Math.exp(-G*h),d=dfl();
   for(let i=0;i<n;i++){const x=D.f,v=D.w;D.f=g*(x*c+(v+G*x)*s);D.w=g*(v*c-(G*v+w2*x)*s);D.T+=h;const e=x>d&&D.f<=d?d:x<-d&&D.f>=-d?-d:null;if(e!==null){corte(D.T-h+h*(x-e)/(x-D.f));GA.corta(h*(1-(x-e)/(x-D.f)))}const z=x>-d&&D.f<=-d?-d:x<d&&D.f>=d?d:null;if(z!==null)GA.abre(h*(1-(x-z)/(x-D.f)))}
   if(D.arm&&D.n>0)D.tt=Math.min(9.999,D.T-D.t0);if(D.f*D.f+D.w*D.w/w2<(.35*DEG)**2){D.e=0;D.f=0;D.w=0}mv=true}
@@ -38,7 +38,7 @@ function paso(dt){if(dt<=0)return true;let mv=false;if(TEC.paso(dt))mv=true;if(!
 function wSync(){const on=typeof MED!=='undefined'&&MED.on;ROT.rotation.y=D.f;DIS.position.set(-D.a,on?TD:YD+D.al,0);POM.position.y=YD+D.al*(D.k>0?1:0)+.0245*D.k;POM.rotation.y=D.k*5*Math.PI;MUE.uFi.value=D.f;PV.modo(GA.e.m);
  const x=BX(D.a);if(D.x!==x){D.x=x;PTA.position.x=x;cables(x)}
  // en la ventana de la regla el disco está suelto, sobre la mesa despejada
- uPo.value=on?1:.0018+.0245*D.k;if(D.on!==on){D.on=on;for(const g of[POM,PTA,...ALI.todo.map(o=>o.g||o),ADP.g,EST.g,MUE.g,EJE.g])g.visible=!on;if(!on){RGG.matrix.copy(MRG);RGG.matrix.decompose(RGG.position,RGG.quaternion,RGG.scale)}}if(on){RGG.position.set(AX-D.a+mm(S.x),TD+.00012,0);RGG.rotation.set(-Math.PI/2,0,0)}
+ uPo.value=on?1:.0018+.0245*D.k;uNu.value=(1-D.k)**2;if(D.on!==on){D.on=on;CAD.ve(!on);for(const g of[POM,PTA,...ALI.todo.map(o=>o.g||o),ADP.g,EST.g,MUE.g,EJE.g])g.visible=!on;if(!on){RGG.matrix.copy(MRG);RGG.matrix.decompose(RGG.position,RGG.quaternion,RGG.scale)}}if(on){RGG.position.set(AX-D.a+mm(S.x),TD+.00012,0);RGG.rotation.set(-Math.PI/2,0,0)}
  LED.set(GA.bien?(D.arm?D.tt:S.t).toFixed(3):GA.txt);if(AUGON)augStep()}
 const sig=()=>{mcSync();invalidate()};
 function applyState(){D.e=1;D.f=S.f*DEG;D.w=0;D.T=0;D.a=AH[S.n];D.al=D.k=0;GA.nuevo();D.x=null;D.q=null;D.arm=!S.t;D.n=0;D.tt=0;wSync();invalidate()}
