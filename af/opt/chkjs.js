@@ -1,0 +1,2 @@
+// chkjs.js archivo… : ¿están bien escritos los guiones de la página?
+const fs=require('fs');for(const f of process.argv.slice(2)){const t=fs.readFileSync(f,'utf8');let n=0,m=0;for(const q of t.matchAll(/<script(?![^>]*src=)[^>]*>([\s\S]*?)<\/script>/g)){if(/json|importmap/.test(q[0].slice(0,80)))continue;n++;try{new Function(q[1])}catch(e){m++;console.log('MAL, guion',n,e.message)}}console.log(m?'MAL':'guiones bien ('+n+')')}

@@ -1,0 +1,40 @@
+{
+ "app-amp-campo-electrico.html": [
+  [
+   "HC=haz(HG,{C:['r',130]})",
+   "HC=haz(HG,{C:['r',130]},{mov:true})"
+  ]
+ ],
+ "app-amp-condensador.html": [
+  [
+   "HV=haz(SC,{V:['b',130]})",
+   "HV=haz(SC,{V:['b',130]},{mov:true})"
+  ]
+ ],
+ "app-flu-modos-normales.html": [
+  [
+   "const SUEL=[VIB,RGG,CAB.B.g,PEG];EJB.vib=.008;movil(EJE,KNG,SWG,...BTB.map(b=>b.g));",
+   "const SUEL=[VIB,RGG,CAB.B.g,PEG];EJB.vib=.008;movil(EJE,KNG,SWG,...BTB.map(b=>b.g));BAKE.aparte(BODIES.filter(b=>{for(let o=b.g;o;o=o.parent)if(SUEL.includes(o))return true;return false}));"
+  ],
+  [
+   "BAKE.fija(...SUEL)",
+   "BAKE.vuelve(...SUEL)"
+  ]
+ ],
+ "app-fai-modos-cuerda.html": [
+  [
+   "const SUEL=[VIB,RGG,CAB.B.g,PEG];EJB.vib=.008;movil(EJE,KNG,SWG,...BTB.map(b=>b.g));",
+   "const SUEL=[VIB,RGG,CAB.B.g,PEG];EJB.vib=.008;movil(EJE,KNG,SWG,...BTB.map(b=>b.g));BAKE.aparte(BODIES.filter(b=>{for(let o=b.g;o;o=o.parent)if(SUEL.includes(o))return true;return false}));"
+  ],
+  [
+   "BAKE.fija(...SUEL)",
+   "BAKE.vuelve(...SUEL)"
+  ]
+ ],
+ "app-cir-thevenin.html": [
+  [
+   "HF=hazC(SC,{R:['or',90],B:['oa',90]},{r:.0017}),HM=hazC(SC,{Y:['oy',90],K:['on',90]},{r:.0017})",
+   "HF=hazC(SC,{R:['or',90],B:['oa',90]},{r:.0017,mov:true}),HM=hazC(SC,{Y:['oy',90],K:['on',90]},{r:.0017,mov:true})"
+  ]
+ ]
+}

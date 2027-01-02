@@ -1,0 +1,16 @@
+{
+ "app-emo-campo-terrestre.html": "motor/luz.js",
+ "app-emo-carga-condensador.html": "motor/luz.js",
+ "app-emo-equipo-basico.html": "motor/luz.js",
+ "app-emo-esferas.html": "motor/luz.js",
+ "app-emo-hall.html": "motor/luz.js",
+ "app-emo-histeresis.html": "motor/luz.js",
+ "app-emo-inductancia.html": "motor/luz.js",
+ "app-emo-momento-espiras.html": "motor/luz.js",
+ "app-emo-puente-rlc.html": "motor/luz.js",
+ "app-emo-transformador.html": "motor/luz.js",
+ "app-fai-modos-cuerda.html": "motor/luz.js",
+ "app-flu-modos-normales.html": "motor/luz.js",
+ "app-met-irradiacion-solar.html": "motor/luz.js",
+ "app-mec-steiner.html": "common/fis_luz.js"
+}
