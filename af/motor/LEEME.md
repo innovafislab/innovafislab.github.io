@@ -73,6 +73,31 @@ Es la que sale si la práctica no trae la suya.
 - El grano y la viñeta se ponen en el último dibujo (`foto.js`), no en una capa de la página encima del lienzo: los recuadros salen sin grano y el navegador compone una capa menos. Las prácticas con su propia `AFI.vista` conservan la capa (`capaFoto`).
 - En el portátil de Rubén (Intel UHD 620, 1800 × 960 puntos), con algo en marcha: de 19 a 21 ms por fotograma con la versión de la tarde, a 12 o 13.
 
+### Solo se vuelve a dibujar lo que cambia (`trozos.js`, 2 ene 2027)
+
+La escena entera cuesta de 25 a 40 ms en el portátil de Rubén, y casi siempre cambia muy poco: un mando que gira, unas cifras, una aguja. `trozos.js`, que va justo antes del arranque (`boot.js` lo trae), mira antes de cada dibujo qué piezas han cambiado y, si la vista es la misma, rehace solo los rectángulos de la imagen que ocupaban y ocupan, con su sombra y su reflejo en la mesa. Un deslizador baja de 25 o 30 ms por fotograma a menos de 10. En reposo la imagen es la misma, punto por punto, que dibujándola entera; en pleno cambio, lo tocado lleva una sola imagen, como antes, y al parar se afina.
+
+- **No hay que avisar de nada.** Se descubre comparando cada malla con cómo estaba: sitio, vértices, material, dibujo, uniformes y si se ve o no. Basta con `invalidate()`, como siempre.
+- **Las láminas transparentes que cambian sin parar** (los pulsos de la corriente, las líneas de campo, las flechas) se dibujan aparte y se ponen encima de la imagen guardada.
+- **Las sombras lejanas esperan.** Cada sombra, en la mesa y en la pared, se rehace cuando lo que ha cambiado pasa del 2 % de la luz; una ancha y tenue que se corre un milímetro no se ve moverse. Al parar, todas.
+- **Un mando redondo que gira donde está** da siempre la misma sombra: `BAKE.gira` le dice a `luz.js` que rehaga solo la luz que recibe él. Era más de la mitad de lo que costaba girarlo.
+- **Lo que cambia sin parar y es pequeño** (las centésimas de un cronómetro, una cifra que baila) no estorba al afinado de lo demás: la escena entera se va afinando entre cambio y cambio, y al acabar se pone al día lo que haya cambiado.
+- **Las sombras que se pintan en una imagen aparte** avisan de dónde han cambiado: `SOM.zl` (`amp_som.js`) da las partes de la mesa, y `somc.js` cuenta en `textura.__v` las veces que repinta la suya. Si otro módulo pinta una textura que usan los materiales, tiene que sumar uno a su `__v`: la textura es la misma y, si no, nadie se entera.
+- **Cuando `luz.js` reparte de nuevo lo que se mueve** (`BAKE.nn` sube) cambian un poco todas las sombras, y se dibuja la escena entera una vez. Si no, se verían los bordes de los trozos.
+- **Un cable que se estira, o las ruedas de un panel, que van en una sola malla,** se miran por tramos: solo se rehacen los que se han corrido más de un tercio de punto.
+
+Lo que una práctica puede declarar, si hace falta:
+
+- `malla.userData.cjt`: la caja que la encierra, en sus coordenadas, **cuando su forma la pone el programa de la tarjeta y no los vértices**: un chorro, un destello que siempre da la cara, las trazas del aire, una biela con varias copias. `[x0, y0, z0, x1, y1, z1]` si es siempre la misma; una función que la devuelva si cambia (se pregunta cada vez que cambia la malla o un valor de su material). Hace falta en toda malla con `frustumCulled = false` cuyo programa de vértices haga algo más que poner cada punto en su sitio; con `1` vale la caja de sus vértices. Si falta, no pasa nada malo, pero cada cambio suyo obliga a dibujar la escena entera: `t/cajas_trozos.js` dice cuáles son, y comprueba que las demás caben en su caja.
+- `malla.userData.dond = () => [caja, …]`: cuando solo cambia su dibujo (un valor de su material), en qué partes de ella se nota. Para lo grande en lo que cambia poco, como un tablero con los niveles de unos tubos.
+- `TROZOS.suave(u, si)`: un uniforme que cambia muy poco toda la imagen (la luz que da un haz, a oscuras). No obliga a rehacerla entera: se pone al día un sexto en cada fotograma. `si()` dice cuándo se nota.
+- `TROZOS.no(u)`: un uniforme que se pone al dibujar y depende de la vista.
+- `TROZOS.todo = () => true`: mientras lo diga, la imagen entera.
+
+Para comprobarlo: `t/contra_trozos.js` abre la página nueva y la publicada con el mismo encuadre y compara las dos imágenes; `t/pines.js` y `t/vivo_tr.js` tocan mandos, pestañas y botones y comparan la pantalla, con sus recuadros, hecha a trozos y entera, en reposo y en marcha; `t/fino.js` mide cuánto tarda en afinarse la imagen y qué parte del tiempo lo está. `t/rev_trozos.js` toca cada mando, pestaña y botón y compara la imagen hecha a trozos con la entera, en pleno cambio y en reposo; `t/cajas_trozos.js` dibuja cada malla sola y mira si cabe en su caja; `t/motivos.js` cuenta, en cada situación, cuántas veces se dibuja la escena entera y por qué, y `t/quien.js`, qué mallas piden cada trozo; `t/sondeo.js` dice qué se recalcula en cada situación; `t/paso.js`, lo que cuesta cada deslizador, y cuánto es la luz; `t/coste.js`, qué materiales se llevan el tiempo de la escena entera. En una tarjeta de verdad, `t/lab_trozos.js` y `t/lab_coste.js`. En la consola de una página, `__app.AFI.TZ.ver()` cuenta lo que ha pasado (`mot`, por qué se dibujó entera; `por`, la malla que lo pidió), y `TZ.on=false` lo apaga.
+
+La tarjeta calcula de dos en dos puntos lo que cambia un dibujo de uno al siguiente: un trozo tiene que empezar en un punto par, contado desde abajo a la izquierda. Si no, los bordes finos salían distintos que en la imagen entera.
+
 ### El programa de cada pieza (`som.js`)
 
 `SOMB` escribe el programa entero, en lugar de parchear el de three.js. Hace las mismas cuentas de luz, cada una una sola vez. En `frag` siguen valiendo `diffuseColor`, `normal`, `roughnessFactor`, `metalnessFactor`, `IR`, `vOP`, `vON`, `vWP`, `bumpN` y `radi`. Para el grano, mejor estas, que leen la textura una o dos veces y no tres:

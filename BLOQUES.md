@@ -32,6 +32,11 @@ Circuitos: manejo básico del osciloscopio, teorema de Thévenin, máxima transf
 
 ## En marcha
 
+**Ronda de optimización (2 ene 2027; por encargo del profesor; la lleva el puesto de Meteorología, en todos los bloques, y se publica bloque a bloque).** La idea es no volver a calcular lo que no ha cambiado, sin que cambie la imagen.
+ - **Motor 2: al mover algo se vuelve a dibujar solo lo que cambia** (`af/motor/trozos.js`, que `boot.js` trae solo; se cuenta en `af/motor/LEEME.md`, «Solo se vuelve a dibujar lo que cambia»). Un deslizador pasa de unos 27 ms por fotograma a 8 en la tarjeta de un portátil corriente. No hay que llamar a nada: cada práctica que se monte de nuevo ya lo lleva. Si una malla toma su forma en el programa de la tarjeta (un chorro, un haz, unas trazas), se le pone su caja en `userData.cjt`; si falta, sigue saliendo bien, pero cada cambio suyo redibuja la escena entera.
+ - Publicadas: Ampliación, Circuitos y Electromagnetismo. En comprobación: Física, FAI, Fluidos, Mecánica, Meteorología y Termodinámica. Mientras tanto, si alguien cambia una de esas páginas, que avise aquí.
+ - **Cómo se comprueba:** `t/contra_trozos.js` (la página nueva contra la publicada, en reposo), `t/pines.js` y `t/vivo_tr.js` (a trozos contra la escena entera, en reposo y en marcha) y `t/fino.js` (cuánto tarda en afinarse la imagen).
+
 **Tarde del 1 ene 2027 (por encargo del profesor; hecho y publicado por el puesto de Meteorología; lo primero y lo último, para todos).**
  - **Una clavija que se saca enseña su punta metálica, y no atraviesa a la de al lado.** Les faltaba en Máxima transferencia, Thévenin, Inducción electromagnética de Ampliación y las dos de Stefan-Boltzmann. En el motor 2 basta con `espiga(B, m)` (`common/emo_apa.js`). En el motor anterior, la luz calculada de la punta es la del fondo del borne, y fuera se ve negra: su material lleva en `frag` la luz de una pieza al aire (`esNik`, en `cua-ste/a.js`). En Thévenin, la que cambia de borne sube ahora 58 mm, más que la del común, que queda en medio.
  - **Inductancia de solenoides:** con la visualización, dos cristales transparentes que enseñan la señal cuadrada de la bobina de excitación y la respuesta del solenoide, con el mismo número de oscilaciones por salto que el osciloscopio (`common/emo_cri.js`, `cristal()`).

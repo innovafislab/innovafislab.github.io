@@ -33,8 +33,8 @@ float hzs(float x){float i=floor(x),f=x-i;f=f*f*(3.-2.*f);return mix(hz(i),hz(i+
 float hAo(float co,float hu){return hu>.5?.13+.33*smoothstep(.40,1.,co):hL>.5?.18+.82*smoothstep(-.35,.62,co):.11+.89*smoothstep(.02,.84,co);}
 // el perfil de la cara en el punto u: seno del ángulo que ocupa en su hilo, y si es de los hundidos
 vec2 hPf(float u){if(hL<.5)return vec2(clamp((fract(u)-.5)*${F(2/W)},-.99,.99),0.);float y=(fract(u*${F(.5/q)}+${F(L%2?0:.5)})-.5)*${F(2*q)},k=abs(y);return k<.5?vec2(clamp(y*${F(2/W)},-.99,.99),0.):vec2((k-${F(q)})*sign(y)*2.,1.);}
-// o: lo que deja ver; w: cuánto se ve desde aquí
-vec3 hMu(float k,out float o,out float w){vec2 p=hPf(hU+(k-1.5)*.25*hP);float c=sqrt(1.-p.x*p.x);o=hAo(c,p.y);vec3 n=normalize(hN*c+hX*p.x);w=smoothstep(-.05,.35,dot(n,hV))+.02;return n;}`,
+// Cuatro puntos del perfil, repartidos por el ancho del píxel, de una vez: su normal es hN·hc + hX·hx; ho, lo que deja ver cada uno; hw, cuánto se ve desde aquí
+vec4 hc,hx,ho,hw;void hQu(){vec4 u=hU+vec4(-1.5,-.5,.5,1.5)*.25*hP;if(hL<.5){hx=clamp((fract(u)-.5)*${F(2/W)},-.99,.99);hc=sqrt(1.-hx*hx);ho=.11+.89*smoothstep(.02,.84,hc);}else{vec4 y=(fract(u*${F(.5/q)}+${F(L%2?0:.5)})-.5)*${F(2*q)},k=abs(y),e=step(.5,k);hx=mix(clamp(y*${F(2/W)},-.99,.99),(k-${F(q)})*sign(y)*2.,e);hc=sqrt(1.-hx*hx);ho=mix(.18+.82*smoothstep(-.35,.62,hc),.13+.33*smoothstep(.40,1.,hc),e);}hw=smoothstep(-.05,.35,hc*dot(hN,hV)+hx*dot(hX,hV))+.02;}`,
  frag:`
 {vec3 p=vOP-vec3(${ce.map(F).join(',')}),A=${A};float x=${xa||(ej==='x'?'p.x':'p.z')},id=floor(vUU.y*.5),sl=vUU.y-.2-2.*id,ph=vUU.x-3.14159265;vec3 ra=p-A*dot(p,A);float rr=length(ra);mat3 M=mat3(viewMatrix)*mat3(modelMatrix);vec3 a=normalize(M*A),b=normalize(M*(ra/rr));hT=normalize(cross(a,b));vec2 cs=vec2(cos(ph),sin(ph));hE=normalize(a*cs.x+b*cs.y);
 // qué hilo es, por su número: de la cara lateral (la), de la cilíndrica (cy) o de una esquina (los dos), y si es de los hundidos (hu); sg: hacia qué lado da
@@ -45,18 +45,18 @@ float hp=(isOrthographic?uPo:length(vViewPosition)*uPx)*sqrt(max(1.-tv*tv,.001))
 hP=min(1.5*hp+smoothstep(mix(.34,.42,uFi),mix(.62,.74,uFi),hp),1.)*pe;hZ=smoothstep(.07,.13,hp);hD=min(fwidth(ph)*.55,1.);
 // cada hilo, algo distinto de su vecino, y a lo largo también; de lejos, por grupos
 float hr=hz(id+3.),hs=texture2D(tN,vec2(sl*2.3+hr,hr*.7)).g-.5,hv=texture2D(tN,vec2(sl*.55,hU*.013)).b-.5,f1=1.-smoothstep(.18,.42,hp);hJ=((hr-.5)*.030+hs*.030)*f1+hzs(hU*.31+hL*9.)*.030*(1.-f1);
-float s=hAo(co,hu);vec3 nE=hN;if(hZ>0.){float o,w,t=0.,u=0.;${cua(k=>`hMu(${k}.,o,w);t+=o*w;u+=w;`)}s=mix(s,t/u,hZ);
+float s=hAo(co,hu);vec3 nE=hN;if(hZ>0.){hQu();s=mix(s,dot(ho,hw)/dot(hw,vec4(1.)),hZ);
 // de lado, los hilos se tapan unos a otros y solo se les ve la parte de arriba, vuelta hacia quien mira: hacia ahí mira la cara vista de lejos
 vec3 vp=normalize(V-hT*tv);float se=clamp(dot(vp,hN),.02,1.),ti=.5*acos(1.-2.*se)-asin(se);vec3 hq=vp-hN*se;float lq=length(hq);if(lq>.001)nE=normalize(hN*cos(ti)+hq/lq*sin(ti));}hO=s;normal=geometryNormal=normalize(mix(hE,nE,hZ));
 hG=mix(1.,.86+.28*hr+.22*hs,f1)*(1.+(.30*hv+.34*hzs(hU*.27+hL*5.))*(1.-smoothstep(1.2,4.,hp)));
 // en los surcos, el rojo se cierra
 diffuseColor.rgb*=hG*mix(vec3(.96,.30,.28),vec3(1.),smoothstep(.12,.85,hO));roughnessFactor=clamp(roughnessFactor*mix(1.,.86+.34*hz(id*1.7+1.),f1),.06,.6);IR*=vec4(vec3(hO),hO);}`,
  // lo que refleja cada punto del perfil; las paredes, apagadas, para que manden las luces
- rad:`if(hZ>0.){vec3 s=vec3(0.),n;float o,w,t=0.,g=max(roughnessFactor,min(.42,.55*hP));${cua(k=>`n=hMu(${k}.,o,w);o*=w;s+=radi(V,n,g)*o;t+=o;`)}radiance=mix(radiance,s/max(t,.01),hZ);}{float l=max(radiance.r,max(radiance.g,radiance.b));radiance*=mix(.42,1.,smoothstep(.40,2.2,l));}`,
+ rad:`if(hZ>0.){vec3 s=vec3(0.);vec4 o=ho*hw;float g=max(roughnessFactor,min(.42,.55*hP));${cua(k=>`s+=radi(V,hN*hc[${k}]+hX*hx[${k}],g)*o[${k}];`)}radiance=mix(radiance,s/max(dot(o,vec4(1.)),.01),hZ);}{float l=max(radiance.r,max(radiance.g,radiance.b));radiance*=mix(.42,1.,smoothstep(.40,2.2,l));}`,
  // las luces de la sala: la ventana y dos tubos del techo. En un hilo cada una es un destello corto a lo largo (wt) y muy estrecho a lo ancho (wn); si un píxel abarca más hilo que eso, se reparte. hq: [cobre, barniz]
- after:`{vec2 q=vec2(0.);vec3 L,H,P,n;float t,o,v,w;vec2 al;vec3 n0,n1,n2,n3;vec4 oo=vec4(0.);if(hZ>0.){float u=0.;${cua(k=>`n${k}=hMu(${k}.,o,w);u+=w;oo[${k}]=o*o*w;`)}oo*=4./u;}float hd=max(hD*(1.-hZ),min(.8,.55*hP)*hZ);
-#define HL1(m,o,w) {float e=2.*(1.-dot(m,P)),g=wn2+hd*hd,h=wn2*5.+hd*hd;q+=al*vec2(exp(-e/h)*sqrt(wn2*5./h),exp(-e/g)*sqrt(wn2/g))*(o)*(w);}
-#define HLU(l,wt,wn,k) L=normalize((viewMatrix*vec4(l,0.)).xyz);H=normalize(L+V);t=dot(H,hT);P=normalize(H-hT*t);t=(t+hJ)/wt;t*=t;v=smoothstep(-.10,.35,dot(P,hN))*k;al=v*vec2(exp(-t*1.1)+.09*exp(-t*.12),exp(-t*3.2)+.08*exp(-t*.5));{float wn2=wn*wn;if(hZ<1.)HL1(hE,hO*hO,1.-hZ)if(hZ>0.){HL1(n0,oo[0],hZ*.25)HL1(n1,oo[1],hZ*.25)HL1(n2,oo[2],hZ*.25)HL1(n3,oo[3],hZ*.25)}}
+ after:`{vec2 q=vec2(0.);vec3 L,H,P;float t,v;vec2 al;vec4 oo=vec4(0.);if(hZ>0.)oo=ho*ho*hw*(hZ/dot(hw,vec4(1.)));float hd=max(hD*(1.-hZ),min(.8,.55*hP)*hZ);
+// la que no da por este lado, o queda lejos del destello, no suma nada
+#define HLU(l,wt,wn,k) L=normalize((viewMatrix*vec4(l,0.)).xyz);H=normalize(L+V);t=dot(H,hT);P=normalize(H-hT*t);t=(t+hJ)/wt;t*=t;v=smoothstep(-.10,.35,dot(P,hN))*k;if(v>0.&&t<70.){al=v*vec2(exp(-t*1.1)+.09*exp(-t*.12),exp(-t*3.2)+.08*exp(-t*.5));vec2 g=1./(wn*wn*vec2(5.,1.)+hd*hd);al*=wn*sqrt(vec2(5.,1.)*g);if(hZ<1.)q+=al*exp(-2.*(1.-dot(hE,P))*g)*(hO*hO*(1.-hZ));if(hZ>0.){vec4 e=-2.*(1.-hc*dot(hN,P)-hx*dot(hX,P));q+=al*vec2(dot(exp(e*g.x),oo),dot(exp(e*g.y),oo));}}
 HLU(vec3(${KEYL.map(v=>v.toFixed(3)).join(',')}),.120,.20,1.)HLU(vec3(-.180,.930,.320),.060,.085,1.5)HLU(vec3(.520,.800,-.100),.060,.085,1.2)
 // el techo, claro y ancho: una raya fina y tenue a lo largo de todo el hilo
 HLU(vec3(.050,.960,.270),.70,.075,.12)

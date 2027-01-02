@@ -1,5 +1,6 @@
 
 //@@FILE pre.js
+//@@FILE trozos.js
 /* ================= arranque ================= */
 // Una práctica puede estar en dos laboratorios: con ?lab=mecanica en la dirección, la flecha de la cabecera vuelve a ese
 {const L={fisica:'Física',ampliacion:'Ampliación de Física',cuantica:'Física Cuántica',fluidos:'Acústica y Fluidos',meteo:'Meteorología y Clima',electromagnetismo:'Electromagnetismo',circuitos:'Circuitos Eléctricos',fai:'Física Aplicada a la Ingeniería',faioi:'Física Aplicada',mecanica:'Mecánica Clásica',termo:'Termodinámica'},q=new URLSearchParams(location.search).get('lab'),b=document.querySelector('header a.back');if(b&&q&&L.hasOwnProperty(q)){document.body.dataset.lab=q;b.href='laboratorios.html#'+q;b.setAttribute('aria-label','Volver al Laboratorio de '+L[q])}}

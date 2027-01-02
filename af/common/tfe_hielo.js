@@ -76,7 +76,7 @@ void main(){float i=floor(vA.x+.5);for(int j=0;j<NP;j++)P[j]=pz(float(j),i);vec4
  vec3 h=L*(1.-F)+sua(es)*F*2.5*oc;if(!(dot(h,h)<1e6))h=blanco(vW);gl_FragColor=vec4(enc(tm(h)),1.);}`;
  const mat=wetMat({transparent:false,depthWrite:true,side:THREE.FrontSide,uniforms:U,vertexShader:VS,fragmentShader:FS});
  const mesh=(E,a,b)=>{const g=new THREE.InstancedBufferGeometry(),n=b-a,v=new Float32Array(E.V.length*3),I=new Float32Array(n);E.V.forEach((d,i)=>v.set([d.x,d.y,d.z],3*i));for(let i=0;i<n;i++)I[i]=a+i;g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(E.V.length*3),3));g.setAttribute('aD',new THREE.BufferAttribute(v,3));g.setAttribute('aI',new THREE.InstancedBufferAttribute(I,1));g.setIndex(E.F);g.instanceCount=n;
-  const q=new THREE.Mesh(g,mat);q.frustumCulled=false;q.raycast=()=>{};q.userData.noFis=q.userData.noFit=true;SC.add(q);return q};
+  const q=new THREE.Mesh(g,mat);q.frustumCulled=false;q.raycast=()=>{};q.userData.noFis=q.userData.noFit=true;q.userData.cjt=()=>{const c=[1e9,1e9,1e9,-1e9,-1e9,-1e9];for(let i=a;i<b;i++){const k=4*(i*TW+12),s=D[k+3]*CAP;if(s>0)for(let j=0;j<3;j++){c[j]=Math.min(c[j],D[k+j]-s);c[j+3]=Math.max(c[j+3],D[k+j]+s)}}return c[3]<c[0]?[0,0,0,0,0,0]:c};SC.add(q);return q};
  const ms=[mesh(E2,0,N),mesh(E1,N,T)];
  // pone el trozo i: sitio, tamaño (0…1), giro, lo tapado que está abajo y arriba, en qué montón (0 o 1) y si está posado en él
  const pone=(i,p,z,g,a0,a1,mo,pil)=>{if(!p||z<.02){pon(12,i,0,-9,0,0);return}const e=g||q[i];pon(12,i,p.x,p.y,p.z,r[i]*z);pon(13,i,e.x,e.y,e.z,e.w);pon(14,i,a0,a1,mo,pil?1:0);pon(15,i,1-z,semi[i],i<N?.25+1.15*semi[i]*semi[i]:.9,0)};

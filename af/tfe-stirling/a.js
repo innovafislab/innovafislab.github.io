@@ -119,7 +119,7 @@ const gCop=(c,r,m,vert,o={})=>mat(c,r,m,Object.assign({uv:true,transparent:true,
  // biela de plástico blanco: ojos en los extremos y alma en medio; s, a lo largo, de 0 (bulón) a 1 (muñequilla)
  const L=LW,b=juntaG([rbox(.0044,L-.0086,.0034,.0006,.006,1).translate(0,L/2,0),ring(.0019,.0046,-.0022,.0022,.0002,14).applyMatrix4(AZ),ring(.0028,.0054,-.0022,.0022,.0002,14).applyMatrix4(mul(MX(0,L,0),AZ))]);
  EMB.add(copias(b,1),gCop('#eceae3',.44,0,'vec2 d=normalize(uRB[i]-uRA[i]);mat2 R=mat2(d.y,-d.x,d.x,d.y);transformed.xy=uRA[i]+R*transformed.xy;vNormal=normalize(normalMatrix*vec3(R*objectNormal.xy,objectNormal.z));',{id:'bie'}))}
-EMB.done();EMB.g.traverse(q=>{q.userData.noFis=true;q.frustumCulled=false});
+EMB.done();EMB.g.traverse(q=>{q.userData.noFis=true;q.frustumCulled=false;const k=q.isMesh&&q.material.userData.o?q.material.userData.o.id:'';if(k==='pib')q.userData.cjt=()=>{const y=GIR.uPY.value;let a=1e9,b=-1e9;for(let i=0;i<KF;i++){a=Math.min(a,y[i]);b=Math.max(b,y[i])}return [-.0125,a+.0045,-.0125,.0125,b+.0305,.0125]};if(k==='bie')q.userData.cjt=()=>{const c=[1e9,1e9,1e9,-1e9,-1e9,-1e9];c[2]=-.0023;c[5]=.0023;for(let i=0;i<KF;i++){const A=GIR.uRA.value[i],B=GIR.uRB.value[i],l=Math.hypot(B.x-A.x,B.y-A.y)||1;for(const s of[-.0055,.0476]){const x=A.x+(B.x-A.x)/l*s,y=A.y+(B.y-A.y)/l*s;c[0]=Math.min(c[0],x-.0056);c[1]=Math.min(c[1],y-.0056);c[3]=Math.max(c[3],x+.0056);c[4]=Math.max(c[4],y+.0056)}}return c}});
 // desplazador: cilindro de vidrio cerrado, con su vástago de acero. X del grupo: su extremo izquierdo
 let DESP=null;const XD0=AX+.0590,LDS=.0870,RDS=.0147;const GDS=new THREE.Group();GM.add(GDS);GDS.position.set(XD0,AY,ZC);
 const gTapa=(n)=>[lathe([[.0016,.0016],[.0040,.0004],[RDS-.0040,0],[RDS-.0008,.0012],[RDS,.0050]],.0008,n,{cell:.05}).applyMatrix4(AXX),lathe([[RDS,LDS-.0130],[RDS-.0010,LDS-.0075],[RDS-.0040,LDS-.0030],[.0062,LDS-.0006],[0,LDS]],.0016,n,{cell:.05}).applyMatrix4(AXX)];
@@ -192,7 +192,7 @@ void main(){if(uA<.002)discard;vec2 p=vec2((vP.x-.5)*36.,vP.y*31.-2.5);float H=2
  float k=smoothstep(.76,.97,h)*(1.-smoothstep(1.0,1.08,h))*smoothstep(14.,3.5,abs(p.x-s*.5));c+=vec3(1.,.44,.20)*k*.26*(.55+.7*f)*b*uS;
  // tapa en parte lo que tiene detrás: si solo sumara luz, delante de algo blanco no se vería
  c=min(c*uA*1.05,vec3(1.));gl_FragColor=vec4(c,.62*max(c.r,max(c.g,c.b)));}`});
-const LLG=new THREE.Mesh(new THREE.PlaneGeometry(.036,.031,1,10).translate(0,.0130,0),LLM);LLG.layers.set(6);LLG.renderOrder=7;LLG.frustumCulled=false;LLG.userData.noFit=LLG.userData.noFis=true;GBQ.add(LLG);LLG.position.set(0,YME-.0015,0);
+const LLG=new THREE.Mesh(new THREE.PlaneGeometry(.036,.031,1,10).translate(0,.0130,0),LLM);LLG.layers.set(6);LLG.renderOrder=7;LLG.frustumCulled=false;LLG.userData.noFit=LLG.userData.noFis=true;LLG.userData.cjt=()=>{const z=LLM.uniforms.uZ.value,b=LLM.uniforms.uB.value*.024;return [-.019*z-b,-.003*z-b,-.019*z-b,.019*z+b,.029*z+b,.019*z+b]};GBQ.add(LLG);LLG.position.set(0,YME-.0015,0);
 
 MOT.done();
 
