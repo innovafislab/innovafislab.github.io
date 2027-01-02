@@ -124,7 +124,7 @@ TZ.no=u=>{EX.add(u);if(UM.has(u))UM.get(u).x=true};
    resto=true;MVS.push(c0.clone(),q);if(!sombra(k,e,S_)||!foco(e,S_))return no('sombra')}TZ.S=S_.map(r=>r.map(Math.round).join());for(const r of S_)mete(L,r);S_.length=0;
   // lo que refracta enseña, desviado, lo que tiene cerca: si se toca, entero
   for(const o of RE){const r=rect(o.__tz.b,o.__tz.m,4);if(r===0){if(L.length)return no('refracta',o)}else if(r&&L.some(a=>toca(a,r)))mete(L,r)}
-  let a=0;for(const r of L)a+=ar(r);TZ.a=a/(W*H);return a+.02*W*H*L.length>(va?.58:.47)*W*H?no('mucho '+Math.round(100*TZ.a)+'%',mayor()):L},S_=[],mayor=()=>{let b=null,m=-1;for(const h of CH)for(const [c,d] of[[h.b0,h.m0],[h.b1,h.m1]])if(c&&h.k&65){const q=rect(c,d,0),a=q?ar(q):0;if(a>m){m=a;b=h.o}}return b};
+  let a=0;for(const r of L)a+=ar(r);TZ.a=a/(W*H);return a+.015*W*H*L.length>(va?.70:.62)*W*H?no('mucho '+Math.round(100*TZ.a)+'%',mayor()):L},S_=[],mayor=()=>{let b=null,m=-1;for(const h of CH)for(const [c,d] of[[h.b0,h.m0],[h.b1,h.m1]])if(c&&h.k&65){const q=rect(c,d,0),a=q?ar(q):0;if(a>m){m=a;b=h.o}}return b};
 
  // lo que puede recibir la sombra de lo que se mueve, aparte de la mesa y la pared, que van con ella: sus rectángulos
  const reciben=()=>{const L=[],c=V3(),q=V3();for(const o of VL){const s=o.__tz;if(!(o.layers.mask&1)||!s.b||s.b[3]<s.b[0]||o.material.transparent)continue;const r=rad(s.b,s.m);cen(s.b,s.m,c);let d=false;for(let i=0;i<MVS.length&&!d;i+=2)for(const e of DS){q.copy(MVS[i]).sub(c);const t=q.dot(e.d),R_=MVS[i+1]+r;if(t<-R_)continue;if(q.addScaledVector(e.d,-t).length()<R_){d=true;break}}if(!d)continue;const a=rect(s.b,s.m,2);if(a&&ar(a)<.35*W*H)mete(L,a)}return L};
