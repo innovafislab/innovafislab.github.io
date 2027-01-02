@@ -52,7 +52,7 @@ function osciloscopioH(o){const O=apa(o.k),B=O.B=new Cuerpo(O.g),{W,H,D,sx,sy,sw
  B.add(rbox(sw+.0100,sh+.0100,.0040,.0010,.012),M.blk2,MX(sx,sy,zs-.0046));
  // el tubo: cristal algo abombado
  O.D=oxPan2(o.trazo,HS,O);O.luz={C:[120,250,196],N:[222,255,236]};O.ca=0;oxManda(O);{const n=[16,12],V=[],N=[],U=[],I=[],R=1.1;for(let i=0;i<=n[0];i++)for(let j=0;j<=n[1];j++){const x=(i/n[0]-.5)*sw,y=(j/n[1]-.5)*sh;V.push(x,y,-(x*x+y*y)/(2*R));const l=Math.hypot(x/R,y/R,1);N.push(x/R/l,y/R/l,1/l);U.push(i/n[0],j/n[1])}for(let i=0;i<n[0];i++)for(let j=0;j<n[1];j++){const a=i*(n[1]+1)+j,b=a+n[1]+1;I.push(a,b,a+1,b,b+1,a+1)}
-  O.mp=mat('#ffffff',.16,0,{map:O.D.t,clearcoat:1,clearcoatRoughness:.045,envMapIntensity:.55,nocast:true,dust:.012,id:'hsd',frag:'totalEmissiveRadiance+=diffuseColor.rgb*.78;diffuseColor.rgb*=.30;'});B.add(geo(V,N,I,U),O.mp,MX(sx,sy,zs))}
+  const z=oxSum(O.D);O.mp=mat('#ffffff',.16,0,Object.assign({map:O.D.t,clearcoat:1,clearcoatRoughness:.045,envMapIntensity:.55,nocast:true,dust:.012,id:'hsd'},z,{frag:z.frag+'totalEmissiveRadiance+=diffuseColor.rgb*.78;diffuseColor.rgb*=.30;'}));B.add(geo(V,N,I,U),O.mp,MX(sx,sy,zs))}
  // teclas
  tecH(B,Q(153.9,16.7),.0085,.0066,0,hmRoj,'on',x=>{O.frn=x;O.apaga(!x||O.sinRed)});B.enc=x=>{O.sinRed=!x;O.apaga(!x||O.frn===0)};B.add(rbox(.0064,.0040,.0010,.0004,.006,2),hmHue,Q(164.3,16.4));
  {const mv=O.mueve,no=k=>v=>mv(k)(v?0:1),ck={},cn=k=>v=>{ck[k]=v;mv('canal')(ck.dual?2:ck.suma?3:ck.dos?1:0)};
