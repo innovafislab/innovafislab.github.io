@@ -1,0 +1,16 @@
+// sube.js página [m|p|d0|d1|v|g] [WxH] : qué se manda a la tarjeta en cada fotograma (vértices, imágenes) y quién lo manda. Lo que sale aquí con algo que no ha cambiado es trabajo de más
+// Para saber de qué malla o de qué imagen es: las medidas (w×h, número de vértices) y la pila de llamadas
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');(async()=>{const [pg,ac='m',T='1280x585']=process.argv.slice(2),[W,H]=T.split('x').map(Number);
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']}),p=await(await b.newContext({viewport:{width:W,height:H}})).newPage();p.setDefaultTimeout(240000);p.on('pageerror',e=>console.log('ERROR',e.message.slice(0,200)));
+await p.route('**/*',r=>/^(http:\/\/(127|localhost)|data:|blob:)/.test(r.request().url())?r.continue():r.abort());await p.goto('http://127.0.0.1:8790/'+pg);await p.waitForFunction(()=>window.__app&&document.querySelector('.lista')&&__app.BAKE.done&&!__app.BAKE.busy);await p.waitForTimeout(4000);
+const o=await p.evaluate(async ac=>{const esp=t=>new Promise(r=>setTimeout(r,t)),fr=()=>new Promise(r=>requestAnimationFrame(r)),a=__app,gl=a.R3.getContext(),G=new Map();
+const vis=e=>e&&e.offsetParent&&!e.disabled;let cada=()=>{};
+if(ac==='p'){const B=[...document.querySelectorAll('button.go,.go button')].filter(vis)[0];B&&B.click();await esp(600)}if(ac==='v'){const B=document.querySelector('#augBtn');B&&B.click();await esp(1500)}
+if(/^d/.test(ac)){const e=[...document.querySelectorAll('input[type=range]')].filter(vis)[+ac[1]],A=+e.min,Z=+e.max,v=(+e.value-A)/(Z-A);cada=i=>{e.value=A+(Z-A)*Math.max(.02,Math.min(.98,v+.18*Math.sin(i*.13)));e.dispatchEvent(new Event('input',{bubbles:true}))}}
+if(ac==='g'){const c=a.camState();cada=i=>a.view(c.az+.05*Math.sin(i*.09),c.el,c.dist,c.TG.x,c.TG.y,c.TG.z)}
+for(let i=0;i<8;i++){cada(i);await fr()}
+const tam=x=>x?typeof x==='number'?x:x.byteLength||(x.width&&x.height?x.width*x.height*4:0):0,ap=(k,n,d)=>{if(!n)return;const s=(new Error).stack.split('\n').slice(3,14).map(l=>(l.match(/at (?:Object\.|new )?([\w$.]+)/)||[])[1]).filter(x=>x&&!/^(render|renderObject|renderObjects|renderScene|update|updateBuffer|http|eval)/.test(x)).slice(0,6).join('<'),q=k+' '+d+' '+s,e=G.get(q)||{n:0,b:0};e.n++;e.b+=n;G.set(q,e)},S={};
+const W_=(k,f)=>{S[k]=gl[k];gl[k]=function(...x){f(x);return S[k].apply(gl,x)}};W_('bufferData',x=>ap('bufferData',tam(x[1]),(tam(x[1])/12|0)+' vért.'));W_('bufferSubData',x=>ap('bufferSubData',x[4]?x[4]*(x[2].BYTES_PER_ELEMENT||1):tam(x[2]),((x[4]?x[4]*4:tam(x[2]))/12|0)+' vért.'));
+const im=(k)=>x=>{const z=x[x.length-1];if(z)ap(k,tam(z),z.width?z.width+'×'+z.height:(x.length>7?(k==='texImage2D'?x[3]+'×'+x[4]:x[4]+'×'+x[5]):''))};W_('texSubImage2D',im('texSubImage2D'));W_('texImage2D',im('texImage2D'));
+let n=0;for(let i=8;i<32;i++){cada(i);await fr();n++}for(const k in S)delete gl[k];return [n,[...G].sort((x,y)=>y[1].b-x[1].b).slice(0,24).map(([k,e])=>(e.b/n/1024).toFixed(1).padStart(8)+' kB · '+(e.n/n).toFixed(2)+' veces por fotograma · '+k)]},ac);
+console.log(pg,ac,o[0]+' fotogramas\n'+(o[1].join('\n')||'nada'));await b.close()})().catch(e=>{console.log('ROTO',e.message.slice(0,300));process.exit(1)});

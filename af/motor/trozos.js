@@ -110,7 +110,7 @@ TZ.no=u=>{EX.add(u);if(UM.has(u))UM.get(u).x=true};
  I16=new THREE.Matrix4().elements,ESP=new THREE.Matrix4().makeScale(1,-1,1),_e=new THREE.Matrix4(),
  cen=(b,m,o)=>o.set((b[0]+b[3])/2,(b[1]+b[4])/2,(b[2]+b[5])/2).applyMatrix4(_m.fromArray(m)),rad=(b,m)=>Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2])/2*Math.hypot(m[0],m[1],m[2]),c0=V3(),c1=V3(),
  alt=(b,m)=>{let a=1e9,c=-1e9;for(let i=0;i<8;i++){const y=m[1]*b[i&1?3:0]+m[5]*b[i&2?4:1]+m[9]*b[i&4?5:2]+m[13];a=Math.min(a,y);c=Math.max(c,y)}return [a,c]};
- // los rectángulos que hay que rehacer, o null si es mejor la imagen entera. mv: se ha movido algo que da sombra; rf: cambia el reflejo de la mesa
+ // los rectángulos que hay que rehacer, o null si es mejor la imagen entera. Medido en un portátil corriente: llenar la pantalla cuesta lo que unas 250 órdenes de dibujo, y cada trozo, lo que unas 15; los trozos que se pisan repiten órdenes, y con muchas piezas puede salir más cara la suma que la escena entera (ordenes). mv: se ha movido algo que da sombra; rf: cambia el reflejo de la mesa
  // rp: queda por poner al día el reflejo de algo que ha cambiado sin moverse (una pantalla, una nube de puntos): al parar
  let mv=false,rf=false,rp=false;const no=(m,o)=>{TZ.mot=m;TZ.por=o||null;return null},zonas=()=>{TZ.mot='';mv=rf=false;MVS.length=0;const L=[],GS=new Map();if(TZ.todo&&TZ.todo())return no('pedido');
   // la sombra de los cables y de las piezas finas en la mesa va en una imagen aparte (amp_som.js): en qué partes ha cambiado
@@ -124,7 +124,7 @@ TZ.no=u=>{EX.add(u);if(UM.has(u))UM.get(u).x=true};
    resto=true;MVS.push(c0.clone(),q);if(!sombra(k,e,S_)||!foco(e,S_))return no('sombra')}TZ.S=S_.map(r=>r.map(Math.round).join());for(const r of S_)mete(L,r);S_.length=0;
   // lo que refracta enseña, desviado, lo que tiene cerca: si se toca, entero
   for(const o of RE){const r=rect(o.__tz.b,o.__tz.m,4);if(r===0){if(L.length)return no('refracta',o)}else if(r&&L.some(a=>toca(a,r)))mete(L,r)}
-  let a=0;for(const r of L)a+=ar(r);TZ.a=a/(W*H);TZ.nt=L.length;TZ.ct=ordenes(L);TZ.ce=VL.length;return a+.015*W*H*L.length>(va?.70:.62)*W*H?no('mucho '+Math.round(100*TZ.a)+'%',mayor()):L},S_=[],mayor=()=>{let b=null,m=-1;for(const h of CH)for(const [c,d] of[[h.b0,h.m0],[h.b1,h.m1]])if(c&&h.k&65){const q=rect(c,d,0),a=q?ar(q):0;if(a>m){m=a;b=h.o}}return b};
+  let a=0;for(const r of L)a+=ar(r);TZ.a=a/(W*H);TZ.nt=L.length;TZ.ct=ordenes(L);TZ.ce=VL.length;return TZ.a+.004*(TZ.ct-TZ.ce)+.06*L.length>(va?1:.93)?no('mucho '+Math.round(100*TZ.a)+'%',mayor()):L},S_=[],mayor=()=>{let b=null,m=-1;for(const h of CH)for(const [c,d] of[[h.b0,h.m0],[h.b1,h.m1]])if(c&&h.k&65){const q=rect(c,d,0),a=q?ar(q):0;if(a>m){m=a;b=h.o}}return b};
 
  // cuántas órdenes de dibujo piden esos rectángulos: una malla que cae en tres, tres veces
  const ordenes=L=>{situa();let n=0;for(const o of VL){const s=o.__tz;for(const r of L)if(s.x+s.r>=r[0]&&s.x-s.r<=r[2]&&s.y+s.r>=r[1]&&s.y-s.r<=r[3])n++}return n};
@@ -192,13 +192,15 @@ TZ.no=u=>{EX.add(u);if(UM.has(u))UM.get(u).x=true};
   hueco();mira();capas();const L=sucio||!li?no(sucio?'sucia':'luz'):zonas();if(sucio||!li)for(const s of SL)s.d=true;else marca();sucio=false;
   if(L&&va){if(parte(L))return}
   // entera: si lo que cambia es poco, se guarda lo que hace falta para seguir por trozos
+  // pa: hace nada cambiaba casi todo: hasta que lleve un rato cambiando poco, la escena entera y sin guardarla, que pasar de una cosa a la otra también cuesta
+  if(TZ.mot[0]==='m')pa=14;else if(L&&pa>0&&CH.length){pa--;va=false;sola();return}
   const po=!!L||TZ.mot[0]!=='m'&&gr++>20;if(po)gr=0;va=false;if(!po&&L===null&&CH.length){sola();return}
   guarda();A.pres(1)};A.propia=A.vista;A.parte=undefined;A.falta=()=>false;A.afina=()=>{};
  // af: cuántas imágenes lleva ya el afinado de la escena entera; vf: sigue valiendo, porque desde que empezó solo ha cambiado lo que hay en PX (unas cifras): eso se pone al día al acabar
- let sucio=true,af=0,vf=false,vr=-1;const PX=[],guarda=()=>{af=0;vf=false;const t=oculta(entera);hz=true;pone(R,t,0);DF=null;va=true;fino=false;resto=false;PEN.length=0;tur=0;REFS.clear();for(const g of CJ)apunta(g)};
+ let sucio=true,af=0,vf=false,vr=-1,pa=0;const PX=[],guarda=()=>{af=0;vf=false;const t=oculta(entera);hz=true;pone(R,t,0);DF=null;va=true;fino=false;resto=false;PEN.length=0;tur=0;REFS.clear();for(const g of CJ)apunta(g)};
  // false: al moverse algo se ha repartido de nuevo la luz (luz.js), y cambian un poco todas las sombras: hace falta la imagen entera
  const parte=L=>{if(mv){const n=BAKE.nn;BAKE.gira=!MVS.length;try{BAKE.mueve()}finally{BAKE.gira=false}if(BAKE.nn!==n)return false}TZ.n.p++;const T=L.map(redo);if(rf)reflejo();if(tur>0){tur--;fino=false;const i=nt++%6,w=Math.ceil(W/3),h=Math.ceil(H/2);T.push(redo([i%3*w,i>2?H-h:0,Math.min(W,(i%3+1)*w),i>2?H:h]))}
-  else{const t=performance.now();cnt=MVS.length?t-tM<400?cnt+1:1:cnt;if(MVS.length){tM=t;if(cnt>24){if(!REB_||cnt%90===25)REB_=reciben();for(let j=0;j<12;j++){const i=nt++%12,w=Math.ceil(W/4),h=Math.ceil(H/3),c=[i%4*w,(i>>2)*h,Math.min(W,(i%4+1)*w),Math.min(H,((i>>2)+1)*h)];let u=null;for(const q of REB_)if(toca(q,c)){const d=[Math.max(q[0],c[0]),Math.max(q[1],c[1]),Math.min(q[2],c[2]),Math.min(q[3],c[3])];u=u?uno(u,d):d}if(u){T.push(redo(u));break}}}}}
+  else{const t=performance.now();cnt=MVS.length?t-tM<400?cnt+1:1:cnt;if(MVS.length){tM=t;if(cnt>24&&cnt&1){if(!REB_||cnt%90===25)REB_=reciben();for(let j=0;j<12;j++){const i=nt++%12,w=Math.ceil(W/4),h=Math.ceil(H/3),c=[i%4*w,(i>>2)*h,Math.min(W,(i%4+1)*w),Math.min(H,((i>>2)+1)*h)];let u=null;for(const q of REB_)if(toca(q,c)){const d=[Math.max(q[0],c[0]),Math.max(q[1],c[1]),Math.min(q[2],c[2]),Math.min(q[3],c[3])];u=u?uno(u,d):d}if(u){T.push(redo(u));break}}}}}
   oculta(()=>con(()=>{for(const t of T){const a=trz(t,0,0);zona(R,t);pone(R,a,0);zona(R);if(DF)DF.push(t)}}));for(const t of T)mete(PEN,[t[0],t[1],t[0]+t[2],t[1]+t[3]]);if(mv||rf||tur>0)vf=false;else if(af>0)for(const t of T)mete(PX,[t[0],t[1],t[0]+t[2],t[1]+t[3]]);let a=0;for(const r of PEN)a+=ar(r);if(a>.6*W*H){fino=false;PEN.length=0}TZ.u=T;A.pres(1);return true};
  /* ---------- con todo quieto, se afina ---------- */
  // Primero, lo que se ha tocado; después, si también han cambiado la luz o el reflejo de lo demás, la imagen entera, en R2, y se pasa de una a otra poco a poco. Si entretanto cambia algo, se sigue sobre la que se ve
