@@ -15,11 +15,11 @@ if(HQ&&AFI.on)(()=>{const A=AFI,N=A.n,Z=new THREE.Vector2(),v=V3(),FIN=typeof FI
  mV=mk('gl_FragColor=vec4(foto(texture2D(a,u).rgb,u),1.);',{},FOTO),mP=mk('vec3 c=nit(b);if(k<1.)c=mix(nit(a),c,k);gl_FragColor=vec4(foto(c,u),1.);',{},FOTO+NIT),
  q=new THREE.Mesh(new THREE.PlaneGeometry(2,2),mA);q.frustumCulled=false;S.add(q);for(const m of[mP,mV])Object.assign(m.uniforms,uFO);
  A.programas=()=>[[mV,null],[mG,null],[mP,null],[mA,LM.v],[mW,LM.v],[mD,LM.v],[mC,LM.v],[mG,LM.v]];
- let W=0,H=0,R=null,R2=null,OP=null;const PC=new THREE.PerspectiveCamera(),P0=new THREE.Matrix4(),P1=new THREE.Matrix4(),KM=new THREE.Matrix4(),KP=new THREE.Matrix4(),PV=new THREE.Matrix4(),E=PV.elements;
+ let W=0,H=0,R=null,R2=null,OP=null,F=null,DF=null;const PC=new THREE.PerspectiveCamera(),P0=new THREE.Matrix4(),P1=new THREE.Matrix4(),KM=new THREE.Matrix4(),KP=new THREE.Matrix4(),PV=new THREE.Matrix4(),E=PV.elements;
  const quad=m=>{q.material=m;const ac=R3.autoClear;R3.autoClear=false;R3.render(S,C);R3.autoClear=ac},en=(r,m)=>{R3.setRenderTarget(r);quad(m);R3.setRenderTarget(null)},
  rt=(t,w=W,h=H)=>new THREE.WebGLRenderTarget(w,h,{type:t||THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false,stencilBuffer:false,generateMipmaps:false}),
- // R: la imagen que se ve (va: es la de esta vista; fino: está toda afinada, menos PEN, los rectángulos pendientes); R2: la que se está afinando; OP: lo opaco, que es lo que enseña, desviado, lo que refracta
- mide=()=>{R3.getDrawingBufferSize(Z);if(R&&W===Z.x&&H===Z.y)return;W=Z.x;H=Z.y;for(const x of[R,R2,OP])if(x)x.dispose();R=rt();R2=rt();OP=null;va=false;CO=.018*W*H},
+ // F: la que va a la pantalla, ya con su nitidez y su grano; DF: los trozos de ella que no están al día (null: toda). R: la imagen que se ve (va: es la de esta vista; fino: está toda afinada, menos PEN, los rectángulos pendientes); R2: la que se está afinando; OP: lo opaco, que es lo que enseña, desviado, lo que refracta
+ mide=()=>{R3.getDrawingBufferSize(Z);if(R&&W===Z.x&&H===Z.y)return;W=Z.x;H=Z.y;for(const x of[R,R2,OP,F])if(x)x.dispose();R=rt();R2=rt();OP=F=DF=null;va=false;CO=.018*W*H},
  vacia=r=>{const cc=R3.getClearColor(new THREE.Color()),ca=R3.getClearAlpha();R3.setRenderTarget(r);R3.setClearColor(0,0);R3.clear(true,false,false);R3.setRenderTarget(null);R3.setClearColor(cc,ca)},
  // en r solo se escribe en el trozo t; sin él, en toda
  zona=(r,t)=>{if(t)r.viewport.set(t[0],H-t[1]-t[3],t[2],t[3]);else r.viewport.set(0,0,W,H);r.scissor.copy(r.viewport);r.scissorTest=!!t},
@@ -50,7 +50,7 @@ if(HQ&&AFI.on)(()=>{const A=AFI,N=A.n,Z=new THREE.Vector2(),v=V3(),FIN=typeof FI
  _b=new THREE.Box3(),_m=new THREE.Matrix4(),caja=(o,g,s)=>{const h=o.userData.cjt;if(Array.isArray(h))return h;const p=g.attributes.position,pv=p?p.version===undefined?p.data.version:p.version:0;if(!g.boundingBox||s.pv!==pv&&s.pv!==-1)g.computeBoundingBox();s.pv=pv;const b=g.boundingBox;if(!o.isInstancedMesh)return [b.min.x,b.min.y,b.min.z,b.max.x,b.max.y,b.max.z];
   const c=[1e9,1e9,1e9,-1e9,-1e9,-1e9];for(let i=0;i<o.count;i++){o.getMatrixAt(i,_m);_b.copy(b).applyMatrix4(_m);if(_b.max.x<_b.min.x)continue;c[0]=Math.min(c[0],_b.min.x);c[1]=Math.min(c[1],_b.min.y);c[2]=Math.min(c[2],_b.min.z);c[3]=Math.max(c[3],_b.max.x);c[4]=Math.max(c[4],_b.max.y);c[5]=Math.max(c[5],_b.max.z)}return c},
  // se fía de la caja: la de una malla que no se recorta nunca puede no ser la suya
- fia=o=>o.frustumCulled||!!o.userData.cjt||o.isInstancedMesh,
+ fia=o=>o.frustumCulled||!!o.userData.cjt||o.isInstancedMesh||!!o.material.isMeshBasicMaterial||!!o.material.isLineBasicMaterial||!!o.material.isPointsMaterial,
  baja=(o,go,u)=>{if(o.visible===false)return;if(o.isGroup){if(o.layers.mask&1)go=o.renderOrder}else if(o.isMesh||o.isLine||o.isPoints||o.isSprite){const m=Array.isArray(o.material)?o.material[0]:o.material;if(m&&m.visible!==false&&o.geometry){if(!u)u=o;
     const g=o.geometry,M=o.matrixWorld.elements,e=mate(m),fv=forma(o,g);let s=o.__tz,c=0;if(!s)s=o.__tz={f:0,m:new Float32Array(16),b:null,g:null,fv:NaN,mt:null,pv:-1,u:null,go:0,x:0,y:0,r:-1,mar:4};
     if(s.f!==nv-1)c=8;else{const a=s.m;for(let i=0;i<16;i++)if(Math.abs(a[i]-M[i])>1.5e-6){c|=1;break}if(s.g!==g||s.fv!==fv)c|=2;if(s.mt!==m||e.f===nv)c|=4}
@@ -60,7 +60,7 @@ if(HQ&&AFI.on)(()=>{const A=AFI,N=A.n,Z=new THREE.Vector2(),v=V3(),FIN=typeof FI
  // recorre lo que se ve y deja en CH lo que ha cambiado; tur: queda por poner al día, por turnos, un cambio suave
  mira=()=>{nv++;CH=[];RE=[];const t=VA;VA=VL;VL=t;VL.length=0;for(let i=0;i<UL.length;i++){const e=UL[i];if(!e.x&&dif(e,e.u.value)){e.f=nv;if(e.s)tur=6}}for(const o of SC.children)baja(o,0,null);
   for(const o of VA){const s=o.__tz;if(s.f===nv-1)CH.push({o,c:16,m0:s.m,b0:s.b,m1:null,b1:null,k:o.layers.mask,mar:s.mar})}};
- let tur=0,nt=0;
+ let tur=0,nt=0,cnt=0,tM=0,REB_=null;const MVS=[]; // cnt: cuántos dibujos seguidos lleva moviéndose algo que da sombra; MVS: dónde está; REB_: lo que la recibe
 
  /* ---------- qué parte de la imagen ocupa ---------- */
  // rectángulo que encierra la caja b puesta con la matriz m: [x0, y0, x1, y1], en puntos del lienzo; null: no se ve; 0: llega hasta la cámara
@@ -79,15 +79,18 @@ if(HQ&&AFI.on)(()=>{const A=AFI,N=A.n,Z=new THREE.Vector2(),v=V3(),FIN=typeof FI
  cen=(b,m,o)=>o.set((b[0]+b[3])/2,(b[1]+b[4])/2,(b[2]+b[5])/2).applyMatrix4(_m.fromArray(m)),rad=(b,m)=>Math.hypot(b[3]-b[0],b[4]-b[1],b[5]-b[2])/2*Math.hypot(m[0],m[1],m[2]),c0=V3(),c1=V3(),
  alt=(b,m)=>{let a=1e9,c=-1e9;for(let i=0;i<8;i++){const y=m[1]*b[i&1?3:0]+m[5]*b[i&2?4:1]+m[9]*b[i&4?5:2]+m[13];a=Math.min(a,y);c=Math.max(c,y)}return [a,c]};
  // los rectángulos que hay que rehacer, o null si es mejor la imagen entera. mv: se ha movido algo que da sombra; rf: cambia el reflejo de la mesa
- let mv=false,rf=false;const zonas=()=>{PV.multiplyMatrices(CAM.projectionMatrix,CAM.matrixWorldInverse);mv=rf=false;const L=[];if(TZ.todo&&TZ.todo())return null;let w=null;
-  for(const h of CH){if(!(h.k&65))continue;if(!fia(h.o)){TZ.por=h.o;return null}for(const [b,m] of[[h.b0,h.m0],[h.b1,h.m1]]){if(!b||b[3]<b[0])continue;const r=rect(b,m,h.mar);if(r===0){TZ.por=h.o;return null}if(r)mete(L,r);if(h.c===4||h.c===2)break}
+ let mv=false,rf=false;const zonas=()=>{PV.multiplyMatrices(CAM.projectionMatrix,CAM.matrixWorldInverse);mv=rf=false;MVS.length=0;const L=[];if(TZ.todo&&TZ.todo())return null;let w=null;
+  for(const h of CH){if(!(h.k&65))continue;if(!fia(h.o)){TZ.por=h.o;return null}for(const [b,m] of[[h.b0,h.m0],[h.b1,h.m1]]){if(!b||b[3]<b[0])continue;const r=rect(b,m,h.mar);if(r===0){TZ.por=h.o;return null}if(r){if(h.c&25&&h.k&2){const m=Math.max(4,Math.min(40,.18*Math.max(r[2]-r[0],r[3]-r[1])));corta([0,1,2,3].reduce((a,i)=>(a[i]+=i<2?-m:m,a),r))}mete(L,r)}if(h.c===4||h.c===2)break} // la que da sombra, con un margen: la que deja justo al lado
    // su sombra, si cambia de sitio o de forma: un mando redondo que gira donde está da siempre la misma
-   if(h.c&25&&h.k&2){const a=h.b0||h.b1,d=h.m0||h.m1,r=rad(a,d);cen(a,d,c0);let n=!!(h.c&24);if(h.c&1){cen(h.b1,h.m1,c1);const e=c0.distanceTo(c1);n=e>3e-4||r>.03}mv=true;if(n){resto=true;if(!sombra(c0,r,S_)||h.c&1&&!sombra(c1,r,S_))return null}}
+   if(h.c&25&&h.k&2){const a=h.b0||h.b1,d=h.m0||h.m1,r=rad(a,d);cen(a,d,c0);let n=!!(h.c&24);if(h.c&1){cen(h.b1,h.m1,c1);const e=c0.distanceTo(c1);n=e>3e-4||r>.03}mv=true;if(n){resto=true;MVS.push(c0.clone(),r);if(!sombra(c0,r,S_)||h.c&1&&!sombra(c1,r,S_))return null}}
    if(h.c&25&&h.k&1&&!h.o.material.transparent)for(const [b,m] of[[h.b0,h.m0],[h.b1,h.m1]])if(b){const [y0,y1]=alt(b,m);if(y0<.10&&y1>0){const r=rect(b,_e.multiplyMatrices(ESP,_m.fromArray(m)).elements,10);if(r){rf=true;S_.push(r)}}}}
   for(const r of S_)mete(L,r);S_.length=0;
   // lo que refracta enseña, desviado, lo que tiene cerca: si se toca, entero
   for(const o of RE){const r=rect(o.__tz.b,o.__tz.m,4);if(r===0){if(L.length)return null}else if(r&&L.some(a=>toca(a,r)))mete(L,r)}
   let a=0;for(const r of L)a+=ar(r);TZ.a=a/(W*H);return a>.5*W*H?null:L},S_=[];
+
+ // lo que puede recibir la sombra de lo que se mueve, aparte de la mesa y la pared, que van con ella: sus rectángulos
+ const reciben=()=>{const L=[],c=V3(),q=V3();for(const o of VL){const s=o.__tz;if(!(o.layers.mask&1)||!s.b||s.b[3]<s.b[0]||o.material.transparent)continue;const r=rad(s.b,s.m);cen(s.b,s.m,c);let d=false;for(let i=0;i<MVS.length&&!d;i+=2)for(const e of DS){q.copy(MVS[i]).sub(c);const t=q.dot(e.d),R_=MVS[i+1]+r;if(t<-R_)continue;if(q.addScaledVector(e.d,-t).length()<R_){d=true;break}}if(!d)continue;const a=rect(s.b,s.m,2);if(a&&ar(a)<.35*W*H)mete(L,a)}return L};
 
  /* ---------- dibujar un trozo ---------- */
  // dónde cae cada malla en la imagen, con su radio: para dar a la tarjeta solo las de cada trozo
@@ -112,11 +115,12 @@ if(HQ&&AFI.on)(()=>{const A=AFI,N=A.n,Z=new THREE.Vector2(),v=V3(),FIN=typeof FI
  const entera=()=>{TZ.n.e++;let t;if(RE.length){if(!OP)OP=rt(THREE.UnsignedByteType);const n0=WET.n;WET.n=0;try{t=drawView(CAM,null,1,0)}finally{WET.n=n0}mC.uniforms.a.value=t;en(OP,mC);SC.autoUpdate=false;t=encima(CAM,SAL.g,CAM.projectionMatrix);SC.autoUpdate=true}else t=drawView(CAM,null);return t};
 
  /* ---------- el dibujo de cada fotograma ---------- */
- A.pres=(k=1)=>{uFO.esc.value.set(box.clientWidth/128,box.clientHeight/128);mP.uniforms.a.value=R.texture;mP.uniforms.b.value=k<1?R2.texture:R.texture;mP.uniforms.k.value=k;quad(mP)};
+ A.pres=(k=1)=>{uFO.esc.value.set(box.clientWidth/128,box.clientHeight/128);mP.uniforms.a.value=R.texture;mP.uniforms.b.value=k<1?R2.texture:R.texture;mP.uniforms.k.value=k;if(k<1){DF=null;quad(mP);return}
+  if(!F)F=rt(THREE.UnsignedByteType);zona(F);let a=0;if(DF)for(const t of DF)a+=(t[2]+2)*(t[3]+2);if(!DF||a>.6*W*H)en(F,mP);else for(const [x,y,w,h] of DF){F.scissor.set(x-1,H-y-h-1,w+2,h+2);F.scissorTest=true;en(F,mP);F.scissorTest=false}DF=[];mC.uniforms.a.value=F.texture;quad(mC)};
  A.pega=r=>{mG.uniforms.a.value=r.t;R3.setViewport(r.x,r.y,r.w,r.h);quad(mG);R3.setViewport(0,0,box.clientWidth,box.clientHeight)};
  // ¿sigue la luz de lo fijo como en el último dibujo?
  let bk=-1,gr=0;const luzI=()=>{const k=BAKE.done*1e4+(BAKE.busy?BAKE.k:0),d=k!==bk;bk=k;return !d},hueco=()=>{const d=BAKE.done;BAKE.done=0;try{BAKE.mueve()}finally{BAKE.done=d}};
- const fin=()=>{if(A.f>0){A.f=0;const t=R;R=R2;R2=t;fino=true;resto=false;PEN.length=0}}; // estaba fundiendo la imagen afinada con la de antes: se queda ya con ella
+ const fin=()=>{if(A.f>0){A.f=0;const t=R;R=R2;R2=t;DF=null;fino=true;resto=false;PEN.length=0}}; // estaba fundiendo la imagen afinada con la de antes: se queda ya con ella
  let fundir=0;
  A.vista=()=>{mide();fin();SC.updateMatrixWorld();const cq=KM.equals(CAM.matrixWorld)&&KP.equals(CAM.projectionMatrix);KM.copy(CAM.matrixWorld);KP.copy(CAM.projectionMatrix);const li=luzI();
   // la vista se está moviendo: la escena entera, sin más
@@ -126,9 +130,10 @@ if(HQ&&AFI.on)(()=>{const A=AFI,N=A.n,Z=new THREE.Vector2(),v=V3(),FIN=typeof FI
   // entera: si lo que cambia es poco, se guarda lo que hace falta para seguir por trozos
   const po=!!L||gr++>20;if(po)gr=0;va=false;if(!po&&L===null&&CH.length){TZ.n.e++;const t=drawView(CAM,null);uFO.esc.value.set(box.clientWidth/128,box.clientHeight/128);mV.uniforms.a.value=t;quad(mV);return}
   guarda();A.pres(1)};A.propia=A.vista;
- let sucio=true;const guarda=()=>{const t=entera();pone(R,t,0);va=true;fino=false;resto=false;PEN.length=0;tur=0};
+ let sucio=true;const guarda=()=>{const t=entera();pone(R,t,0);DF=null;va=true;fino=false;resto=false;PEN.length=0;tur=0};
  const parte=L=>{TZ.n.p++;const T=L.map(redo);if(mv)BAKE.mueve();if(rf)reflejo();if(tur>0){tur--;fino=false;const i=nt++%6,w=Math.ceil(W/3),h=Math.ceil(H/2);T.push([i%3*w,i>2?H-h:0,Math.min(w,W-i%3*w),h])}
-  con(()=>{for(const t of T){const a=trz(t,0,0);zona(R,t);pone(R,a,0);zona(R)}});for(const t of T)mete(PEN,[t[0],t[1],t[0]+t[2],t[1]+t[3]]);let a=0;for(const r of PEN)a+=ar(r);if(a>.5*W*H){fino=false;PEN.length=0}TZ.u=T;A.pres(1);return true};
+  else{const t=performance.now();cnt=MVS.length?t-tM<400?cnt+1:1:cnt;if(MVS.length){tM=t;if(cnt>24){if(!REB_||cnt%90===25)REB_=reciben();for(let j=0;j<12;j++){const i=nt++%12,w=Math.ceil(W/4),h=Math.ceil(H/3),c=[i%4*w,(i>>2)*h,Math.min(W,(i%4+1)*w),Math.min(H,((i>>2)+1)*h)];let u=null;for(const q of REB_)if(toca(q,c)){const d=[Math.max(q[0],c[0]),Math.max(q[1],c[1]),Math.min(q[2],c[2]),Math.min(q[3],c[3])];u=u?uno(u,d):d}if(u){T.push(redo(u));break}}}}}
+  con(()=>{for(const t of T){const a=trz(t,0,0);zona(R,t);pone(R,a,0);zona(R);if(DF)DF.push(t)}});for(const t of T)mete(PEN,[t[0],t[1],t[0]+t[2],t[1]+t[3]]);let a=0;for(const r of PEN)a+=ar(r);if(a>.5*W*H){fino=false;PEN.length=0}TZ.u=T;A.pres(1);return true};
  /* ---------- con todo quieto, se afina ---------- */
  // Primero, lo que se ha tocado; después, si también han cambiado la luz o el reflejo de lo demás, la imagen entera, en R2, y se pasa de una a otra poco a poco. Si entretanto cambia algo, se sigue sobre la que se ve
  const ACU=[];let ia=0,TA=null;A.listo=true;A.ok=false;A.f=0;
@@ -137,7 +142,7 @@ if(HQ&&AFI.on)(()=>{const A=AFI,N=A.n,Z=new THREE.Vector2(),v=V3(),FIN=typeof FI
   if(!va){SC.updateMatrixWorld();KM.copy(CAM.matrixWorld);KP.copy(CAM.projectionMatrix);luzI();hueco();mira();for(const s of SL)s.d=true;sucio=false;RF.v=0;guarda();A.pres(1);INS.v=-1;insDraw();return true}
   if(fino&&PEN.length||TA){if(!TA){TA=PEN.map(redo);if(mv)BAKE.mueve()}let a=0;for(const t of TA)a+=t[2]*t[3];const n=Math.max(1,Math.min(4,Math.round(.16*W*H/a)));
    con(()=>{for(let c=0;c<n&&ia<N;c++,ia++)TA.forEach((t,j)=>{let r=ACU[j];if(!r||r.width!==t[2]||r.height!==t[3]){if(r)r.dispose();r=ACU[j]=rt(0,t[2],t[3])}if(!ia)vacia(r);suma(r,trz(t,...J(ia)),1/N)})});
-   if(ia>=N){TA.forEach((t,j)=>{mD.uniforms.a.value=ACU[j].texture;mD.uniforms.k.value=mD.uniforms.d.value=1;zona(R,t);en(R,mD);zona(R)});ia=0;TA=null;PEN.length=0;A.pres(1);insDraw();if(!resto){A.ok=true;A.k=-1;return false}A.t=now+600}return true}
+   if(ia>=N){TA.forEach((t,j)=>{mD.uniforms.a.value=ACU[j].texture;mD.uniforms.k.value=mD.uniforms.d.value=1;zona(R,t);en(R,mD);zona(R);if(DF)DF.push(t)});ia=0;TA=null;PEN.length=0;A.pres(1);insDraw();if(!resto){A.ok=true;A.k=-1;return false}A.t=now+600}return true}
   if(!fino||resto){if(A.k===0){BAKE.mueve();RF.v=0;reflejo();vacia(R2)}
    if(A.k>=N){A.f=Math.min(1,A.f+.16);A.pres(A.f);if(A.f>=1){fin();for(const s of SL)s.d=true;INS.v=-1;insDraw();A.ok=true;A.k=-1;return false}insDraw();return true}
    const [x,y]=J(A.k++),e=CAM.projectionMatrix.elements;P0.copy(CAM.projectionMatrix);e[8]-=2*x/W;e[9]+=2*y/H;FIN.value=1;const t=drawView(CAM,null,1,64,true);FIN.value=0;CAM.projectionMatrix.copy(P0);suma(R2,t,1/N);return true}
@@ -154,4 +159,4 @@ if(HQ&&AFI.on)(()=>{const A=AFI,N=A.n,Z=new THREE.Vector2(),v=V3(),FIN=typeof FI
   if(TZ.on&&s&&s.k===k&&!s.d&&s.v===VS['r'+i]){if(RECU.on&&q.el)RECU.pon(q.el,cen,dir,sx,o);const r=s.r;r.x=q.x;r.y=box.clientHeight-q.y-q.h;INS.L.push(r);AFI.pega(r);return}
   f(q,cen,dir,up,sx,o);const r=INS.L[i];if(!r||s&&s.r===r)return;SL[i]={k,r,d:false,v:VS['r'+i],c:cen.clone(),x:dir.clone().cross(up).normalize(),y:up.clone(),z:dir.clone(),w:sx/2,h:sx/2*q.h/q.w,n:o.near??.4,f:o.far??.4}})(drawOrtho);
  insDraw=(f=>function(){if(INS.v===VRS&&SL.some(s=>s.d))INS.v=-1;return f.apply(this,arguments)})(insDraw);
- TZ.ver=()=>({W,H,va,fino,resto,PEN:PEN.length,CH:CH.length,VL:VL.length,UL:UL.length,MM:MM.size,RE:RE.length,a:TZ.a,por:TZ.por&&(TZ.por.userData.k||TZ.por.material.type),T:TZ.u});TZ.ch=()=>CH;TZ.zonas=zonas;TZ.img=()=>R;A.TZ=TZ})();
+ TZ.ver=()=>({W,H,va,fino,resto,PEN:PEN.length,pen:PEN.map(r=>r.map(Math.round)),CH:CH.length,VL:VL.length,UL:UL.length,MM:MM.size,RE:RE.length,a:TZ.a,por:TZ.por&&[TZ.por.userData.k||TZ.por.name||'',TZ.por.material.type,TZ.por.material.userData.o&&TZ.por.material.userData.o.id||'',TZ.por.geometry.attributes.position.count].join(' '),T:TZ.u});TZ.ch=()=>CH;TZ.zonas=zonas;TZ.img=()=>R;TZ.fin=d=>{if(d)DF=null;A.pres(1);return F};TZ.guarda=()=>{guarda();A.pres(1)};A.TZ=TZ})();
