@@ -3587,8 +3587,8 @@ TZ.no=u=>{EX.add(u);if(UM.has(u))UM.get(u).x=true};
  // pone a cero la luz guardada de esas mallas
  borraQ=L=>{const cc=R3.getClearColor(new THREE.Color()),ca=R3.getClearAlpha(),old=R3.getRenderTarget(),w=VTW,p=(...q)=>{QL.scissor.set(...q);R3.setRenderTarget(QL);R3.clear(true,false,false)};R3.setClearColor(0,0);QL.scissorTest=true;
   for(const q of L){if(!q)continue;const [v,n]=q,r=Math.floor(v/w),s=Math.floor((v+n-1)/w),x=v-r*w,e=v+n-s*w;if(r===s){p(x,r,n,1);continue}p(x,r,w-x,1);if(s>r+1)p(0,r+1,w,s-r-1);p(0,s,e,1)}QL.scissorTest=false;QL.scissor.set(0,0,QL.width,QL.height);R3.setRenderTarget(old);R3.setClearColor(cc,ca)},
- vigila=()=>{if(!qv)return;for(const h of CH){const o=h.o,q=o.material.userData&&o.material.userData.quM;if(QS.has(o)){if(h.c&27){qv=false;NQ.add(o)}else if(q)q.value=0}else if(h.c&8){const v=vidQ(o);if(v)borraQ([v]);else if(q)q.value=0}}for(const e of UL)if(e.s&&e.f===nv)qv=false;if(!qv)qe=0},
- toma=()=>{qe=0;if(!CORTO||!TZ.on||!BAKE.done||BAKE.busy||BAKE.want||(BAKE.uk??1)!==1||!LM.e||!LM.te||CAM.position.y<.01)return;
+ vigila=()=>{if(!qv)return;for(const h of CH){const o=h.o,q=o.material.userData&&o.material.userData.quM;if(QS.has(o)){if(h.c&27){qv=false;NQ.add(o);(TZ.qlog=TZ.qlog||[]).push('cambia '+((o.material.userData.o||{}).id)+' h'+h.c)}else if(q)q.value=0}else if(h.c&8){const v=vidQ(o);if(v)borraQ([v]);else if(q)q.value=0}}for(const e of UL)if(e.s&&e.f===nv){qv=false;(TZ.qlog=TZ.qlog||[]).push('suave')}if(!qv)qe=0},
+ toma=()=>{qe=0;TZ.nq=(TZ.nq||0)+1;if(!CORTO||!TZ.on||!BAKE.done||BAKE.busy||BAKE.want||(BAKE.uk??1)!==1||!LM.e||!LM.te||CAM.position.y<.01)return;
   if(!QI||QI.width!==W||QI.height!==H){if(QI)QI.dispose();QI=rt(THREE.UnsignedByteType);QI.texture.minFilter=QI.texture.magFilter=THREE.NearestFilter}
   if(!QL||QL.height!==LM.e.height){if(QL)QL.dispose();QL=rt(THREE.HalfFloatType,VTW,LM.e.height);QL.texture.minFilter=QL.texture.magFilter=THREE.NearestFilter}
   QS=new Set();const no=[];for(const o of VL)if(entraQ(o))QS.add(o);else no.push(o);usa(mL,LM.e.texture);en(QL,mL);borraQ([[0,1],...no.map(vidQ)]);
@@ -3630,8 +3630,8 @@ TZ.no=u=>{EX.add(u);if(UM.has(u))UM.get(u).x=true};
  const sola=()=>{TZ.n.e++;QV.set(0,0,qv?1:0,0);const t=drawView(CAM,null);QV.z=0;uFO.esc.value.set(box.clientWidth/128,box.clientHeight/128);mV.uniforms.a.value=t;quad(mV)};
  A.vista=()=>{mide();fin();SC.updateMatrixWorld();const cq=KM.equals(CAM.matrixWorld)&&KP.equals(CAM.projectionMatrix);KM.copy(CAM.matrixWorld);KP.copy(CAM.projectionMatrix);const li=luzI();
   // la vista se está moviendo: la escena entera, sin más (lo que iba por encima va ya en ella). Si entretanto cambia algo de lo que enseña un recuadro, el recuadro lo sigue
-  if(!cq||!TZ.on||!BAKE.done){va=hz=qv=false;qe=0;sucio=true;EV.clear();if(TZ.on&&SL.length&&vr!==VRS){vr=VRS;mira();marca()}sola();return}
-  hueco();mira();if(!li)qv=false;vigila();capas();if(!qv&&CH.length&&++qe>5&&li&&!sucio)toma();const L=sucio||!li?no(sucio?'sucia':'luz'):zonas();if(sucio||!li)for(const s of SL)s.d=true;else marca();sucio=false;
+  if(!cq||!TZ.on||!BAKE.done){if(qv)(TZ.qlog=TZ.qlog||[]).push('vista '+cq+' '+BAKE.done);va=hz=qv=false;qe=0;sucio=true;EV.clear();if(TZ.on&&SL.length&&vr!==VRS){vr=VRS;mira();marca()}sola();return}
+  hueco();mira();if(!li){if(qv)(TZ.qlog=TZ.qlog||[]).push('luz');qv=false}vigila();capas();if(!qv&&CH.length&&++qe>5&&li&&!sucio)toma();const L=sucio||!li?no(sucio?'sucia':'luz'):zonas();if(sucio||!li)for(const s of SL)s.d=true;else marca();sucio=false;
   if(L&&va){if(parte(L))return}
   // entera: si lo que cambia es poco, se guarda lo que hace falta para seguir por trozos
   // pa: hace nada cambiaba casi todo: hasta que lleve un rato cambiando poco, la escena entera y sin guardarla, que pasar de una cosa a la otra también cuesta
