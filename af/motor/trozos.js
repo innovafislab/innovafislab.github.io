@@ -23,7 +23,7 @@ if(HQ&&AFI.on)(()=>{const TZ=TROZOS,A=AFI,N=A.n,Z=new THREE.Vector2(),v=V3(),FIN
  const quad=m=>{q.material=m;const ac=R3.autoClear;R3.autoClear=false;R3.render(S,C);R3.autoClear=ac},en=(r,m)=>{R3.setRenderTarget(r);quad(m);R3.setRenderTarget(null)},
  rt=(t,w=W,h=H)=>new THREE.WebGLRenderTarget(w,h,{type:t||THREE.HalfFloatType,format:THREE.RGBAFormat,minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,depthBuffer:false,stencilBuffer:false,generateMipmaps:false}),
  // F: la que va a la pantalla, ya con su nitidez y su grano; DF: los trozos de ella que no están al día (null: toda). R: la imagen que se ve (va: es la de esta vista; fino: está toda afinada, menos PEN, los rectángulos pendientes); R2: la que se está afinando; OP: lo opaco, que es lo que enseña, desviado, lo que refracta
- mide=()=>{R3.getDrawingBufferSize(Z);if(R&&W===Z.x&&H===Z.y)return;W=Z.x;H=Z.y;while(SA.length)tira();for(const x of[R,R2,OP,F])if(x)x.dispose();R=rt();R2=rt();OP=F=DF=null;va=false;CO=.018*W*H},
+ mide=()=>{R3.getDrawingBufferSize(Z);if(R&&W===Z.x&&H===Z.y)return;W=Z.x;H=Z.y;while(SA.length)tira();for(const x of[R,R2,OP,F])if(x)x.dispose();R=rt();R2=rt();OP=F=DF=null;va=false;CO=.03*W*H},
  vacia=r=>{const cc=R3.getClearColor(new THREE.Color()),ca=R3.getClearAlpha();R3.setRenderTarget(r);R3.setClearColor(0,0);R3.clear(true,false,false);R3.setRenderTarget(null);R3.setClearColor(cc,ca)},
  // en r solo se escribe en el trozo t; sin él, en toda
  zona=(r,t)=>{if(t)r.viewport.set(t[0],H-t[1]-t[3],t[2],t[3]);else r.viewport.set(0,0,W,H);r.scissor.copy(r.viewport);r.scissorTest=!!t},
@@ -124,7 +124,7 @@ TZ.no=u=>{EX.add(u);if(UM.has(u))UM.get(u).x=true};
    resto=true;MVS.push(c0.clone(),q);if(!sombra(k,e,S_)||!foco(e,S_))return no('sombra')}TZ.S=S_.map(r=>r.map(Math.round).join());for(const r of S_)mete(L,r);S_.length=0;
   // lo que refracta enseña, desviado, lo que tiene cerca: si se toca, entero
   for(const o of RE){const r=rect(o.__tz.b,o.__tz.m,4);if(r===0){if(L.length)return no('refracta',o)}else if(r&&L.some(a=>toca(a,r)))mete(L,r)}
-  let a=0;for(const r of L)a+=ar(r);TZ.a=a/(W*H);return a>.6*W*H?no('mucho '+Math.round(100*TZ.a)+'%',mayor()):L},S_=[],mayor=()=>{let b=null,m=-1;for(const h of CH)for(const [c,d] of[[h.b0,h.m0],[h.b1,h.m1]])if(c&&h.k&65){const q=rect(c,d,0),a=q?ar(q):0;if(a>m){m=a;b=h.o}}return b};
+  let a=0;for(const r of L)a+=ar(r);TZ.a=a/(W*H);return a+.02*W*H*L.length>(va?.58:.47)*W*H?no('mucho '+Math.round(100*TZ.a)+'%',mayor()):L},S_=[],mayor=()=>{let b=null,m=-1;for(const h of CH)for(const [c,d] of[[h.b0,h.m0],[h.b1,h.m1]])if(c&&h.k&65){const q=rect(c,d,0),a=q?ar(q):0;if(a>m){m=a;b=h.o}}return b};
 
  // lo que puede recibir la sombra de lo que se mueve, aparte de la mesa y la pared, que van con ella: sus rectángulos
  const reciben=()=>{const L=[],c=V3(),q=V3();for(const o of VL){const s=o.__tz;if(!(o.layers.mask&1)||!s.b||s.b[3]<s.b[0]||o.material.transparent)continue;const r=rad(s.b,s.m);cen(s.b,s.m,c);let d=false;for(let i=0;i<MVS.length&&!d;i+=2)for(const e of DS){q.copy(MVS[i]).sub(c);const t=q.dot(e.d),R_=MVS[i+1]+r;if(t<-R_)continue;if(q.addScaledVector(e.d,-t).length()<R_){d=true;break}}if(!d)continue;const a=rect(s.b,s.m,2);if(a&&ar(a)<.35*W*H)mete(L,a)}return L};
@@ -135,10 +135,12 @@ TZ.no=u=>{EX.add(u);if(UM.has(u))UM.get(u).x=true};
   const g=CAM.projectionMatrix.elements[5]*H/2;if(k!==pk){pk=k;for(const o of VL)o.__tz.r=-1}for(const o of VL){const s=o.__tz;if(s.r>=0)continue;if(!o.frustumCulled||!s.b||s.b[3]<s.b[0]){s.r=1e9;s.x=s.y=0;continue}const r=rad(s.b,s.m);cen(s.b,s.m,v);const w=E[3]*v.x+E[7]*v.y+E[11]*v.z+E[15];if(w<r+.03){if(w<-r){s.r=0;s.x=s.y=-1e9}else{s.r=1e9;s.x=s.y=0}continue}s.x=((E[0]*v.x+E[4]*v.y+E[8]*v.z+E[12])/w*.5+.5)*W;s.y=(.5-(E[1]*v.x+E[5]*v.y+E[9]*v.z+E[13])/w*.5)*H;s.r=r*g/(w-r)*1.05+2}},
  GP=new Map();let qn=0;const lista=t=>{qn++;const L=[];let n=0,z=0;for(const g of GP.values())g.children=[];const [X,Y,w,h]=t;for(const o of VL){const s=o.__tz;if(s.x+s.r<X||s.x-s.r>X+w||s.y+s.r<Y||s.y-s.r>Y+h)continue;if(o.layers.mask&64)z++;const u=s.u;if(u.__tz.q===qn)continue;u.__tz.q=qn;let g=GP.get(s.go);if(!g){g=new THREE.Group();g.renderOrder=s.go;g.matrixAutoUpdate=false;GP.set(s.go,g)}g.children.push(u);n++}
   for(const g of GP.values())if(g.children.length)L.push([g,g.children]);return {L,z,n}},
- // redondea el rectángulo, para que las salas se aprovechen de un fotograma a otro. Empieza siempre en un punto par, contado desde abajo a la izquierda: la tarjeta calcula de dos en dos puntos lo que cambia un dibujo de uno al siguiente, y así sale igual que en la imagen entera
- redo=r=>{let x=Math.floor(r[0])&~1,y=Math.floor(r[1]),w=Math.min(W,Math.ceil((r[2]-x)/32-1e-4)*32),h=Math.min(H,Math.ceil((r[3]-y+1)/32-1e-4)*32);x=Math.max(0,Math.min(W-w,x));if(x&1){x--;w++}y=Math.max(0,Math.min(H-h,y));if(H-y-h&1){if(y)y--;else h++}return [x,y,w,h]},
+ // redondea el rectángulo. Empieza siempre en un punto par, contado desde abajo a la izquierda: la tarjeta calcula de dos en dos puntos lo que cambia un dibujo de uno al siguiente, y así sale igual que en la imagen entera
+ // Hacer una sala nueva cuesta varios dibujos, y con algo que gira cada trozo sale de una medida: se toma la más pequeña de las que ya hay en la que quepa, si no sobra mucho, y el trozo se agranda hasta llenarla; si no hay, una nueva, con holgura
+ ajusta=(w,h)=>{let b=null;for(const q of SA)if(q[2]>=w&&q[3]>=h&&q[2]<=W&&q[3]<=H&&q[1]<=1.5*w*h+6e3&&(!b||q[1]<b[1]))b=q;if(b)return [b[2],b[3]];const p=W>900?96:W>500?64:32;return [Math.min(W,Math.ceil(w/p)*p),Math.min(H,Math.ceil(h/p)*p)]},
+ redo=r=>{let x=Math.floor(r[0])&~1,y=Math.floor(r[1]),[w,h]=ajusta(Math.min(W,Math.ceil(r[2]-x)),Math.min(H,Math.ceil(r[3]-y+1)));x=Math.max(0,Math.min(W-w,x));if(x&1){x--;w++}y=Math.max(0,Math.min(H-h,y));if(H-y-h&1){if(y)y--;else h++}return [x,y,w,h]},
  // las salas de los trozos, con las últimas medidas que han hecho falta: entre todas, poco más que una pantalla, para no llenar la memoria de la tarjeta
- SA=[],tira=()=>{const z=SA.shift()[0];if(SAL[z]){SAL[z].dispose();delete SAL[z]}},sala=(w,h)=>{const k='pan'+w+'x'+h,i=SA.findIndex(a=>a[0]===k);if(i>=0)SA.push(SA.splice(i,1)[0]);else{SA.push([k,w*h]);let a=0;for(const q of SA)a+=q[1];while(SA.length>1&&(a>(COARSE?1.1:1.6)*W*H||SA.length>16)){a-=SA[0][1];tira()}}return k},
+ SA=[],tira=()=>{const z=SA.shift()[0];if(SAL[z]){SAL[z].dispose();delete SAL[z]}},sala=(w,h)=>{const k='pan'+w+'x'+h,i=SA.findIndex(a=>a[0]===k);if(i>=0)SA.push(SA.splice(i,1)[0]);else{SA.push([k,w*h,w,h]);let a=0;for(const q of SA)a+=q[1];while(SA.length>1&&(a>(COARSE?1.1:1.6)*W*H||SA.length>16)){a-=SA[0][1];tira()}}return k},
  NO4=new THREE.Vector4();NO4.set=()=>NO4;
  // la segunda pasada, sobre lo opaco, que ya está en r. P: la proyección de la imagen entera
  const encima=(cam,r,P)=>{const bg=SC.background,ac=R3.autoClear,L0=cam.layers.mask;WET.u.uOr.value=0;WET.u.uCm.value.setFromMatrixPosition(CAM.matrixWorld);CAM.getWorldDirection(WET.u.uVd.value);WET.u.tBg.value=OP?OP.texture:null;WET.u.uVP.value.multiplyMatrices(P,CAM.matrixWorldInverse);R3.setRenderTarget(r);SC.background=null;R3.autoClear=false;cam.layers.mask=64;R3.render(SC,cam);SC.background=bg;R3.autoClear=ac;cam.layers.mask=L0;R3.setRenderTarget(null);return r.texture},
@@ -182,14 +184,14 @@ TZ.no=u=>{EX.add(u);if(UM.has(u))UM.get(u).x=true};
  const sola=()=>{TZ.n.e++;const t=drawView(CAM,null);uFO.esc.value.set(box.clientWidth/128,box.clientHeight/128);mV.uniforms.a.value=t;quad(mV)};
  A.vista=()=>{mide();fin();SC.updateMatrixWorld();const cq=KM.equals(CAM.matrixWorld)&&KP.equals(CAM.projectionMatrix);KM.copy(CAM.matrixWorld);KP.copy(CAM.projectionMatrix);const li=luzI();
   // la vista se está moviendo: la escena entera, sin más (lo que iba por encima va ya en ella). Si entretanto cambia algo de lo que enseña un recuadro, el recuadro lo sigue
-  if(!cq||!TZ.on||!BAKE.done){va=hz=false;sucio=true;EV.clear();if(TZ.on&&SL.length){mira();marca()}sola();return}
+  if(!cq||!TZ.on||!BAKE.done){va=hz=false;sucio=true;EV.clear();if(TZ.on&&SL.length&&vr!==VRS){vr=VRS;mira();marca()}sola();return}
   hueco();mira();capas();const L=sucio||!li?no(sucio?'sucia':'luz'):zonas();if(sucio||!li)for(const s of SL)s.d=true;else marca();sucio=false;
   if(L&&va){if(parte(L))return}
   // entera: si lo que cambia es poco, se guarda lo que hace falta para seguir por trozos
-  const po=!!L||gr++>20;if(po)gr=0;va=false;if(!po&&L===null&&CH.length){sola();return}
+  const po=!!L||TZ.mot[0]!=='m'&&gr++>20;if(po)gr=0;va=false;if(!po&&L===null&&CH.length){sola();return}
   guarda();A.pres(1)};A.propia=A.vista;A.parte=undefined;A.falta=()=>false;A.afina=()=>{};
  // af: cuántas imágenes lleva ya el afinado de la escena entera; vf: sigue valiendo, porque desde que empezó solo ha cambiado lo que hay en PX (unas cifras): eso se pone al día al acabar
- let sucio=true,af=0,vf=false;const PX=[],guarda=()=>{af=0;vf=false;const t=oculta(entera);hz=true;pone(R,t,0);DF=null;va=true;fino=false;resto=false;PEN.length=0;tur=0;REFS.clear();for(const g of CJ)apunta(g)};
+ let sucio=true,af=0,vf=false,vr=-1;const PX=[],guarda=()=>{af=0;vf=false;const t=oculta(entera);hz=true;pone(R,t,0);DF=null;va=true;fino=false;resto=false;PEN.length=0;tur=0;REFS.clear();for(const g of CJ)apunta(g)};
  // false: al moverse algo se ha repartido de nuevo la luz (luz.js), y cambian un poco todas las sombras: hace falta la imagen entera
  const parte=L=>{if(mv){const n=BAKE.nn;BAKE.gira=!MVS.length;try{BAKE.mueve()}finally{BAKE.gira=false}if(BAKE.nn!==n)return false}TZ.n.p++;const T=L.map(redo);if(rf)reflejo();if(tur>0){tur--;fino=false;const i=nt++%6,w=Math.ceil(W/3),h=Math.ceil(H/2);T.push(redo([i%3*w,i>2?H-h:0,Math.min(W,(i%3+1)*w),i>2?H:h]))}
   else{const t=performance.now();cnt=MVS.length?t-tM<400?cnt+1:1:cnt;if(MVS.length){tM=t;if(cnt>24){if(!REB_||cnt%90===25)REB_=reciben();for(let j=0;j<12;j++){const i=nt++%12,w=Math.ceil(W/4),h=Math.ceil(H/3),c=[i%4*w,(i>>2)*h,Math.min(W,(i%4+1)*w),Math.min(H,((i>>2)+1)*h)];let u=null;for(const q of REB_)if(toca(q,c)){const d=[Math.max(q[0],c[0]),Math.max(q[1],c[1]),Math.min(q[2],c[2]),Math.min(q[3],c[3])];u=u?uno(u,d):d}if(u){T.push(redo(u));break}}}}}
@@ -197,9 +199,11 @@ TZ.no=u=>{EX.add(u);if(UM.has(u))UM.get(u).x=true};
  /* ---------- con todo quieto, se afina ---------- */
  // Primero, lo que se ha tocado; después, si también han cambiado la luz o el reflejo de lo demás, la imagen entera, en R2, y se pasa de una a otra poco a poco. Si entretanto cambia algo, se sigue sobre la que se ve
  // Lo que cambia sin parar (las centésimas de un cronómetro: rap) no estorba al afinado de lo demás: se afina él cuando se queda quieto. tP: su último cambio
+ // US, TU: los dedos o el ratón que están pulsando, y cuándo se tocó algo por última vez. Mientras el alumno mueve algo, la escena entera no se afina entre cambio y cambio: sería un dibujo entero más por fotograma
+ const US=new Set();let TU=-1e9;{const a=(n,f)=>addEventListener(n,f,{capture:true,passive:true});a('pointerdown',e=>US.add(e.pointerId));for(const n of['pointerup','pointercancel'])a(n,e=>{US.delete(e.pointerId);TU=performance.now()});a('blur',()=>US.clear());for(const n of['wheel','input','keydown'])a(n,()=>{TU=performance.now()})}
  const ACU=[];let ia=0,TA=null,tP=-1e9,rap=false;A.listo=true;A.ok=false;A.f=0;
  A.reset=now=>{A.k=0;A.t=now;ia=0;TA=null};
- A.step=now=>{if(!A.on||A.k<0)return false;if(typeof REF!=='undefined'&&REF&&va){REF=false;A.parche();if(sucio)return true}if(now-A.t<170)return true;mide();camSet();CAM.updateMatrixWorld();
+ A.step=now=>{if(!A.on||A.k<0)return false;if(typeof REF!=='undefined'&&REF&&va){REF=false;A.parche();if(sucio)return true}if(now-A.t<170||now-tP<170&&(US.size||now-TU<250))return true;mide();camSet();CAM.updateMatrixWorld();
   if(!va){SC.updateMatrixWorld();KM.copy(CAM.matrixWorld);KP.copy(CAM.projectionMatrix);luzI();hueco();mira();EV.clear();for(const s of SL)s.d=true;sucio=false;RF.v=0;guarda();A.pres(1);INS.v=-1;insDraw();return true}
   // lo que iba por encima vuelve a la imagen guardada
   if(EV.size){PV.multiplyMatrices(CAM.projectionMatrix,CAM.matrixWorldInverse);const L=[];let c=false;for(const o of EV){const r=rect(o.__tz.b,o.__tz.m,o.__tz.mar);if(r===0)c=true;else if(r)mete(L,r)}EV.clear();MVS.length=0;mv=rf=false;if(c){va=false;return true}parte(L);return true}

@@ -87,6 +87,6 @@ const CTA=cinta(SC,{L:.83}),RGG=CTA.g,ZRG=.0108,X00=-.425,XCJ=.385,RRE=[.060,.08
 // el tablero no la refleja: tan difuminada, parecía una mancha separada de ella
 CTA.g.traverse(q=>{if(q.isMesh)RF.hide.push(q)});
 // lo que se mueve: su sombra se calcula en cada fotograma. El vibrador, sus cables, lo que cuelga de la cuerda y la cinta se mueven poco: cuentan como fijos mientras están quietos, que da una sombra más limpia (SUEL; c.js)
-const SUEL=[VIB,RGG,CAB.B.g,PEG];EJB.vib=.008;movil(EJE,KNG,SWG,...BTB.map(b=>b.g));
+const SUEL=[VIB,RGG,CAB.B.g,PEG];EJB.vib=.008;movil(EJE,KNG,SWG,...BTB.map(b=>b.g));BAKE.aparte(BODIES.filter(b=>{for(let o=b.g;o;o=o.parent)if(SUEL.includes(o))return true;return false}));
 // la mesa, sin manchas de sombra
 SCB=SOMC.vivo([supC(ZCN,-.615,.115,CNLT.z,.155),SOMC.mesa(-.615,.115,ZCN+CNLT.z+.0026,.040),SOMC.mesa(-.615,.115,TBL.z0+.0005,ZCN-CNLT.z-.0026)],{paso:COARSE?.0011:.0008,dl:.3});mesaLisa();limpiaF();reflejoLigero();alcance();

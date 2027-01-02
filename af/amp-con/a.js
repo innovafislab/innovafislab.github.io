@@ -11,7 +11,7 @@ const SHT=[.00300,.00295,.00305,.00300,.00310,.00295,.00305],SL=BO.PL,
  LAM=laminas(SHT,SL,{A:i=>!i&&PLA[0].q>=1,B:i=>PLA[i].q>=1&&DN-grosor(S.n)<.0006}),PLA=LAM.P; // apretadas entre las placas, las de los extremos tienen al lado una placa
 /* ================= los cables ================= */
 // el de la placa móvil (V) va aparte, porque es el único que se mueve
-const HV=haz(SC,{V:['b',130]}),HZ=haz(SC,{G:['b',110]}),HR=haz(SC,{R:['s',110]},{r:.0031});
+const HV=haz(SC,{V:['b',130]},{mov:true}),HZ=haz(SC,{G:['b',110]}),HR=haz(SC,{R:['s',110]},{r:.0031});
 /* ================= regla y calibre, para medir las planchas ================= */
 const RGG=new THREE.Group(),RGL=regla(RGG,300,28,{H:5.4,big:1.1,col:'#ecd9a2'});SC.add(RGG);
 /* ================= lo que no se ve: cargas en las placas y campo entre ellas ================= */
