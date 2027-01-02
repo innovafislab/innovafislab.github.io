@@ -34,7 +34,8 @@ Circuitos: manejo básico del osciloscopio, teorema de Thévenin, máxima transf
 
 **Ronda de optimización (2 ene 2027; por encargo del profesor; la lleva el puesto de Meteorología, en todos los bloques, y se publica bloque a bloque).** La idea es no volver a calcular lo que no ha cambiado, sin que cambie la imagen.
  - **Motor 2: al mover algo se vuelve a dibujar solo lo que cambia** (`af/motor/trozos.js`, que `boot.js` trae solo; se cuenta en `af/motor/LEEME.md`, «Solo se vuelve a dibujar lo que cambia»). Un deslizador pasa de unos 27 ms por fotograma a 8 en la tarjeta de un portátil corriente. No hay que llamar a nada: cada práctica que se monte de nuevo ya lo lleva. Si una malla toma su forma en el programa de la tarjeta (un chorro, un haz, unas trazas), se le pone su caja en `userData.cjt`; si falta, sigue saliendo bien, pero cada cambio suyo redibuja la escena entera.
- - Publicadas: Ampliación, Circuitos y Electromagnetismo. En comprobación: Física, FAI, Fluidos, Mecánica, Meteorología y Termodinámica. Mientras tanto, si alguien cambia una de esas páginas, que avise aquí.
+ - Publicada en las 63 prácticas con el motor 2, de todos los bloques (2 ene, 10:20). Las de Cuántica y la Stefan-Boltzmann de Termodinámica llevan el motor anterior, que ya es ligero, y no se han tocado.
+ - Si una práctica le cambia el tono a la imagen final (`revela`, en `mec_m2.js`) tiene que hacerlo antes del arranque, como hasta ahora: `trozos.js` toma la función tal como esté al arrancar.
  - **Cómo se comprueba:** `t/contra_trozos.js` (la página nueva contra la publicada, en reposo), `t/pines.js` y `t/vivo_tr.js` (a trozos contra la escena entera, en reposo y en marcha) y `t/fino.js` (cuánto tarda en afinarse la imagen).
 
 **Tarde del 1 ene 2027 (por encargo del profesor; hecho y publicado por el puesto de Meteorología; lo primero y lo último, para todos).**
