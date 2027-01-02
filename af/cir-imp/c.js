@@ -25,7 +25,7 @@ const pinta=()=>{if(!TR)return;TR.pt=AUGON&&osAnda()?ptx():null;OS.D.set({o:S.o,
 let PAN_O=null; // el recuadro con la pantalla ampliada
 // una pasada nueva; si está parado, solo se vuelve a colocar la que había
 function adq(){if(S.o.run||!SIG)senal();TR=osPasa(S.o,OSE,TR);pinta()}
-const cambia=()=>{adq();refresca();mcSync()},KEYS={},HLG={},BAN=bancoOG({E:OSE,cam:()=>cambia(),f0:1000,f1:2e5,t0:osT(1e-6),t1:osT(1e-3)}),{MO,MG,DE,pintaG}=BAN;
+const cambia=()=>{adq();refresca();mcSync()},KEYS={},HLG={},BAN=bancoOG({E:OSE,cam:()=>cambia(),cur(){pinta();refresca();mcSync()},f0:1000,f1:2e5,t0:osT(1e-6),t1:osT(1e-3)}),{MO,MG,DE,pintaG}=BAN;
 /* ================= el polímetro ================= */
 let RUI=1;
 // en ohmios, la resistencia del hilo; en henrios, el coeficiente de autoinducción. Con las pinzas al aire o con lo que no puede medir, se sale de escala

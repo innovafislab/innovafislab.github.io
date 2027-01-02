@@ -1,6 +1,6 @@
 /* ================= osciloscopio y generador en marcha: lo que comparten las prácticas que los usan ================= */
 // Pide cir_sen.js, cir_osc.js, cir_gen.js, cir_pin.js y cir_fil.js, y en a.js, OS (el osciloscopio) y GE (el generador). El estado va en S.o (osIni) y S.g (gdIni).
-// H: {E: las señales, cam(): ha cambiado algo}. Devuelve MO y MG (sus mandos), DE (los deslizadores), suena, y deja puestas las piezas que se tocan (KEYS, y en VIVO lo que hace cada tecla) y las que se iluminan (HLG)
+// H: {E: las señales, cam(): ha cambiado algo; cur(): solo se ha movido un cursor}. Devuelve MO y MG (sus mandos), DE (los deslizadores), suena, y deja puestas las piezas que se tocan (KEYS, y en VIVO lo que hace cada tecla) y las que se iluminan (HLG)
 // ¿está midiendo? Apagado, no
 const osAnda=()=>!!S.o.run&&!OS.off;
 // rótulo largo y corto: el corto, en la columna estrecha del móvil tumbado
@@ -11,7 +11,7 @@ function bancoOG(H){const Q={},DT=15*DEG,co=v=>String(v).replace('.',',').replac
  Q.suena=(q,k='')=>{if(q==='rele')SON.relev(OS.cen());else if(q==='tecla')SON.boton(OS.cen(),.7);else if(/^(v|hs)/.test(k)&&!poco(26))SON.dial(OS.cen())};
  Q.suenaG=q=>{if(q==='muesca'){if(!poco(26))SON.muesca(GE.g.position)}else if(S.g.x.so)SON.golpe('pitido',{v:.045,r:.66,az:0,pos:GE.g.position})};
  /* ----- mandos ----- */
- const MO=Q.MO=osMandos(OS,{o:()=>S.o,E:()=>H.E,al:Q.suena,cam:()=>H.cam(),t0:H.t0??osT(2e-6),t1:H.t1??osT(.1)});Q.pintaG=()=>{GE.D.set({g:S.g,off:GE.off});gdLuz(!GE.off,S.g.on,S.g.o2)};const MG=Q.MG=gdMandos(GE,{g:()=>S.g,al:Q.suenaG,cam(){Q.pintaG();H.cam()}});
+ const MO=Q.MO=osMandos(OS,{o:()=>S.o,E:()=>H.E,al:Q.suena,cam:()=>H.cam(),cur:()=>H.cur(),t0:H.t0??osT(2e-6),t1:H.t1??osT(.1)});Q.pintaG=()=>{GE.D.set({g:S.g,off:GE.off});gdLuz(!GE.off,S.g.on,S.g.o2)};const MG=Q.MG=gdMandos(GE,{g:()=>S.g,al:Q.suenaG,cam(){Q.pintaG();H.cam()}});
  // giro de una rueda de centro C y radio r, en pantalla, de muesca en muesca
  const girar=(C,r,e,f)=>{const [cx,cy]=__app.scrP(C),b=__app.scrP(C.clone().add(V3(r,0,0))),R=Math.max(16,Math.hypot(b[0]-cx,b[1]-cy)*.75);let x=e.clientX-cx,y=e.clientY-cy,a=0;return {move(q){const X=q.clientX-cx,Y=q.clientY-cy,u=(x+X)/2,v=(y+Y)/2;a+=(u*(Y-y)-v*(X-x))/Math.max(u*u+v*v,R*R);x=X;y=Y;const n=Math.trunc(a/DT);if(n){a-=n*DT;f(n)}}}};
  let toc=null;KEYS.osc={grab(h,e){toc=h.point;const q=OS.en(h.point);return q&&q[0]==='k'?girar(OS.pt(q[2],q[3],.012),.0073,e,n=>MO.rueda(q[1],n)):null},tap(h){const q=OS.en(h.point);if(q&&q[0]==='k')MO.cero(q[1])},dbl(){const q=toc&&OS.en(toc);toc=null;return OS.vista(q&&q[0]==='p')}};
@@ -33,7 +33,7 @@ function bancoOG(H){const Q={},DT=15*DEG,co=v=>String(v).replace('.',',').replac
   x:{l:()=>'Posición',n:'Posición horizontal',a:-7.6,b:7.6,s:.04,f:.04,g:()=>S.o.x,w:v=>{const n=Math.round((v-S.o.x)/.04);if(n)pasos('hp',n)},hl:'hp'},
   // el nivel de disparo, en cuadros: de abajo a arriba de la pantalla
   l:{l:()=>{const o=S.o,v=OSV[o.c[o.tr.s].v];return ogR('Nivel ','')+'<b>'+osU(o.tr.l,'V',v/50)+'</b>'},n:'Nivel de disparo',a:-5,b:5,s:.04,f:.04,g:()=>{const o=S.o,c=o.c[o.tr.s];return cl(o.tr.l/OSV[c.v]+c.p,-5,5)},w:v=>{const o=S.o,c=o.c[o.tr.s],n=Math.round((v-c.p-o.tr.l/OSV[c.v])/.04);if(n)pasos('tl',n)},hl:'tl'},
-  c:j=>({l:()=>'Cursor '+'ab'[j],get n(){return 'Cursor '+'ab'[j]+(S.o.cu.t===1?', de voltaje':'')},get a(){return S.o.cu.t===1?-4:-7.6},get b(){return S.o.cu.t===1?4:7.6},s:.02,f:.02,g:()=>(S.o.cu.t===1?S.o.cu.y:S.o.cu.x)[j],w:v=>{const u=S.o.cu,w=u.t===1?u.y:u.x,q=r2(v,.02);if(OS.off){gO('m',Math.sign(q-w[j]));H.cam();return}if(!u.on)u.on=1;u.l=j;if(q!==w[j]){gO('m',Math.sign(q-w[j]));w[j]=q;H.cam()}},hl:'m'})};
+  c:j=>({l:()=>'Cursor '+'ab'[j],get n(){return 'Cursor '+'ab'[j]+(S.o.cu.t===1?', de voltaje':'')},get a(){return S.o.cu.t===1?-4:-7.6},get b(){return S.o.cu.t===1?4:7.6},s:.02,f:.02,g:()=>(S.o.cu.t===1?S.o.cu.y:S.o.cu.x)[j],w:v=>{const u=S.o.cu,w=u.t===1?u.y:u.x,q=r2(v,.02);if(OS.off){gO('m',Math.sign(q-w[j]));H.cur();return}if(!u.on)u.on=1;u.l=j;if(q!==w[j]){gO('m',Math.sign(q-w[j]));w[j]=q;H.cur()}},hl:'m'})};
  Q.act=[{h:()=>'<span class="lg">Ajuste automático</span><span class="sm">Auto</span>',on:()=>tecla(OS.B,'auto')},{go:true,h:()=>S.o.run?'<span>Parar<span class="lg"> la imagen</span></span>':'<span>Seguir<span class="lg"> midiendo</span></span>',on:()=>tecla(OS.B,'run')}];
  return Q}
 /* ----- lo guardado en la sesión, comprobado: d, el estado de partida ----- */

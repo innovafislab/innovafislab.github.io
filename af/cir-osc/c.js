@@ -13,7 +13,7 @@ let TR=null,tA=0,fL=0,PAN_O=null;const TL=6,ptx=()=>osPt(S.o,TR,OSE.per,fL*OSE.p
 const pinta=()=>{if(!TR)return;TR.pt=AUGON&&osAnda()&&TR.ok?ptx():null;OS.D.set({o:S.o,R:TR,E:OSE,msg:MO.msg,off:OS.off});if(PAN_O)PAN_O.pinta();OS.luces(!OS.off,S.o.run)};
 // una pasada nueva; si está parado, solo se vuelve a colocar la que había
 function adq(){if(S.o.run||!SIG)senal();TR=osPasa(S.o,OSE,TR);pinta()}
-const cambia=()=>{adq();refresca();mcSync()},KEYS={},HLG={},BAN=bancoOG({E:OSE,cam:()=>cambia(),f0:20,f1:20000,t0:osT(1e-6),t1:osT(.05)}),{MO,MG,DE,pintaG}=BAN;
+const cambia=()=>{adq();refresca();mcSync()},KEYS={},HLG={},BAN=bancoOG({E:OSE,cam:()=>cambia(),cur(){pinta();refresca();mcSync()},f0:20,f1:20000,t0:osT(1e-6),t1:osT(.05)}),{MO,MG,DE,pintaG}=BAN;
 /* ================= disposición y cables ================= */
 // sitio de cada aparato: [x, z, giro]. S: pantalla apaisada; W: ventana ancha y baja; T: móvil en vertical
 const LAY={S:{osc:[.125,-.135,0],gen:[-.190,-.110,.05],sue:[.116,.140,0],bif:[-.006,.146,.75]},W:{osc:[.165,-.125,-.05],gen:[-.205,-.085,.08],sue:[.045,.085,0],bif:[-.060,.105,.9]},
